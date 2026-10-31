@@ -18,7 +18,7 @@ export default function Footer({ categories }: { categories: StoreCategory[] }) 
   const topCategories = categories.slice(0, 6);
 
   return (
-    <footer className="site-chrome relative mt-14 text-white">
+    <footer className="site-chrome section-offscreen relative mt-14 text-white">
       <div aria-hidden className="scallop-up [--scallop:var(--color-plum-900)]" />
       <div className="relative overflow-hidden bg-plum-900 pb-28 md:pb-10">
       <Suspense fallback={null}>

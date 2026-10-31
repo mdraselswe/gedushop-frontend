@@ -34,6 +34,13 @@ function resolveFile(pathname) {
 
 createServer((req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");
+  // There is no shop here. Answer its calls briefly instead of with the 404 page,
+  // which would add its full weight to every measurement.
+  if (pathname.startsWith("/wp/")) {
+    res.writeHead(404, { "content-type": "application/json" });
+    res.end("{}");
+    return;
+  }
   const file = resolveFile(pathname);
   const type = TYPES[extname(file ?? ".html")] ?? "application/octet-stream";
   // Cloudflare compresses text, so sizes measured here should reflect that too.

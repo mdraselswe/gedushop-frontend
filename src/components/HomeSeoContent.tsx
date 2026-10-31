@@ -69,7 +69,7 @@ export default function HomeSeoContent() {
   };
 
   return (
-    <section className="space-y-6">
+    <section className="section-offscreen space-y-6 [--offscreen-height:2000px]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}

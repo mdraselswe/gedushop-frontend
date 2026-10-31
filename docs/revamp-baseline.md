@@ -67,6 +67,33 @@ TBT on identical builds has ranged from 300 ms to 1,000 ms, so one run cannot sh
 a small change. Compare medians of at least three runs from here on. Home's
 measured LCP was about 2.4 s against the simulated 7 s.
 
+## Performance pass: median of 3 runs (`npm run lh`), the reference from here on
+
+The test server now answers `/wp/` calls with a short 404 instead of the full 404
+page, so these numbers cannot be compared with the tables above.
+
+| Page | Perf before | Perf after | LCP before | LCP after | TBT before | TBT after | Weight before | Weight after |
+|---|---|---|---|---|---|---|---|---|
+| Home | 73 | 74 | 4.3 s | 4.5 s | 377 ms | 268 ms | 1,268 KiB | 845 KiB |
+| Shop | 68 | 67 | 5.2 s | 5.3 s | 384 ms | 421 ms | 1,469 KiB | 1,000 KiB |
+| Category (toys) | 69 | 82 | 5.3 s | 4.1 s | 321 ms | 179 ms | 1,444 KiB | 996 KiB |
+| Checkout | 85 | 80 | 3.5 s | 3.6 s | 267 ms | 403 ms | 306 KiB | 304 KiB |
+
+A11y stays 100 and SEO 100, apart from noindex checkout at 66. The 90 target was
+not reached. Checkout barely changed in code, so its drop is run-to-run noise, and
+the same goes for score moves of a few points elsewhere. Weight is the reliable gain.
+
+Home CLS is 0.038: the h1 takes three lines in the fallback font and two in Baloo.
+Reserving three lines leaves a visible gap, and 0.038 is well inside "good", so it stays.
+
+What is left: 127 KB gzipped of React and Next runtime on every page, a 36 KB home
+document that repeats its products as flight data, and about 210 KB of fonts (Baloo's
+Bengali file alone is 88 KB, and it is variable, so dropping weights saves nothing).
+Home's measured LCP is 1.3 s against the simulated 4.5 s.
+
+Trade-off: offscreen cards start loading images later, so on a slow connection a fast
+scroll can show the card's tinted panel for a moment before the photo arrives.
+
 ## Lighthouse 12, mobile, live gedushop.com
 
 | Page | Perf | A11y | Best practices | SEO | LCP | TBT | CLS | Weight |

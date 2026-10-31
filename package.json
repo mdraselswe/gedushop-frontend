@@ -10,6 +10,7 @@
     "test:security": "node --test tests/security-functions.test.mjs",
     "test:seo": "node --test tests/seo-contract.test.mjs",
     "test:e2e": "playwright test",
+    "lh": "node scripts/lighthouse.mjs",
     "deploy": "next build && wrangler pages deploy out --project-name gedushop --branch main --commit-dirty true"
   },
   "dependencies": {

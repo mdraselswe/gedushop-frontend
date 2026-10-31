@@ -1,3 +1,4 @@
+import { memo } from "react";
 import Link from "@/components/Link";
 import { ImageOff, Truck } from "lucide-react";
 import type { StoreProduct } from "@/lib/types";
@@ -17,7 +18,8 @@ const CARD_TINTS = [
   { panel: "bg-bubble-100", hover: "hover:border-bubble-300 hover:shadow-[0_6px_0_var(--color-bubble-300)]" },
 ];
 
-export default function ProductCard({ product, priority = false }: { product: StoreProduct; priority?: boolean }) {
+// Memo: the grid re-renders on every cart and filter change, and the props rarely differ.
+const ProductCard = memo(function ProductCard({ product, priority = false }: { product: StoreProduct; priority?: boolean }) {
   const image = product.images[0];
   const discount = discountPercent(product.prices);
   const soldOut = !product.is_in_stock || !product.is_purchasable;
@@ -47,7 +49,7 @@ export default function ProductCard({ product, priority = false }: { product: St
   const tint = CARD_TINTS[product.id % CARD_TINTS.length];
 
   return (
-    <article className={`group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border-2 border-plum-100 bg-white transition-[transform,border-color,box-shadow] duration-200 ease-settle hover:-translate-y-1 ${tint.hover}`}>
+    <article className={`group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border-2 border-plum-100 bg-white transition-[transform,border-color,box-shadow] duration-200 ease-settle hover:-translate-y-1 ${tint.hover} ${priority ? "" : "card-offscreen"}`}>
       <Link href={`/product/${product.slug}`} className="flex flex-1 flex-col">
         <div className={`relative mx-1.5 mt-1.5 aspect-square overflow-hidden rounded-2xl sm:mx-2 sm:mt-2 ${tint.panel}`}>
           {image ? (
@@ -157,4 +159,6 @@ export default function ProductCard({ product, priority = false }: { product: St
       </div>
     </article>
   );
-}
+});
+
+export default ProductCard;

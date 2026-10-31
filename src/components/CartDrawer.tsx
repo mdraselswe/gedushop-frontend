@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/Link";
 import { useCart } from "@/context/CartContext";
@@ -26,13 +27,20 @@ export default function CartDrawer() {
   const { cart, drawerOpen, setDrawerOpen, setQuantity, removeItem, pendingIds } = useCart();
   const dialogRef = useDialogFocus<HTMLDivElement>(drawerOpen);
   const count = cart?.items_count ?? 0;
+  // Mounted by the first open, so it starts off-screen for one frame to slide in.
+  const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setEntered(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   return (
     <div
       ref={dialogRef}
       tabIndex={-1}
       className={`site-chrome fixed right-0 top-0 z-50 hidden h-dvh w-[21rem] flex-col bg-white shadow-2xl shadow-plum-900/20 transition-transform duration-300 lg:flex ${
-        drawerOpen ? "translate-x-0" : "translate-x-full"
+        drawerOpen && entered ? "translate-x-0" : "translate-x-full"
       }`}
       role="dialog"
       aria-label="Shopping cart"

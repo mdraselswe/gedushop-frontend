@@ -44,6 +44,8 @@ export default function HeroScene() {
       const { gsap } = await import("gsap");
       if (cancelled) return;
       gsapRef.current = gsap;
+      // Slow drift and short hops: 30 frames look the same and cost half on a phone.
+      gsap.ticker.fps(30);
 
       const ctx = gsap.context(() => {
         gsap.to("[data-cloud]", {

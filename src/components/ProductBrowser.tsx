@@ -7,6 +7,7 @@ import ProductGrid from "@/components/ProductGrid";
 import ProductGridSkeleton from "@/components/ProductGridSkeleton";
 import { apiFetch, GEDU_API, STORE_API } from "@/lib/api";
 import { decodeEntities } from "@/lib/decode";
+import { runWhenIdle } from "@/lib/idle";
 import { fetchProductCollection } from "@/lib/productSearch";
 import { useInStock } from "@/context/InStockContext";
 import type { StoreCategory, StoreProduct } from "@/lib/types";
@@ -94,24 +95,29 @@ export default function ProductBrowser({
   // Shop page has no fixed category → load the list for the category picker.
   const [catList, setCatList] = useState<StoreCategory[]>(categories);
   const [ageOptions, setAgeOptions] = useState<Record<string, string>>({});
+  // Both lists only serve the filter panel and its chips, so they wait until one shows.
+  const filtersInUse = filterOpen || Boolean(cat) || Boolean(age);
   useEffect(() => {
-    if (categoryId || catList.length) return;
+    if (categoryId || catList.length || !filtersInUse) return;
     apiFetch(`${STORE_API}/products/categories?per_page=50&orderby=name`)
       .then((r) => (r.ok ? r.json() : []))
       .then((cs: StoreCategory[]) =>
         setCatList(cs.filter((c) => c.count > 0).map((c) => ({ ...c, name: decodeEntities(c.name) }))),
       )
       .catch(() => {});
-  }, [categoryId, catList.length]);
+  }, [categoryId, catList.length, filtersInUse]);
 
+  const ageOptionsRequested = useRef(false);
   useEffect(() => {
+    if (!filtersInUse || ageOptionsRequested.current) return;
+    ageOptionsRequested.current = true;
     apiFetch(`${GEDU_API}/product-filter-options`, undefined, 2)
       .then((response) => (response.ok ? response.json() : null))
       .then((data: { ages?: Record<string, string> } | null) => setAgeOptions(data?.ages ?? {}))
       .catch(() => {
         // Age filters stay hidden until the catalogue and plugin expose them.
       });
-  }, []);
+  }, [filtersInUse]);
 
   useEffect(() => {
     const readUrl = () => {
@@ -244,6 +250,9 @@ export default function ProductBrowser({
     // products on screen until the shop answers.
     const quiet = seeded.current;
     seeded.current = false;
+    // Refreshing what is already right on screen can wait until the page settles.
+    // A filtered URL cannot: the build's products are not what it asked for.
+    if (quiet && !window.location.search) return runWhenIdle(() => fetchProducts(true));
     fetchProducts(quiet);
   }, [fetchProducts, urlHydrated]);
 

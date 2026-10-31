@@ -18,7 +18,7 @@ import MetaPixel from "@/components/MetaPixel";
 import CookieConsent from "@/components/CookieConsent";
 import BottomNav from "@/components/BottomNav";
 import CartDockButton from "@/components/CartDockButton";
-import CartDrawer from "@/components/CartDrawer";
+import CartDrawerLoader from "@/components/CartDrawerLoader";
 import PageShell from "@/components/PageShell";
 import Sidebar from "@/components/Sidebar";
 import { getCategories } from "@/lib/wp";
@@ -106,6 +106,10 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${heading.variable} ${body.variable} h-full antialiased`}>
+      <head>
+        {/* Product images live here, and the first card's image is the page's LCP. */}
+        <link rel="preconnect" href="https://wp.gedushop.com" />
+      </head>
       {/* suppressHydrationWarning: browser extensions (ColorZilla etc.) inject
           attributes into <body> before React hydrates — harmless, not our markup */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
@@ -134,7 +138,7 @@ export default async function RootLayout({
             <Footer categories={categories} />
           </PageShell>
           <CartDockButton />
-          <CartDrawer />
+          <CartDrawerLoader />
           <BottomNav categories={categories} />
           <ScrollToTop />
           <MessengerButton />

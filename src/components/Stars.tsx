@@ -1,22 +1,16 @@
-import { Star } from "lucide-react";
-
-/** Read-only star rating. `value` 0–5 (supports halves via fill width). */
+/**
+ * Read-only star rating. `value` 0–5 (supports halves via the fill position).
+ * One element, because a grid of cards would otherwise carry dozens of SVGs per card.
+ * `className` sets the height through a size-* class; the width follows.
+ */
 export default function Stars({ value, className = "size-4" }: { value: number; className?: string }) {
+  const percent = Math.max(0, Math.min(100, value * 20));
   return (
-    <span className="inline-flex" aria-label={`Rated ${value} out of 5`}>
-      {[0, 1, 2, 3, 4].map((i) => {
-        const fill = Math.max(0, Math.min(1, value - i)); // 0..1 for this star
-        return (
-          <span key={i} className="relative">
-            <Star className={`${className} text-plum-200`} strokeWidth={2} />
-            {fill > 0 && (
-              <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-                <Star className={`${className} fill-amber-400 text-amber-400`} strokeWidth={2} />
-              </span>
-            )}
-          </span>
-        );
-      })}
-    </span>
+    <span
+      role="img"
+      aria-label={`Rated ${value} out of 5`}
+      className={`star-rating ${className}`}
+      style={{ width: "auto", "--stars": `${percent}%` } as React.CSSProperties}
+    />
   );
 }
