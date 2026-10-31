@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- loose JSON and test-only window globals */
 import type { Page, Request } from "@playwright/test";
 
 const MINOR = 2;

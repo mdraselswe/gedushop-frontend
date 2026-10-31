@@ -32,8 +32,8 @@ Live home and shop did not finish (`NO_FCP`, then `NO_NAVSTART`), in two attempt
 - Catalog LCP is a product or banner image. WordPress srcset is already in use,
   and `images.unoptimized` stays because the export has no image optimizer.
 - Checkout LCP is text, with 94% of the time in render delay, so fonts and JS.
-- Live SEO loses points to `Content-Signal` in robots.txt, which is not in this
-  repo's `robots.ts` output as far as checked; it looks injected at the edge.
+- Live SEO loses points to `Content-Signal` in robots.txt. It comes from
+  Cloudflare's managed robots.txt setting, not from this repo.
 - Failing a11y audits: color-contrast, heading-order, link-name.
 
 ## GA4, Oct 3-30 2026
