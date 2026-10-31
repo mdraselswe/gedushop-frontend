@@ -1,0 +1,158 @@
+import { expect, test, type Page } from "@playwright/test";
+import { COUPON, mockShop, pixelEvents } from "./mocks";
+
+async function addFirstProductFromHome(page: Page) {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Add to cart", exact: true }).first().click();
+  await expect(page.getByRole("button", { name: "Increase quantity" }).first()).toBeVisible();
+}
+
+async function fillCheckout(page: Page, phone = "01712345678") {
+  await page.locator("#checkout-name").fill("Rahim");
+  await page.locator("#checkout-phone").fill(phone);
+  await page.locator("#checkout-address").fill("House 1, Road 2");
+  await page.locator("#checkout-district").selectOption({ label: "Dhaka" });
+  await page.locator("#checkout-area").selectOption("Dhaka Sadar");
+}
+
+test("home adds a product and the card becomes a stepper", async ({ page }) => {
+  await mockShop(page);
+  await addFirstProductFromHome(page);
+  expect(await pixelEvents(page)).toContain("AddToCart");
+});
+
+test("product page adds to cart and Buy Now reaches checkout", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/");
+  const href = await page.locator('a[href^="/product/"]').first().getAttribute("href");
+  await page.goto(href!);
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
+
+  await page.getByRole("button", { name: "Add to Cart", exact: true }).first().click();
+  await expect.poll(() => pixelEvents(page)).toContain("AddToCart");
+  await page.goto(href!);
+  await page.getByRole("button", { name: "Buy Now" }).first().click();
+  await expect(page).toHaveURL(/\/checkout\/?$/);
+});
+
+test("cart changes quantity, applies coupons and removes the item", async ({ page }) => {
+  await mockShop(page);
+  await addFirstProductFromHome(page);
+  await page.goto("/cart/");
+  const main = page.locator("main");
+
+  await main.getByRole("button", { name: "Increase quantity" }).click();
+  await expect(main.getByText("৳1,000").first()).toBeVisible();
+
+  const coupon = main.getByPlaceholder("Coupon code");
+  await coupon.fill("NOPE");
+  await main.getByRole("button", { name: "Apply" }).click();
+  await expect(main.getByText("This coupon code is not valid.")).toBeVisible();
+  await coupon.fill(COUPON);
+  await main.getByRole("button", { name: "Apply" }).click();
+  await expect(main.getByRole("button", { name: `Remove coupon ${COUPON}` })).toBeVisible();
+  await main.getByRole("button", { name: `Remove coupon ${COUPON}` }).click();
+
+  await main.getByRole("button", { name: "Remove item" }).click();
+  await expect(main.getByRole("button", { name: "Remove item" })).toHaveCount(0);
+});
+
+test("checkout refuses an incomplete form without calling the shop", async ({ page }) => {
+  const shop = await mockShop(page);
+  await addFirstProductFromHome(page);
+  await page.goto("/checkout/");
+  await page.getByRole("button", { name: "Place Order" }).click();
+  await expect(page.locator("#checkout-name-error")).toBeVisible();
+  await expect(page.locator("#checkout-name")).toBeFocused();
+  await page.locator("#checkout-name").fill("Rahim");
+  await page.locator("#checkout-phone").fill("123");
+  await page.getByRole("button", { name: "Place Order" }).click();
+  await expect(page.locator("#checkout-phone-error")).toBeVisible();
+  expect(shop.checkouts).toHaveLength(0);
+});
+
+test("cash on delivery order reaches success once and tracks Purchase once", async ({ page }) => {
+  const shop = await mockShop(page);
+  await addFirstProductFromHome(page);
+  await page.goto("/checkout/");
+  await fillCheckout(page);
+  // Delivery is priced by the area, and the total follows it.
+  await expect(page.getByText("৳60").first()).toBeVisible();
+  await expect(page.getByText("৳560").first()).toBeVisible();
+  await page.getByRole("button", { name: "Place Order" }).click();
+
+  await expect(page).toHaveURL(/\/checkout\/success\/?\?order=9001/);
+  await expect(page.getByText("9001").first()).toBeVisible();
+
+  expect(shop.checkouts).toHaveLength(1);
+  const { body, idempotencyKey } = shop.checkouts[0];
+  expect(idempotencyKey).toBeTruthy();
+  expect(body.payment_method).toBe("cod");
+  expect(body.billing_address).toMatchObject({
+    first_name: "Rahim",
+    // Woo refuses an order with no last name; single names are common here.
+    last_name: "-",
+    phone: "01712345678",
+    city: "Dhaka Sadar",
+    state: "BD-13",
+    country: "BD",
+  });
+
+  await expect.poll(() => pixelEvents(page)).toContain("Purchase");
+  await page.reload();
+  await expect(page.getByText("9001").first()).toBeVisible();
+  expect((await pixelEvents(page)).filter((e) => e === "Purchase")).toHaveLength(1);
+
+  await page.goto("/my-orders/");
+  await expect(page.getByText("9001").first()).toBeVisible();
+});
+
+test("a retried order reuses its idempotency key", async ({ page }) => {
+  const shop = await mockShop(page);
+  shop.failNextCheckouts(1);
+  await addFirstProductFromHome(page);
+  await page.goto("/checkout/");
+  await fillCheckout(page);
+  await page.getByRole("button", { name: "Place Order" }).click();
+  await expect(page.getByText("Temporary shop error")).toBeVisible();
+  await page.getByRole("button", { name: "Place Order" }).click();
+  await expect(page).toHaveURL(/\/checkout\/success/);
+  expect(shop.checkouts).toHaveLength(2);
+  expect(shop.checkouts[1].idempotencyKey).toBe(shop.checkouts[0].idempotencyKey);
+});
+
+test("bKash requires a transaction id and sends it with the order", async ({ page }) => {
+  const shop = await mockShop(page);
+  await addFirstProductFromHome(page);
+  await page.goto("/checkout/");
+  await fillCheckout(page);
+  await page.getByRole("radio", { name: /bKash/ }).check();
+  await page.getByRole("button", { name: "Place Order" }).click();
+  await expect(page.locator("#checkout-trxId-error")).toBeVisible();
+  expect(shop.checkouts).toHaveLength(0);
+
+  await page.locator("#checkout-trxId").fill("TRX123");
+  await page.getByRole("button", { name: "Place Order" }).click();
+  await expect(page).toHaveURL(/\/checkout\/success/);
+  expect(shop.checkouts[0].body.payment_method).toBe("bkash");
+  expect(shop.checkouts[0].body.extensions.gedushop.trx_id).toBe("TRX123");
+});
+
+test("the abandoned-cart beacon sends the number typed at checkout", async ({ page }) => {
+  const shop = await mockShop(page);
+  await addFirstProductFromHome(page);
+  await page.goto("/checkout/");
+  await page.locator("#checkout-phone").fill("01712345678");
+  await expect.poll(() => shop.beacons.length, { timeout: 6000 }).toBe(1);
+  expect(shop.beacons[0].phone).toBe("01712345678");
+});
+
+test("category and shop pages list products", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/category/toys/");
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator('a[href^="/product/"]').first()).toBeVisible();
+  await page.goto("/shop/");
+  await expect(page.locator('a[href^="/product/"]').first()).toBeAttached();
+});

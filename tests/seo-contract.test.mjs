@@ -1,0 +1,52 @@
+// The SEO a redesign must not lose, checked against the built HTML in out/.
+// Run after `npm run build`.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+
+const SITE = "https://gedushop.com";
+const html = (path) => readFileSync(join("out", path, "index.html"), "utf8");
+const canonical = (page) => page.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/)?.[1];
+const description = (page) => page.match(/<meta[^>]+name="description"[^>]+content="([^"]+)"/)?.[1];
+const h1Count = (page) => (page.match(/<h1[\s>]/g) ?? []).length;
+const jsonLd = (page) => (page.match(/application\/ld\+json/g) ?? []).length;
+const noindex = (page) => /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(page);
+
+const productSlug = readdirSync("out/product").find((name) => existsSync(join("out/product", name, "index.html")));
+
+const INDEXABLE = ["", "shop", "category/toys", `product/${productSlug}`, "combos", "about", "faq"];
+for (const path of INDEXABLE) {
+  test(`/${path} keeps its indexable metadata`, () => {
+    const page = html(path);
+    assert.ok(/<title>[^<]{10,}<\/title>/.test(page), "title");
+    assert.ok((description(page) ?? "").length >= 50, "meta description");
+    assert.equal(canonical(page), `${SITE}/${path ? `${path}/` : ""}`);
+    assert.equal(h1Count(page), 1, "exactly one h1");
+    assert.equal(noindex(page), false, "not noindexed");
+  });
+}
+
+for (const path of ["cart", "checkout", "wishlist", "my-orders", "track"]) {
+  test(`/${path} stays out of the index`, () => assert.ok(noindex(html(path))));
+}
+
+test("catalog pages ship products in the HTML, not after hydration", () => {
+  for (const path of ["", "shop", "category/toys"]) {
+    assert.ok((html(path).match(/href="\/product\//g) ?? []).length >= 12, path);
+  }
+});
+
+test("structured data survives on home and product pages", () => {
+  assert.ok(jsonLd(html("")) >= 1);
+  const product = html(`product/${productSlug}`);
+  assert.ok(product.includes('"@type":"Product"'), "Product schema");
+  assert.ok(product.includes('"@type":"BreadcrumbList"'), "Breadcrumbs");
+  assert.ok(product.includes('"offers"'), "Offer");
+});
+
+test("sitemap lists final trailing-slash URLs", () => {
+  const urls = [...readFileSync("out/sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(urls.length > 100);
+  for (const url of urls) assert.ok(url === SITE || url.endsWith("/"), url);
+});
