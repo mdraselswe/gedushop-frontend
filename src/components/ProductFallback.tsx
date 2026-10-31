@@ -84,7 +84,7 @@ export default function ProductFallback({ onMiss }: { onMiss: () => void }) {
         />
 
         <div className="space-y-4">
-          <h1 className="font-heading text-xl font-semibold tracking-tight text-plum-800 md:text-2xl">
+          <h1 className="font-heading text-xl font-bold text-plum-800 md:text-2xl">
             {product.name}
           </h1>
 
@@ -100,7 +100,7 @@ export default function ProductFallback({ onMiss }: { onMiss: () => void }) {
 
       {product.description && (
         <section className="mt-8 rounded-3xl bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-plum-100/50">
-          <h2 className="font-heading text-lg font-semibold tracking-tight text-plum-800">
+          <h2 className="font-heading text-lg font-bold text-plum-800">
             Details
           </h2>
           <div

@@ -34,7 +34,7 @@ export default function ComboContents({ product: initial }: { product: StoreProd
   return (
     <section className="mt-6 rounded-3xl bg-white p-5 shadow-[var(--shadow-soft)] ring-1 ring-plum-100/50">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="flex items-center gap-2 font-heading text-lg font-semibold tracking-tight text-plum-800">
+        <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-plum-800">
           <PackageCheck className="size-5 text-coral-500" strokeWidth={2.25} />
           What&rsquo;s in this combo
         </h2>
@@ -55,7 +55,7 @@ export default function ComboContents({ product: initial }: { product: StoreProd
           <li key={item.id} className="flex items-center gap-3 py-2.5">
             <Link
               href={`/product/${item.slug}`}
-              className="relative size-14 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-plum-50 to-coral-50/40"
+              className="relative size-14 shrink-0 overflow-hidden rounded-2xl bg-plum-50"
             >
               {item.image ? (
                 // Plain <img> for the same reason the cards use one — the static
@@ -101,7 +101,7 @@ export default function ComboContents({ product: initial }: { product: StoreProd
         </div>
         <div className="flex items-center justify-between">
           <span className="font-bold text-plum-700">Combo price</span>
-          <span className="text-lg font-extrabold tracking-tight text-plum-800 tabular-nums">
+          <span className="text-lg font-extrabold text-plum-800 tabular-nums">
             {formatPrice(prices.price, prices)}
           </span>
         </div>

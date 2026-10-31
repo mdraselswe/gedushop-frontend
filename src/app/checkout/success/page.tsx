@@ -3,7 +3,8 @@
 import Link from "@/components/Link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, type ComponentType, useEffect, useRef, useState } from "react";
-import { ArrowRight, CircleCheckBig, Clock3, Home, MapPin, PackageCheck, Phone, ReceiptText, Sparkles, Truck } from "lucide-react";
+import GeduBaby from "@/components/GeduBaby";
+import { ArrowRight, Clock3, Home, MapPin, PackageCheck, Phone, ReceiptText, Sparkles, Truck } from "lucide-react";
 import { fbSetUserData, fbTrack } from "@/lib/pixel";
 import { gaEvent } from "@/lib/ga";
 import { addOrder, hasOrder } from "@/lib/orderHistory";
@@ -165,15 +166,14 @@ function SuccessInner() {
       <OrderConfetti />
 
       <div className="overflow-hidden rounded-[2rem] bg-white shadow-[var(--shadow-lift)] ring-1 ring-plum-100/70">
-        <div className="relative bg-gradient-to-br from-emerald-50 via-white to-coral-50 px-5 pb-6 pt-8 text-center sm:px-8 sm:pt-10">
+        <div className="relative bg-mint-100 px-5 pb-6 pt-8 text-center sm:px-8 sm:pt-10">
           <div className="absolute left-5 top-5 flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-xs font-extrabold text-emerald-700 shadow-sm ring-1 ring-emerald-100">
             <Sparkles className="size-3.5" strokeWidth={2.5} />
             Success
           </div>
-          <span className="mx-auto flex size-24 items-center justify-center rounded-full bg-white shadow-[0_18px_45px_rgba(16,185,129,0.18)] ring-8 ring-emerald-100/80">
-            <CircleCheckBig className="size-12 text-emerald-500" strokeWidth={2.1} />
-          </span>
-          <h1 className="mt-5 font-heading text-3xl font-semibold text-plum-900 sm:text-4xl">Order confirmed!</h1>
+          <GeduBaby mood="wave" className="mx-auto size-32" />
+          <h1 className="mt-3 font-heading text-3xl font-bold text-plum-900 sm:text-4xl">Order confirmed!</h1>
+          <p lang="bn" className="mt-1 font-heading text-xl font-semibold text-plum-800">ধন্যবাদ! অর্ডারটি আমরা পেয়েছি</p>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-plum-500 sm:text-base">
             {isBkash
               ? "We received your order and will verify your bKash payment, then call you to confirm delivery."

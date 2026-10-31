@@ -45,7 +45,7 @@ export default function WishlistPage() {
 
   return (
     <div className="px-4 pt-4">
-      <h1 className="font-heading text-2xl font-semibold tracking-tight text-plum-800">My Wishlist</h1>
+      <h1 className="font-heading text-2xl font-bold text-plum-800">My Wishlist</h1>
 
       {loading ? (
         <div className="mt-4">

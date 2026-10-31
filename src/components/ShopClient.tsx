@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductBrowser from "@/components/ProductBrowser";
 import type { StoreCategory, StoreProduct } from "@/lib/types";
+import GeduBaby from "@/components/GeduBaby";
 
 interface Props {
   initialProducts: StoreProduct[];
@@ -45,10 +46,10 @@ function ShopContent({
 
   return (
     <div className="space-y-4 px-3 sm:px-4 lg:px-3 pt-3 sm:pt-4 lg:pt-3">
-      <div className="grain relative overflow-hidden rounded-2xl bg-gradient-to-r from-plum-700 via-plum-600 to-coral-500 px-5 py-5 text-white sm:px-7 sm:py-6">
-        <span aria-hidden className="absolute -right-10 -top-16 size-44 rounded-full bg-white/15 blur-2xl" />
-        <p className="relative text-[10px] font-extrabold uppercase tracking-[0.18em] text-white/60">Discover something lovely</p>
-        <h1 className="relative mt-1 font-heading text-2xl font-semibold tracking-tight md:text-3xl">{title}</h1>
+      <div className="page-banner bg-sky-100 px-5 py-5 sm:px-7 sm:py-6">
+        <GeduBaby mood="happy" className="page-banner-gedu" />
+        <h1 className="relative mt-1 font-heading text-2xl font-bold md:text-3xl">{title}</h1>
+        <p lang="bn" className="relative mt-1 text-sm text-plum-700">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
       </div>
       <ProductBrowser
         key={`${search ?? ""}|${sale ? "1" : ""}|${sortParam ?? ""}`}

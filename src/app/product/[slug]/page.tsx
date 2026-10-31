@@ -13,6 +13,7 @@ import ProductAssurance from "@/components/ProductAssurance";
 import Highlights from "@/components/Highlights";
 import StickyBuyBar from "@/components/StickyBuyBar";
 import Stars from "@/components/Stars";
+import GeduBaby from "@/components/GeduBaby";
 import { discountPercent } from "@/lib/format";
 import {
   getAllProducts,
@@ -206,7 +207,7 @@ export default async function ProductPage({ params }: Props) {
         />
 
         <div className="fancy-surface-strong flex min-w-0 flex-col rounded-2xl p-5 md:p-7">
-          <h1 className="font-heading text-2xl font-semibold leading-tight tracking-tight text-plum-800 md:text-3xl">
+          <h1 className="font-heading text-2xl font-semibold leading-tight text-plum-800 md:text-3xl">
             {product.name}
           </h1>
 
@@ -254,7 +255,7 @@ export default async function ProductPage({ params }: Props) {
 
       {product.description && (
         <section className="fancy-surface mt-8 rounded-[2rem] p-6 md:p-8">
-          <h2 className="font-heading text-lg font-semibold tracking-tight text-plum-800">Details</h2>
+          <h2 className="font-heading text-lg font-bold text-plum-800">Details</h2>
           <div
             className="mt-3 overflow-x-auto text-sm leading-relaxed text-plum-600 [&_a]:font-bold [&_a]:text-coral-500 [&_h1]:mt-4 [&_h1]:font-heading [&_h1]:text-base [&_h1]:font-semibold [&_h1]:text-plum-800 [&_h2]:mt-4 [&_h2]:font-heading [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-plum-800 [&_h3]:mt-4 [&_h3]:font-heading [&_h3]:font-semibold [&_h3]:text-plum-800 [&_img]:hidden [&_li]:my-1 [&_p]:my-3 [&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:whitespace-pre-wrap [&_pre]:break-words [&_pre]:rounded-xl [&_pre]:bg-plum-50 [&_pre]:p-3 [&_pre]:font-body [&_pre]:text-sm [&_strong]:text-plum-800 [&_table]:my-3 [&_table]:w-full [&_table]:table-fixed [&_table]:border-collapse [&_td]:border [&_td]:border-plum-100 [&_td]:px-3 [&_td]:py-2 [&_td]:align-top [&_td]:break-words [&_th]:border [&_th]:border-plum-100 [&_th]:bg-plum-50 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-bold [&_th]:text-plum-800 [&_th]:break-words [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-5"
             dangerouslySetInnerHTML={{ __html: product.description }}
@@ -272,7 +273,10 @@ export default async function ProductPage({ params }: Props) {
 
       {related.length > 0 && (
         <section className="mt-8">
-          <h2 className="mb-4 font-heading text-lg font-semibold tracking-tight text-plum-800">You may also like</h2>
+          <div className="mb-3 flex items-center gap-2">
+            <GeduBaby mood="wow" className="size-12 shrink-0" />
+            <h2 lang="bn" className="font-heading text-2xl font-bold text-plum-900">আরও যা পছন্দ হতে পারে</h2>
+          </div>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />

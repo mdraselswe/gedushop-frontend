@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/contact";
+import GeduBaby from "@/components/GeduBaby";
 
 // lucide dropped brand icons — inline the Facebook mark.
 function Facebook({ className, strokeWidth }: { className?: string; strokeWidth?: number }) {
@@ -54,11 +55,10 @@ const CHANNELS = [
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 pt-4">
-      <section className="grain relative overflow-hidden rounded-2xl bg-gradient-to-br from-plum-700 via-plum-600 to-coral-500 p-6 text-white sm:p-8">
-        <span aria-hidden className="absolute -right-14 -top-20 size-52 rounded-full bg-white/12 blur-2xl" />
-        <p className="relative text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/60">We are here to help</p>
-        <h1 className="relative mt-1 font-heading text-3xl font-semibold tracking-tight md:text-4xl">Contact Us</h1>
-        <p className="relative mt-2 max-w-xl text-sm leading-relaxed text-white/80">Questions about an order or product? Reach us any of these ways — we&apos;re happy to help.</p>
+      <section className="page-banner bg-sky-100 p-6 sm:p-8">
+        <GeduBaby mood="wave" className="page-banner-gedu" />
+        <h1 className="relative mt-1 font-heading text-3xl font-bold md:text-4xl">Contact Us</h1>
+        <p className="relative mt-2 max-w-xl text-sm leading-relaxed text-plum-700">Questions about an order or product? Reach us any of these ways — we&apos;re happy to help.</p>
       </section>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -76,7 +76,7 @@ export default function ContactPage() {
                 <Icon className="size-5" strokeWidth={2.25} />
               </span>
               <span className="min-w-0">
-                <span className="block text-xs font-bold uppercase tracking-wide text-plum-400">{label}</span>
+                <span className="block text-xs font-bold text-plum-400">{label}</span>
                 <span className="block truncate font-extrabold text-plum-700">{value}</span>
                 <span className="block text-xs font-semibold text-plum-400">{note}</span>
               </span>

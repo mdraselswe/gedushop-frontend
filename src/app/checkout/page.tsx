@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 export default function CheckoutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pt-4">
-      <p className="section-kicker">Final step</p>
-      <h1 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-plum-800">Checkout</h1>
+      <h1 lang="bn" className="font-heading text-3xl font-bold text-plum-900">অর্ডার সম্পন্ন করুন</h1>
+      <p lang="bn" className="mt-1 text-sm text-plum-600">পণ্য হাতে পেয়ে তারপর দাম দিন।</p>
       <CheckoutForm />
     </div>
   );

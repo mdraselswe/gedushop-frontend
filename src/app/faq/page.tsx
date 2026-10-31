@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
-import { ArrowRight, CircleHelp, PackageCheck, RotateCcw, Sparkles, Truck } from "lucide-react";
+import { ArrowRight, CircleHelp, PackageCheck, RotateCcw, Truck } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { DeliveryFaqAnswer } from "@/components/DeliverySettingsCopy";
 import FaqItem from "@/components/FaqItem";
 import { serializeJsonLd } from "@/lib/jsonLd";
+import GeduBaby from "@/components/GeduBaby";
 
 export const metadata: Metadata = {
   title: "FAQ — Frequently Asked Questions",
@@ -85,22 +86,18 @@ export default function FaqPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
 
-      <section className="grain relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-plum-700 via-plum-600 to-coral-500 px-5 py-7 text-white sm:px-8 sm:py-9">
-        <div aria-hidden="true" className="absolute -right-14 -top-16 -z-10 size-48 rounded-full bg-white/10 blur-2xl" />
-        <div aria-hidden="true" className="absolute -bottom-20 left-1/3 -z-10 size-52 rounded-full bg-coral-300/20 blur-3xl" />
+      <section className="page-banner bg-sun-100 px-5 py-7 sm:px-8 sm:py-9">
+        <GeduBaby mood="wow" className="page-banner-gedu" />
 
         <div className="flex items-start gap-4">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20 backdrop-blur-sm sm:size-14">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white ring-1 ring-plum-100 sm:size-14">
             <CircleHelp className="size-6 sm:size-7" strokeWidth={2} />
           </span>
           <div>
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-white/70">
-              <Sparkles className="size-3.5" /> Help centre
-            </div>
-            <h1 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
+            <h1 className="font-heading text-2xl font-bold sm:text-3xl md:text-4xl">
               Questions? We have answers.
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-plum-700 sm:text-base">
               Quick, clear information about ordering, payment, delivery, tracking and returns.
             </p>
           </div>
@@ -112,7 +109,7 @@ export default function FaqPage() {
             { label: "Delivery", icon: Truck },
             { label: "Returns", icon: RotateCcw },
           ].map(({ label, icon: Icon }) => (
-            <div key={label} className="flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-white/10 px-2 py-3 text-center ring-1 ring-white/15 backdrop-blur-sm sm:flex-row sm:gap-2">
+            <div key={label} className="flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-white px-2 py-3 text-center ring-1 ring-plum-100 backdrop-blur-sm sm:flex-row sm:gap-2">
               <Icon className="size-4.5" strokeWidth={2.25} />
               <span className="text-xs font-extrabold sm:text-sm">{label}</span>
             </div>

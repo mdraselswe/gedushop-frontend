@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/shop", label: "Shop", tint: "hover:bg-sky-100" },
   { href: "/combos", label: "Combos", tint: "hover:bg-mint-100" },
   { href: "/my-orders", label: "My Orders", tint: "hover:bg-sun-100" },
+  { href: "/play", label: "খেলাঘর", tint: "hover:bg-bubble-100" },
   { href: "/about", label: "About", tint: "hover:bg-bubble-100" },
   { href: "/contact", label: "Contact", tint: "hover:bg-sky-100" },
 ] as const;

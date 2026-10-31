@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ShoppingBag } from "lucide-react";
 import CartView from "@/components/CartView";
+import GeduBaby from "@/components/GeduBaby";
 
 export const metadata: Metadata = {
   title: "Your Cart",
@@ -10,9 +11,10 @@ export const metadata: Metadata = {
 export default function CartPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 pt-4">
-      <div className="grain flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-plum-700 to-plum-500 p-5 text-white">
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20"><ShoppingBag className="size-6" /></span>
-        <div><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-white/60">Almost yours</p><h1 className="font-heading text-2xl font-semibold tracking-tight">Your Cart</h1></div>
+      <div className="page-banner bg-sky-100 flex items-center gap-4 p-5">
+        <GeduBaby mood="wave" className="page-banner-gedu" />
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-white ring-1 ring-plum-100"><ShoppingBag className="size-6" /></span>
+        <div><h1 className="font-heading text-2xl font-bold" lang="bn">আপনার কার্ট</h1></div>
       </div>
       <CartView />
     </div>

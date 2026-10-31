@@ -180,7 +180,7 @@ export default function RoutePopup() {
             <Gift className="size-6" strokeWidth={2.25} />
           </span>
           <div className="relative max-w-[22rem] rounded-2xl bg-plum-950/28 p-3 ring-1 ring-white/16 backdrop-blur-sm sm:max-w-md sm:p-4">
-            <h2 id="route-popup-title" className="font-heading text-2xl font-semibold leading-tight tracking-tight text-white drop-shadow-sm sm:text-3xl">
+            <h2 id="route-popup-title" className="font-heading text-2xl font-semibold leading-tight text-white drop-shadow-sm sm:text-3xl">
               {popup.title}
             </h2>
           </div>
@@ -204,7 +204,7 @@ export default function RoutePopup() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={closePopup}
-                  className="rounded-full bg-gradient-to-r from-coral-500 to-coral-600 px-6 py-3 text-center text-sm font-extrabold text-white shadow-[var(--shadow-coral)] transition-all hover:brightness-105 active:scale-[0.98]"
+                  className="rounded-full bg-coral-500 px-6 py-3 text-center text-sm font-extrabold text-white shadow-[var(--shadow-coral)] transition-all hover:brightness-105 active:scale-[0.98]"
                 >
                   {ctaLabel}
                 </a>
@@ -212,7 +212,7 @@ export default function RoutePopup() {
                 <Link
                   href={ctaUrl}
                   onClick={closePopup}
-                  className="rounded-full bg-gradient-to-r from-coral-500 to-coral-600 px-6 py-3 text-center text-sm font-extrabold text-white shadow-[var(--shadow-coral)] transition-all hover:brightness-105 active:scale-[0.98]"
+                  className="rounded-full bg-coral-500 px-6 py-3 text-center text-sm font-extrabold text-white shadow-[var(--shadow-coral)] transition-all hover:brightness-105 active:scale-[0.98]"
                 >
                   {ctaLabel}
                 </Link>

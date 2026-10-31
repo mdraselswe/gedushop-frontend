@@ -108,8 +108,8 @@ export default function FreeShippingBar({
           <div
             className={`h-full rounded-full transition-all duration-700 ease-out ${
               achieved
-                ? "bg-gradient-to-r from-emerald-400 to-emerald-500 shadow-xs shadow-emerald-500/20"
-                : "bg-gradient-to-r from-coral-400 via-coral-500 to-coral-600 shadow-xs shadow-coral-500/20"
+                ? "bg-emerald-500 shadow-xs shadow-emerald-500/20"
+                : "bg-coral-500 shadow-xs shadow-coral-500/20"
             }`}
             style={{ width: `${achieved ? 100 : pct}%` }}
           />
@@ -132,7 +132,7 @@ export default function FreeShippingBar({
             >
               <div className="relative flex items-center justify-center animate-car-jump">
                 {/* Delivery Car Body */}
-                <div className="flex size-7 items-center justify-center rounded-lg bg-gradient-to-r from-coral-500 to-coral-600 text-white shadow-md shadow-coral-500/35 ring-2 ring-coral-200">
+                <div className="flex size-7 items-center justify-center rounded-lg bg-coral-500 text-white shadow-md shadow-coral-500/35 ring-2 ring-coral-200">
                   <Truck className="size-4" strokeWidth={2.3} />
                 </div>
 

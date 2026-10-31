@@ -7,6 +7,7 @@ import { categoryIcon } from "@/lib/categoryIcons";
 import { getCategories, getCategoryBySlug, getProductsPaged } from "@/lib/wp";
 import { productCardPayloads } from "@/lib/productCardPayload";
 import { serializeJsonLd } from "@/lib/jsonLd";
+import GeduBaby from "@/components/GeduBaby";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gedushop.com";
 const PER_PAGE = 24;
@@ -77,16 +78,16 @@ export default async function PagedCategoryPage({ params }: Props) {
         { label: category.name, href: `/category/${category.slug}/` },
         { label: `Page ${page}` },
       ]} />
-      <div className="grain relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-plum-700 via-plum-600 to-coral-500 p-5 text-white md:p-7">
-        <span aria-hidden className="absolute -right-12 -top-20 size-52 rounded-full bg-white/12 blur-2xl" />
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 md:size-16">
+      <div className="page-banner bg-mint-100 flex items-center gap-4 p-5 md:p-7">
+        <GeduBaby mood="happy" className="page-banner-gedu" />
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white md:size-16">
           {categoryIconElement}
         </span>
         <div className="relative min-w-0">
-          <h1 className="font-heading text-2xl font-semibold leading-tight tracking-tight md:text-3xl">
+          <h1 className="font-heading text-2xl font-bold leading-tight md:text-3xl">
             {category.name} — Page {page}
           </h1>
-          <p className="mt-1 text-sm opacity-90">More {category.name.toLowerCase()} available from GeduShop</p>
+          <p className="mt-1 text-sm text-plum-700">More {category.name.toLowerCase()} available from GeduShop</p>
         </div>
       </div>
       <ProductBrowser

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Radar } from "lucide-react";
 import OrderTracker from "@/components/OrderTracker";
+import GeduBaby from "@/components/GeduBaby";
 
 export const metadata: Metadata = {
   title: "Track Your Order",
@@ -10,9 +11,10 @@ export const metadata: Metadata = {
 export default function TrackPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 pt-4">
-      <div className="grain flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-plum-700 via-plum-600 to-coral-500 p-5 text-white sm:p-6">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20"><Radar className="size-6" /></span>
-        <div><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-white/60">Live progress</p><h1 className="font-heading text-2xl font-semibold tracking-tight">Track Your Order</h1><p className="mt-1 text-sm text-white/75">Enter your order number and mobile number — no login needed.</p></div>
+      <div className="page-banner bg-sky-100 flex items-center gap-4 p-5 sm:p-6">
+        <GeduBaby mood="wow" className="page-banner-gedu" />
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white ring-1 ring-plum-100"><Radar className="size-6" /></span>
+        <div><h1 className="font-heading text-2xl font-bold">Track Your Order</h1><p className="mt-1 text-sm text-plum-700">Enter your order number and mobile number — no login needed.</p></div>
       </div>
       <OrderTracker />
     </div>

@@ -59,6 +59,8 @@ export default function Footer({ categories }: { categories: StoreCategory[] }) 
             <li><FooterTopLink href="/shop?sort=date" className="transition-colors hover:text-sun-300">New arrivals</FooterTopLink></li>
             <li><FooterTopLink href="/my-orders" className="transition-colors hover:text-sun-300">My orders</FooterTopLink></li>
             <li><FooterTopLink href="/track" className="transition-colors hover:text-sun-300">Track order</FooterTopLink></li>
+            <li><FooterTopLink href="/play" className="transition-colors hover:text-sun-300">খেলাঘর</FooterTopLink></li>
+            <li><FooterTopLink href="/gift-finder" className="transition-colors hover:text-sun-300">উপহার খুঁজুন</FooterTopLink></li>
             <li><FooterTopLink href="/faq" className="transition-colors hover:text-sun-300">FAQ &amp; Help</FooterTopLink></li>
           </ul>
         </div>

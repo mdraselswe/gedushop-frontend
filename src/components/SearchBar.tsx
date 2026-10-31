@@ -237,7 +237,7 @@ function SearchBarInner() {
     history.length === 0 ? null : (
       <div className="py-1">
         <div className="flex items-center justify-between px-4 pb-1 pt-2.5">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-plum-400">Recent searches</span>
+          <span className="text-[11px] font-extrabold text-plum-400">Recent searches</span>
           <button
             type="button"
             onClick={() => {

@@ -424,7 +424,7 @@ export default function ProductBrowser({
           <div className="absolute inset-0 bg-plum-900/40 backdrop-blur-sm" onClick={() => setFilterOpen(false)} />
           <div className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:inset-y-0 sm:right-0 sm:left-auto sm:max-h-none sm:w-[24rem] sm:rounded-none">
             <div className="sticky top-0 flex items-center justify-between border-b border-plum-100 bg-white px-5 py-4">
-              <h2 className="font-heading text-lg font-semibold tracking-tight text-plum-800">Filters</h2>
+              <h2 className="font-heading text-lg font-bold text-plum-800">Filters</h2>
               <button onClick={() => setFilterOpen(false)} aria-label="Close" className="rounded-full p-1.5 text-plum-500 hover:bg-plum-50">
                 <X className="size-5" strokeWidth={2.5} />
               </button>
@@ -533,7 +533,7 @@ function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-plum-400">{title}</h3>
+      <h3 className="mb-2.5 text-xs font-extrabold text-plum-400">{title}</h3>
       {children}
     </div>
   );

@@ -6,8 +6,9 @@ import { useCart } from "@/context/CartContext";
 import { decodeEntities } from "@/lib/decode";
 import { formatPrice } from "@/lib/format";
 import { cartItemsTotal } from "@/lib/cart-total";
-import { CartIcon, MinusIcon, PlusIcon, TrashIcon } from "./Icons";
+import { MinusIcon, PlusIcon, TrashIcon } from "./Icons";
 import CouponField from "./CouponField";
+import GeduBaby from "./GeduBaby";
 import FreeShippingBar from "./FreeShippingBar";
 import CartSkeleton from "./CartSkeleton";
 
@@ -30,9 +31,8 @@ export default function CartView() {
   if (!cart || cart.items.length === 0) {
     return (
       <div className="mt-10 flex flex-col items-center gap-3 text-center">
-        <span className="flex size-20 items-center justify-center rounded-full bg-plum-50">
-          <CartIcon className="size-9 text-plum-400" strokeWidth={1.75} />
-        </span>
+        <GeduBaby mood="sad" className="size-28" />
+        <p lang="bn" className="font-heading text-xl font-bold text-plum-800">কার্ট এখনো খালি</p>
         <p className="font-semibold text-plum-500">Your cart is empty</p>
         <Link
           href="/"
@@ -54,7 +54,7 @@ export default function CartView() {
           <div key={item.key} className="fancy-surface flex items-center gap-3 rounded-2xl p-3 transition-[border-color,box-shadow] duration-200 ease-out hover:border-coral-100 hover:shadow-[var(--shadow-lift)]">
             <Link
               href={slug ? `/product/${slug}` : "#"}
-              className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-plum-50 to-coral-50/40"
+              className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-plum-50"
             >
               {item.images[0] && (
                 <Image src={item.images[0].thumbnail || item.images[0].src} alt={decodeEntities(item.name)} fill sizes="64px" className="object-cover" />

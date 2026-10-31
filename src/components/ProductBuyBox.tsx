@@ -182,7 +182,7 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
   return (
     <>
       <div className="mt-4 flex items-baseline gap-2.5">
-        <span className="text-3xl font-extrabold tracking-tight text-plum-700 tabular-nums">
+        <span className="font-heading text-4xl font-bold text-plum-900 tabular-nums">
           {formatPrice(shownPrices.price, shownPrices)}
         </span>
         {shownOnSale && (
@@ -191,7 +191,7 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
               {formatPrice(shownPrices.regular_price, shownPrices)}
             </span>
             {discount && (
-              <span className="rounded-full bg-coral-500 px-2.5 py-1 text-xs font-extrabold text-white shadow-[var(--shadow-coral)]">
+              <span className="-rotate-3 rounded-lg bg-sun-300 px-2 py-0.5 font-heading text-sm font-bold text-plum-900 shadow-[0_2px_0_var(--color-sun-500)]">
                 -{discount}%
               </span>
             )}
@@ -297,7 +297,7 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
             <button
               onClick={() => addItem(product.id, qty, variation)}
               disabled={busy || needsSelection || !available}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-plum-600 bg-white py-3 text-sm font-extrabold text-plum-700 transition-all hover:bg-plum-50 active:scale-[0.98] disabled:opacity-60"
+              className="toy-press flex flex-1 items-center justify-center gap-2 rounded-full bg-sky-100 py-3 text-sm font-bold text-plum-900 [--lip:var(--color-sky-300)] hover:bg-sky-300 disabled:opacity-60"
             >
               <ShoppingCart className="size-4.5" strokeWidth={2.25} />
               {needsSelection ? "Select options" : !available ? "Out of stock" : "Add to Cart"}
@@ -305,7 +305,7 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
             <button
               onClick={buyNow}
               disabled={busy || needsSelection || !available}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-coral-500 py-3 text-sm font-extrabold text-white shadow-[var(--shadow-coral)] transition-all hover:bg-coral-600 active:scale-[0.98] disabled:opacity-60"
+              className="toy-press flex flex-1 items-center justify-center gap-2 rounded-full bg-coral-500 py-3 text-sm font-bold text-white hover:bg-coral-600 disabled:opacity-60"
             >
               {buying ? <Loader2 className="size-4.5 animate-spin" /> : <Zap className="size-4.5" strokeWidth={2.25} />}
               Buy Now

@@ -11,6 +11,7 @@ import { useDialogFocus } from "@/lib/useDialogFocus";
 import { CartIcon, CloseIcon, MinusIcon, PlusIcon, TrashIcon } from "./Icons";
 import FreeShippingBar from "./FreeShippingBar";
 import CouponField from "./CouponField";
+import GeduBaby from "./GeduBaby";
 
 function productSlug(permalink?: string): string | null {
   if (!permalink) return null;
@@ -63,9 +64,7 @@ export default function CartDrawer() {
       <div className="flex-1 overflow-y-auto">
         {!cart || cart.items.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-            <span className="flex size-16 items-center justify-center rounded-full bg-plum-50">
-              <CartIcon className="size-8 text-plum-400" strokeWidth={1.75} />
-            </span>
+            <GeduBaby mood="sad" className="size-24" />
             <p className="text-sm font-semibold text-plum-400">Cart is empty</p>
           </div>
         ) : (

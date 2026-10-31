@@ -86,7 +86,7 @@ export default function CategorySeoContent({ slug }: { slug: string }) {
 
   return (
     <section className="fancy-surface rounded-2xl p-5 md:p-6">
-      <h2 className="font-heading text-lg font-semibold tracking-tight text-plum-800">{section.heading}</h2>
+      <h2 className="font-heading text-lg font-bold text-plum-800">{section.heading}</h2>
       <div className="mt-2 space-y-2 text-sm leading-relaxed text-plum-600">
         {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>

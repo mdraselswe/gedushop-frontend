@@ -51,7 +51,7 @@ export default function RecentlyViewed({ excludeSlug, title = "Recently viewed" 
   return (
     <section className="mt-8">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="font-heading text-lg font-semibold tracking-tight text-plum-800">{title}</h2>
+        <h2 className="font-heading text-lg font-bold text-plum-800">{title}</h2>
         {(canScrollLeft || canScrollRight) && (
           <div className="hidden items-center gap-2 md:flex">
             <button type="button" onClick={() => scrollByCards(-1)} disabled={!canScrollLeft} aria-label="Scroll left" className={arrowBtn}>
@@ -70,7 +70,7 @@ export default function RecentlyViewed({ excludeSlug, title = "Recently viewed" 
             href={`/product/${p.slug}`}
             className="group w-36 shrink-0 overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-soft)] ring-1 ring-plum-100/50 transition-[box-shadow,ring-color] duration-300 ease-out hover:shadow-[var(--shadow-lift)] hover:ring-coral-200"
           >
-            <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-plum-50 to-coral-50/40">
+            <div className="relative aspect-square overflow-hidden bg-plum-50">
               {p.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

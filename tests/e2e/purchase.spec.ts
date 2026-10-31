@@ -233,6 +233,71 @@ test("GSAP loads on home and moves the toys, but stays off other pages", async (
   await expect(page.locator("[data-cloud]").first()).toHaveAttribute("transform", /matrix|translate/, { timeout: 5000 });
 });
 
+test("coloring fills a shape and clearing resets it", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/coloring/");
+  await page.getByRole("button", { name: "সবুজ" }).click();
+  const part = page.locator('[data-part="0-0"]');
+  await part.click();
+  await expect(part).toHaveAttribute("fill", "#6fcf8e");
+  await page.getByRole("button", { name: "মুছে ফেলি" }).click();
+  await expect(part).toHaveAttribute("fill", "#fff");
+});
+
+test("matching every pair wins the game", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/match/");
+  for (let pair = 0; pair < 6; pair++) {
+    await page.locator(`[data-card="w${pair}"]`).click();
+    await page.locator(`[data-card="p${pair}"]`).click();
+    // The last pair ends the round, which replaces the grid.
+    if (pair < 5) await expect(page.locator(`[data-card="p${pair}"]`)).toHaveClass(/bg-mint-100/);
+  }
+  await expect(page.getByText("বাহ! সব মিলে গেছে!")).toBeVisible();
+});
+
+test("popping the named letter five times wins the balloon game", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await mockShop(page);
+  await page.goto("/play/balloons/");
+  for (let i = 0; i < 5; i++) {
+    const target = await page.locator("[data-target]").textContent();
+    await page.locator(`[data-balloon="${target}"]`).first().click();
+    await expect(page.getByText(`${i + 1} / 5`).or(page.getByText("দারুণ"))).toBeVisible();
+  }
+  await expect(page.getByText("দারুণ! সব বেলুন ফুটেছে!")).toBeVisible();
+});
+
+test("letters show their word and picture", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/letters/");
+  await page.getByRole("button", { name: "ক", exact: true }).click();
+  await expect(page.locator("[data-letter-card]")).toContainText("কলা");
+});
+
+test("gift finder ends on a filtered category", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/gift-finder/");
+  await page.getByRole("button", { name: "১-৩ বছর" }).click();
+  await page.getByRole("button", { name: "খেলনা" }).click();
+  await page.getByRole("link", { name: "৫০০ টাকার মধ্যে" }).click();
+  await expect(page).toHaveURL(/\/category\/toys\/?\?max_price=500/);
+});
+
+test("scratch card stays hidden without the plugin and reveals a code with it", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/");
+  await expect(page.getByRole("link", { name: /ছবি রং করি/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "গেদুর উপহার কার্ড" })).toHaveCount(0);
+
+  await page.route("**/wp/gedushop/v1/reward/status", (route) => route.fulfill({ json: { enabled: true } }));
+  await page.route("**/wp/gedushop/v1/reward/claim", (route) => route.fulfill({ json: { code: "GEDU-TEST12" } }));
+  await page.reload();
+  await page.getByRole("button", { name: "কার্ড নিন" }).click();
+  await page.getByRole("button", { name: "ঘষতে না চাইলে এখানে চাপুন" }).click();
+  await expect(page.locator("[data-reward-code]")).toHaveText("GEDU-TEST12");
+});
+
 test("category and shop pages list products", async ({ page }) => {
   await mockShop(page);
   await page.goto("/category/toys/");

@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function CheckoutLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="checkout-route min-h-dvh w-full bg-[radial-gradient(circle_at_top_right,rgba(233,109,101,0.12),transparent_35%),linear-gradient(180deg,#fffafc,#f7f5fb)]">
-      <header className="border-b border-white/80 bg-white/85 shadow-sm backdrop-blur-xl">
+    <div className="checkout-route min-h-dvh w-full bg-cream">
+      <header className="border-b-2 border-plum-100 bg-white">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3">
           <Link href="/" aria-label="Back to GeduShop">
             <Image src="/logo-light.webp" alt="GeduShop" width={277} height={200} className="h-11 w-auto" loading="eager" />

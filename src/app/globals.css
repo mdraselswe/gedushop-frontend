@@ -98,15 +98,13 @@ body {
 
 /* Shared low-cost surfaces used across the storefront redesign. */
 .fancy-surface {
-  border: 1px solid color-mix(in srgb, var(--color-plum-100) 72%, white);
-  background: rgba(255, 255, 255, 0.8);
-  box-shadow: var(--shadow-soft);
+  border: 2px solid var(--color-plum-100);
+  background: #fff;
 }
 
 .fancy-surface-strong {
-  border: 1px solid color-mix(in srgb, var(--color-plum-100) 74%, white);
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: var(--shadow-float);
+  border: 2px solid var(--color-plum-100);
+  background: #fff;
 }
 
 .section-kicker {
@@ -233,6 +231,33 @@ body {
   contain-intrinsic-size: auto var(--offscreen-height, 1200px);
 }
 
+/* Top of an inner page: a tinted panel with Gedu leaning in from the corner. */
+.page-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-blob);
+  color: var(--color-plum-900);
+  padding-right: 6.5rem !important;
+}
+.page-banner-gedu {
+  position: absolute;
+  right: 0.5rem;
+  bottom: -1.25rem;
+  z-index: -1;
+  width: 5.75rem;
+  height: auto;
+}
+@media (min-width: 768px) {
+  .page-banner {
+    padding-right: 9rem !important;
+  }
+  .page-banner-gedu {
+    right: 1.5rem;
+    width: 7.5rem;
+  }
+}
+
 .star-rating {
   display: inline-block;
   aspect-ratio: 5 / 1;
@@ -257,13 +282,12 @@ body {
 
 /* Chunky toy button: a solid lip that presses down when tapped. */
 .toy-press {
-  --lip: var(--color-coral-700);
-  box-shadow: 0 3px 0 var(--lip);
+  box-shadow: 0 3px 0 var(--lip, var(--color-coral-700));
   transition: transform 120ms var(--ease-settle), box-shadow 120ms var(--ease-settle), background-color 150ms;
 }
 .toy-press:active:not(:disabled) {
   transform: translateY(3px);
-  box-shadow: 0 0 0 var(--lip);
+  box-shadow: 0 0 0 var(--lip, var(--color-coral-700));
 }
 
 @keyframes gedu-blink {
@@ -360,4 +384,33 @@ body:has(.checkout-route) .site-chrome {
 
 body:has(.checkout-route) .site-page-shell {
   padding-right: 0 !important;
+}
+
+/* Balloon game. Without motion a balloon just waits at its own height. */
+.balloon {
+  top: 100%;
+  border-radius: 50% 50% 48% 48% / 45% 45% 55% 55%;
+  animation: balloon-rise var(--balloon-seconds) linear forwards;
+}
+@keyframes balloon-rise {
+  to {
+    transform: translateY(-34rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .balloon {
+    top: var(--balloon-top);
+    animation: none;
+  }
+}
+
+@media print {
+  .site-chrome,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
 }

@@ -86,7 +86,7 @@ export default function HomeSeoContent() {
           <span className="section-kicker">
             <Sparkles className="size-3" /> বেবি শপ বাংলাদেশ · Baby & Kids Store
           </span>
-          <h2 className="mt-2 font-heading text-xl font-semibold tracking-tight text-plum-800 md:text-2xl lg:text-3xl">
+          <h2 className="mt-2 font-heading text-xl font-bold text-plum-800 md:text-2xl lg:text-3xl">
             বাচ্চাদের খেলনা, পোশাক ও শিশুর প্রয়োজনীয় পণ্যের বিশ্বস্ত অনলাইন শপ — GeduShop
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-plum-600 sm:text-base">
@@ -130,7 +130,7 @@ export default function HomeSeoContent() {
 
         {/* Keyword Category Links */}
         <div className="mt-6">
-          <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-plum-400">
+          <h3 className="font-heading text-sm font-semibold text-plum-400">
             জনপ্রিয় ক্যাটাগরি সমূহ · Popular Collections
           </h3>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -186,7 +186,7 @@ export default function HomeSeoContent() {
       <div className="fancy-surface rounded-[1.75rem] p-5 sm:p-7">
         <div className="flex items-center gap-2 text-plum-800">
           <HelpCircle className="size-5 text-coral-500" />
-          <h2 className="font-heading text-lg font-semibold tracking-tight md:text-xl">
+          <h2 className="font-heading text-lg font-bold md:text-xl">
             সাধারণ জিজ্ঞাসা ও উত্তর (FAQ)
           </h2>
         </div>

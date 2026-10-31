@@ -66,6 +66,22 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+      <section lang="bn" className="grid gap-3 sm:grid-cols-2">
+        <Link href="/play" className="wiggle-on-hover flex items-center gap-3 rounded-3xl bg-bubble-100 p-4">
+          <GeduBaby mood="wave" className="wiggle-target size-16 shrink-0" />
+          <span>
+            <span className="block font-heading text-xl font-bold text-plum-900">গেদুর খেলাঘর</span>
+            <span className="block text-sm text-plum-700">রং করা, বর্ণ শেখা আর মজার গেম</span>
+          </span>
+        </Link>
+        <Link href="/gift-finder" className="wiggle-on-hover flex items-center gap-3 rounded-3xl bg-sun-100 p-4">
+          <GeduBaby mood="wow" className="wiggle-target size-16 shrink-0" />
+          <span>
+            <span className="block font-heading text-xl font-bold text-plum-900">উপহার খুঁজে দিই?</span>
+            <span className="block text-sm text-plum-700">বয়স আর বাজেট বলুন, পণ্য দেখাব</span>
+          </span>
+        </Link>
+      </section>
       <HomeSeoContent />
       <RecentlyViewed />
     </div>

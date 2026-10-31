@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "@/components/Link";
 import { BadgeCheck, Banknote, HeartHandshake, Truck } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import GeduBaby from "@/components/GeduBaby";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -21,14 +22,14 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-8 pt-4">
       {/* Hero */}
-      <section className="grain relative overflow-hidden rounded-2xl bg-gradient-to-br from-plum-600 to-coral-400 p-7 text-white md:p-10">
-        <span className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full bg-white/15 blur-2xl" aria-hidden />
+      <section className="page-banner bg-sun-100 p-7 md:p-10">
+        <GeduBaby mood="happy" className="page-banner-gedu" />
         <div className="relative z-10 flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-6">
-          <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-white/95 p-2 shadow-sm md:size-20">
+          <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-sm md:size-20">
             <Image src="/logo-light.webp" alt="GeduShop" width={277} height={200} className="h-[52px] w-auto" />
           </span>
           <div>
-            <h1 className="font-heading text-3xl font-semibold tracking-tight md:text-4xl">About GeduShop</h1>
+            <h1 className="font-heading text-3xl font-bold md:text-4xl">About GeduShop</h1>
             <p className="mt-2 max-w-[46ch] text-sm leading-relaxed opacity-95 md:text-base">
               A Bangladeshi online shop for baby items, toys and kids essentials — safe, fun and fairly priced.
             </p>
@@ -71,7 +72,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl bg-plum-50/60 p-8 text-center ring-1 ring-plum-100/50">
-        <h2 className="font-heading text-xl font-semibold tracking-tight text-plum-800">
+        <h2 className="font-heading text-xl font-bold text-plum-800">
           Ready to shop for your little one?
         </h2>
         <Link

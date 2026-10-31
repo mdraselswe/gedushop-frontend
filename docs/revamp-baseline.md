@@ -94,6 +94,22 @@ Home's measured LCP is 1.3 s against the simulated 4.5 s.
 Trade-off: offscreen cards start loading images later, so on a slow connection a fast
 scroll can show the card's tinted panel for a moment before the photo arrives.
 
+## After all phases: median of 3 runs, same setup as the performance pass
+
+| Page | Perf | A11y | SEO | FCP | LCP | TBT | CLS | Weight |
+|---|---|---|---|---|---|---|---|---|
+| Home (12 products) | 74 | 100 | 100 | 2.6 s | 4.5 s | 294 ms | 0.038 | 870 KiB |
+| Shop | 76 | 100 | 100 | 2.3 s | 4.5 s | 378 ms | 0.005 | 1,001 KiB |
+| Category (toys) | 78 | 100 | 100 | 2.3 s | 3.9 s | 295 ms | 0.020 | 997 KiB |
+| Checkout | 78 | 100 | 66* | 2.3 s | 3.9 s | 319 ms | 0 | 433 KiB |
+
+Home alone measured 78 with 91 ms TBT right after the 12-product change. Blocking
+time swings this much between runs on the same page, so read small moves as noise.
+
+Checkout did get worse: the Bangla heading pulls in the Bengali fonts, adding about
+130 KiB and moving FCP from 1.5 s to 2.3 s for someone landing there directly. Most
+shoppers arrive from another page with those fonts already cached.
+
 ## Lighthouse 12, mobile, live gedushop.com
 
 | Page | Perf | A11y | Best practices | SEO | LCP | TBT | CLS | Weight |

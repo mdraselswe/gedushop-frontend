@@ -3,7 +3,8 @@
 import Link from "@/components/Link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Banknote, Loader2, ShoppingCart } from "lucide-react";
+import { Banknote, Loader2 } from "lucide-react";
+import GeduBaby from "./GeduBaby";
 import { useCart } from "@/context/CartContext";
 import { decodeEntities } from "@/lib/decode";
 import { formatPrice } from "@/lib/format";
@@ -380,9 +381,7 @@ export default function CheckoutForm() {
   if (!cart || cart.items.length === 0) {
     return (
       <div className="mt-10 flex flex-col items-center gap-3 text-center">
-        <span className="flex size-20 items-center justify-center rounded-full bg-plum-50">
-          <ShoppingCart className="size-9 text-plum-400" strokeWidth={1.75} />
-        </span>
+        <GeduBaby mood="sad" className="size-28" />
         <p className="font-semibold text-plum-500">Your cart is empty — add something first</p>
         <Link href="/" className="rounded-full bg-coral-500 px-6 py-2.5 text-sm font-bold text-white hover:bg-coral-600">
           Start Shopping
@@ -584,12 +583,12 @@ export default function CheckoutForm() {
       </div>
 
       <div className="fancy-surface-strong h-fit rounded-3xl p-5 md:sticky md:top-20">
-        <h2 className="font-heading text-base font-semibold tracking-tight text-plum-800">Order Summary</h2>
+        <h2 className="font-heading text-base font-bold text-plum-800">Order Summary</h2>
         <ul className="mt-4 space-y-3">
           {cart.items.map((item) => (
             <li key={item.key} className="flex items-center gap-3">
               <div className="relative shrink-0">
-                <div className="size-14 overflow-hidden rounded-xl bg-gradient-to-br from-plum-50 to-coral-50/40 ring-1 ring-plum-100">
+                <div className="size-14 overflow-hidden rounded-xl bg-plum-50 ring-1 ring-plum-100">
                   {item.images[0] && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img

@@ -51,8 +51,8 @@ export default function ComboCrossSell({
   if (offers.length === 0) return null;
 
   return (
-    <section className="mt-5 rounded-3xl bg-gradient-to-br from-coral-50 to-plum-50 p-4 ring-1 ring-coral-100">
-      <h2 className="flex items-center gap-1.5 font-heading text-sm font-semibold tracking-tight text-plum-800">
+    <section className="mt-5 rounded-3xl bg-sun-100 p-4 ring-1 ring-coral-100">
+      <h2 className="flex items-center gap-1.5 font-heading text-sm font-bold text-plum-800">
         <Sparkles className="size-4 text-coral-500" strokeWidth={2.25} />
         Buy it as a set and save
       </h2>
@@ -91,7 +91,7 @@ export default function ComboCrossSell({
                     {combo.extensions?.gedushop?.combo?.free_shipping && " · FREE delivery"}
                   </span>
                 </span>
-                <span className="shrink-0 text-sm font-extrabold tracking-tight text-plum-700 tabular-nums">
+                <span className="shrink-0 text-sm font-extrabold text-plum-700 tabular-nums">
                   {formatPrice(combo.prices.price, combo.prices)}
                 </span>
               </Link>
