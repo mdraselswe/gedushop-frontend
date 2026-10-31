@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ImageOff, Truck } from "lucide-react";
 import type { StoreProduct } from "@/lib/types";
 import { discountPercent, formatPrice } from "@/lib/format";
@@ -8,7 +8,7 @@ import Stars from "./Stars";
 import WishlistButton from "./WishlistButton";
 import { productCardPayload } from "@/lib/productCardPayload";
 
-export default function ProductCard({ product }: { product: StoreProduct }) {
+export default function ProductCard({ product, priority = false }: { product: StoreProduct; priority?: boolean }) {
   const image = product.images[0];
   const discount = discountPercent(product.prices);
   const soldOut = !product.is_in_stock || !product.is_purchasable;
@@ -48,7 +48,8 @@ export default function ProductCard({ product }: { product: StoreProduct }) {
               srcSet={image.srcset}
               sizes={image.srcset ? "(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw" : undefined}
               alt={image.alt || product.name}
-              loading="lazy"
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -93,7 +94,7 @@ export default function ProductCard({ product }: { product: StoreProduct }) {
                   <span key={i} className="size-3 rounded-full ring-1 ring-plum-200" style={{ backgroundColor: h }} />
                 ))}
                 {swatches.length > 4 && (
-                  <span className="text-[10px] font-bold text-plum-300">+{swatches.length - 4}</span>
+                  <span className="text-[10px] font-bold text-plum-400">+{swatches.length - 4}</span>
                 )}
               </span>
             )}
@@ -104,7 +105,7 @@ export default function ProductCard({ product }: { product: StoreProduct }) {
                 would make free-delivery cards taller than the rest and break
                 the grid's alignment for the sake of one line. */}
             {freeDelivery && (
-              <span className="ml-auto flex shrink-0 items-center gap-0.5 text-emerald-600">
+              <span className="ml-auto flex shrink-0 items-center gap-0.5 text-emerald-700">
                 <Truck className="size-3" strokeWidth={2.25} />
                 <span className="text-[10px] font-extrabold uppercase tracking-wide">
                   Free delivery
@@ -129,7 +130,7 @@ export default function ProductCard({ product }: { product: StoreProduct }) {
           )}
         </div>
         {soldOut ? (
-          <span className="shrink-0 rounded-full bg-plum-100 px-2.5 py-1.5 text-[11px] font-extrabold text-plum-400 sm:px-3.5 sm:py-2 sm:text-xs">
+          <span className="shrink-0 rounded-full bg-plum-100 px-2.5 py-1.5 text-[11px] font-extrabold text-plum-600 sm:px-3.5 sm:py-2 sm:text-xs">
             Sold out
           </span>
         ) : needsOptions ? (

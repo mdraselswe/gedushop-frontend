@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/format";
 import { cartItemsTotal } from "@/lib/cart-total";
@@ -13,6 +13,7 @@ export default function HeaderCartButton() {
   return (
     <Link
       href="/cart"
+      aria-label={count > 0 ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"}
       onClick={(e) => {
         // Desktop: toggle the side drawer instead of leaving the page.
         if (window.innerWidth >= 1024) {

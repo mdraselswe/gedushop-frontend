@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import { ImageOff, Sparkles } from "lucide-react";
 import type { StoreProduct } from "@/lib/types";
@@ -86,7 +86,7 @@ export default function ComboCrossSell({
                   <span className="line-clamp-2 block text-sm font-semibold leading-snug text-plum-800">
                     {combo.name}
                   </span>
-                  <span className="mt-0.5 block text-xs font-extrabold text-emerald-600">
+                  <span className="mt-0.5 block text-xs font-extrabold text-emerald-700">
                     Save {formatPrice(String(saving), currency)}
                     {combo.extensions?.gedushop?.combo?.free_shipping && " · FREE delivery"}
                   </span>

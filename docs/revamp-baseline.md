@@ -16,6 +16,32 @@ same setup each time, not against the live-site runs below.
 
 \* Checkout is deliberately `noindex`, which is what lowers its SEO score.
 
+## After Phase 1, same setup (no gzip), for comparing with the table above
+
+| Page | Perf | A11y | LCP | TBT | Weight |
+|---|---|---|---|---|---|
+| Home | 56 | 96 | 13.4 s | 250 ms | 2,881 KiB |
+| Shop | 60 | 94 | 10.6 s | 210 ms | 2,688 KiB |
+| Category (toys) | 57 | 94 | 12.3 s | 230 ms | 2,823 KiB |
+| Checkout | 62 | 100 | 8.1 s | 450 ms | 1,113 KiB |
+
+## Phase 1 final: the reference for later phases (test server now gzips)
+
+| Page | Perf | A11y | Best practices | SEO | LCP | TBT | CLS | Weight |
+|---|---|---|---|---|---|---|---|---|
+| Home | 60 | 100 | 96 | 100 | 7.7 s | 390 ms | 0.005 | 1,890 KiB |
+| Shop | 49 | 100 | 96 | 100 | 6.1 s | 950 ms | 0 | 1,740 KiB |
+| Category (toys) | 64 | 100 | 96 | 100 | 7.2 s | 330 ms | 0.005 | 1,895 KiB |
+| Checkout | 78 | 100 | 96 | 66* | 4.8 s | 240 ms | 0 | 563 KiB |
+
+These are single runs and vary between runs. Each local run also includes about
+350 KiB of 404 pages from the API calls, and best practices loses its points to
+the same 404s. Home's measured LCP was 2.0 s against the simulated 7.7 s.
+
+Next performance target: the home HTML is 523 KiB raw (50 KiB gzipped), mostly
+serialized product data, and costs about 1 s of style and layout. Trim it when
+the product card is rebuilt.
+
 ## Lighthouse 12, mobile, live gedushop.com
 
 | Page | Perf | A11y | Best practices | SEO | LCP | TBT | CLS | Weight |

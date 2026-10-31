@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import { ArrowDownUp, Check, ChevronDown, PackageOpen, SlidersHorizontal, X } from "lucide-react";
 import ProductGrid from "@/components/ProductGrid";
@@ -319,7 +319,7 @@ export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
                 </div>
                 <div className="mt-3 flex items-center gap-2">
                   <input type="number" inputMode="numeric" min={0} placeholder="Min ৳" value={minPrice} onChange={(event) => setMinPrice(event.target.value)} className="w-full rounded-xl border border-plum-100 px-3 py-2 text-sm font-semibold text-plum-700 outline-none" />
-                  <span className="text-plum-300">–</span>
+                  <span className="text-plum-400">–</span>
                   <input type="number" inputMode="numeric" min={0} placeholder="Max ৳" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} className="w-full rounded-xl border border-plum-100 px-3 py-2 text-sm font-semibold text-plum-700 outline-none" />
                 </div>
               </Section>

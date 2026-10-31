@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductBuyBox from "@/components/ProductBuyBox";
@@ -235,7 +235,7 @@ export default async function ProductPage({ params }: Props) {
               </>
             )}
             <span className="text-plum-200">·</span>
-            <span className="text-xs font-semibold text-plum-300">SKU GS-{product.id}</span>
+            <span className="text-xs font-semibold text-plum-400">SKU GS-{product.id}</span>
           </div>
 
           <ProductBuyBox product={product} />

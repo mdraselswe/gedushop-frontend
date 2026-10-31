@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Check, CircleAlert, Loader2, PackageCheck, Search } from "lucide-react";
 import { decodeEntities } from "@/lib/decode";
 import { apiFetch, GEDU_API } from "@/lib/api";
@@ -110,7 +110,7 @@ function OrderTrackerInner() {
   }, []);
 
   const inputCls =
-    "w-full rounded-xl border border-plum-100 bg-white px-4 py-3 text-sm text-plum-800 placeholder:text-plum-300 outline-none";
+    "w-full rounded-xl border border-plum-100 bg-white px-4 py-3 text-sm text-plum-800 placeholder:text-plum-400 outline-none";
 
   const step = result ? (STATUS_STEP[result.status] ?? 0) : 0;
 
@@ -182,7 +182,7 @@ function OrderTrackerInner() {
                       <div className="flex flex-col items-center gap-1.5">
                         <span
                           className={`flex size-9 items-center justify-center rounded-full transition-colors ${
-                            done ? "bg-plum-600 text-white" : "bg-plum-100 text-plum-300"
+                            done ? "bg-plum-600 text-white" : "bg-plum-100 text-plum-400"
                           }`}
                         >
                           {i === STEPS.length - 1 ? (
@@ -193,7 +193,7 @@ function OrderTrackerInner() {
                             <span className="text-sm font-extrabold">{i + 1}</span>
                           )}
                         </span>
-                        <span className={`w-20 text-center text-[11px] font-bold leading-tight ${done ? "text-plum-700" : "text-plum-300"}`}>
+                        <span className={`w-20 text-center text-[11px] font-bold leading-tight ${done ? "text-plum-700" : "text-plum-400"}`}>
                           {label}
                         </span>
                       </div>
@@ -226,7 +226,7 @@ function OrderTrackerInner() {
                     {Number(result.shipping).toLocaleString("en-IN")}
                   </>
                 ) : (
-                  <span className="font-bold text-emerald-600">FREE</span>
+                  <span className="font-bold text-emerald-700">FREE</span>
                 )}
               </span>
             </div>

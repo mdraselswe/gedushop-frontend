@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -237,7 +237,7 @@ function SearchBarInner() {
     history.length === 0 ? null : (
       <div className="py-1">
         <div className="flex items-center justify-between px-4 pb-1 pt-2.5">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-plum-300">Recent searches</span>
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-plum-400">Recent searches</span>
           <button
             type="button"
             onClick={() => {
@@ -252,7 +252,7 @@ function SearchBarInner() {
         <ul>
           {history.map((h) => (
             <li key={h} className="flex items-center gap-3 px-4 py-2 transition-colors hover:bg-plum-50">
-              <Clock className="size-4 shrink-0 text-plum-300" strokeWidth={2.25} />
+              <Clock className="size-4 shrink-0 text-plum-400" strokeWidth={2.25} />
               <button
                 type="button"
                 onClick={() => searchTerm(h)}
@@ -264,7 +264,7 @@ function SearchBarInner() {
                 type="button"
                 onClick={() => forget(h)}
                 aria-label={`Remove ${h} from history`}
-                className="shrink-0 rounded-full p-1 text-plum-300 hover:text-coral-500"
+                className="shrink-0 rounded-full p-1 text-plum-400 hover:text-coral-500"
               >
                 <X className="size-3.5" strokeWidth={2.5} />
               </button>
@@ -290,7 +290,7 @@ function SearchBarInner() {
           if (results.length > 0 || (query.trim().length < MIN_CHARS && history.length > 0)) setOpen(true);
         }}
         placeholder="Search toys, baby items…"
-        className="w-full rounded-full border border-plum-100 bg-white py-2.5 pl-4 pr-16 text-sm text-plum-800 placeholder:text-plum-300 outline-none"
+        className="w-full rounded-full border border-plum-100 bg-white py-2.5 pl-4 pr-16 text-sm text-plum-800 placeholder:text-plum-400 outline-none"
       />
 
       {query && (
@@ -298,7 +298,7 @@ function SearchBarInner() {
           type="button"
           onClick={clear}
           aria-label="Clear search"
-          className="absolute right-10 top-1/2 -translate-y-1/2 rounded-full p-1 text-plum-300 transition-colors hover:text-plum-600"
+          className="absolute right-10 top-1/2 -translate-y-1/2 rounded-full p-1 text-plum-400 transition-colors hover:text-plum-600"
         >
           <X className="size-4" strokeWidth={2.5} />
         </button>
@@ -352,14 +352,14 @@ function SearchBarInner() {
                     }
                   }}
                   placeholder="Search toys, baby items…"
-                  className="w-full rounded-full border border-plum-100 bg-plum-50/50 py-2.5 pl-4 pr-10 text-plum-800 placeholder:text-plum-300 outline-none"
+                  className="w-full rounded-full border border-plum-100 bg-plum-50/50 py-2.5 pl-4 pr-10 text-plum-800 placeholder:text-plum-400 outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-plum-300"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-plum-400"
                   >
                     <X className="size-4" strokeWidth={2.5} />
                   </button>
@@ -369,14 +369,14 @@ function SearchBarInner() {
             <div className="flex-1 overflow-y-auto pb-8">
               {loading && (
                 <div className="flex justify-center pt-8">
-                  <Loader2 className="size-6 animate-spin text-plum-300" />
+                  <Loader2 className="size-6 animate-spin text-plum-400" />
                 </div>
               )}
               {!loading && query.trim().length >= MIN_CHARS && resultsList}
               {!loading &&
                 query.trim().length < MIN_CHARS &&
                 (historyList ?? (
-                  <p className="pt-10 text-center text-sm font-semibold text-plum-300">Type to search products…</p>
+                  <p className="pt-10 text-center text-sm font-semibold text-plum-400">Type to search products…</p>
                 ))}
             </div>
           </div>,

@@ -67,7 +67,7 @@ export default function RestockNotify({ productId }: { productId: number }) {
             }
           }}
           placeholder="01XXXXXXXXX"
-          className="min-w-0 flex-1 rounded-xl border border-plum-100 bg-white px-3 py-2.5 text-sm text-plum-800 placeholder:text-plum-300 outline-none"
+          className="min-w-0 flex-1 rounded-xl border border-plum-100 bg-white px-3 py-2.5 text-sm text-plum-800 placeholder:text-plum-400 outline-none"
         />
         <button
           type="button"

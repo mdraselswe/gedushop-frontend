@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Eye, X } from "lucide-react";
@@ -103,7 +103,7 @@ export default function QuickView({ product }: { product: StoreProduct }) {
                     {formatPrice(product.prices.price, product.prices)}
                   </span>
                   {product.on_sale && (
-                    <span className="text-sm text-plum-300 line-through">
+                    <span className="text-sm text-plum-400 line-through">
                       {formatPrice(product.prices.regular_price, product.prices)}
                     </span>
                   )}

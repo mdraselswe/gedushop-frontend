@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, type ComponentType, useEffect, useRef, useState } from "react";
 import { ArrowRight, CircleCheckBig, Clock3, Home, MapPin, PackageCheck, Phone, ReceiptText, Sparkles, Truck } from "lucide-react";
 import { fbSetUserData, fbTrack } from "@/lib/pixel";
+import { gaEvent } from "@/lib/ga";
 import { addOrder, hasOrder } from "@/lib/orderHistory";
 import OrderConfetti from "@/components/OrderConfetti";
 
@@ -144,6 +145,16 @@ function SuccessInner() {
       // when both sides send the identical string.
       `purchase_${order}`,
     );
+    gaEvent("purchase", {
+      transaction_id: order,
+      value: value ? Number(value) : 0,
+      items: lines.map((i) => ({
+        item_id: i.productId!,
+        item_name: i.name,
+        price: i.unitPrice,
+        quantity: i.qty,
+      })),
+    });
     markTracked(order);
   }, [order, value, snap, snapReady]);
 
@@ -240,7 +251,7 @@ function SuccessInner() {
 
                 <div className="mt-4 space-y-1.5 text-sm text-plum-500">
                   <Row label="Subtotal" value={snap.subtotal} />
-                  {snap.discount && <Row label="Discount" value={`-${snap.discount}`} accent="text-emerald-600" />}
+                  {snap.discount && <Row label="Discount" value={`-${snap.discount}`} accent="text-emerald-700" />}
                   <Row label="Delivery" value={snap.delivery} />
                   {snap.fee && <Row label="bKash charge" value={snap.fee} />}
                 </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import SearchBar from "./SearchBar";
 import HeaderNav from "./HeaderNav";
@@ -26,7 +26,7 @@ export default function Header() {
     >
       <div className="mx-auto flex max-w-[120rem] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 lg:px-6">
         <Link href="/" className="shrink-0 rounded-2xl transition-transform hover:scale-[1.02]" aria-label="GeduShop home">
-          <Image src="/logo-light.png" alt="GeduShop" width={77} height={56} className="h-12 w-auto md:h-14" priority />
+          <Image src="/logo-light.webp" alt="GeduShop" width={277} height={200} className="h-12 w-auto md:h-14" loading="eager" />
         </Link>
 
         <HeaderNav />

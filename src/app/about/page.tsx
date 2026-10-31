@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { BadgeCheck, Banknote, HeartHandshake, Truck } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
@@ -25,7 +25,7 @@ export default function AboutPage() {
         <span className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full bg-white/15 blur-2xl" aria-hidden />
         <div className="relative z-10 flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-6">
           <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-white/95 p-2 shadow-sm md:size-20">
-            <Image src="/logo-light.png" alt="GeduShop" width={72} height={52} className="h-auto w-auto" />
+            <Image src="/logo-light.webp" alt="GeduShop" width={277} height={200} className="h-[52px] w-auto" />
           </span>
           <div>
             <h1 className="font-heading text-3xl font-semibold tracking-tight md:text-4xl">About GeduShop</h1>

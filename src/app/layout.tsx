@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Noto_Sans_Bengali, Nunito } from "next/font/google";
+import { Baloo_Da_2, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
@@ -24,22 +24,23 @@ import Sidebar from "@/components/Sidebar";
 import { getCategories } from "@/lib/wp";
 import { HOME_OG_IMAGE, HOME_OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
 
-const fredoka = Fredoka({
-  variable: "--font-fredoka",
-  subsets: ["latin"],
+// Both families draw Bangla and Latin from one design, so a line mixing বাংলা and
+// English reads as one voice. Not preloaded: unicode-range fetches only the
+// glyph sets a page uses, and text paints in the fallback rather than waiting.
+const heading = Baloo_Da_2({
+  variable: "--font-heading-face",
+  subsets: ["latin", "bengali"],
+  weight: ["500", "600", "700"],
+  preload: false,
+  display: "swap",
 });
 
-const nunito = Nunito({
-  variable: "--font-nunito",
-  subsets: ["latin"],
-});
-
-// Bangla glyph fallback — Nunito/Fredoka have no Bengali, so without this the
-// browser falls back to inconsistent system fonts for বাংলা content.
-const bengali = Noto_Sans_Bengali({
-  variable: "--font-bengali",
-  subsets: ["bengali"],
-  weight: ["400", "600", "700"],
+const body = Hind_Siliguri({
+  variable: "--font-body-face",
+  subsets: ["latin", "bengali"],
+  weight: ["400", "500", "700"],
+  preload: false,
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -104,7 +105,7 @@ export default async function RootLayout({
   const categories = await getCategories();
 
   return (
-    <html lang="en" className={`${fredoka.variable} ${nunito.variable} ${bengali.variable} h-full antialiased`}>
+    <html lang="en" className={`${heading.variable} ${body.variable} h-full antialiased`}>
       {/* suppressHydrationWarning: browser extensions (ColorZilla etc.) inject
           attributes into <body> before React hydrates — harmless, not our markup */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>

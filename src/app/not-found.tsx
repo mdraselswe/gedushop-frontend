@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { PackageX } from "lucide-react";
 import ProductFallback from "@/components/ProductFallback";
 
@@ -32,7 +32,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-4 pt-16 text-center">
       <span className="flex size-20 items-center justify-center rounded-full bg-plum-50">
-        <PackageX className="size-10 text-plum-300" strokeWidth={1.75} />
+        <PackageX className="size-10 text-plum-400" strokeWidth={1.75} />
       </span>
       <h1 className="mt-4 font-heading text-2xl font-semibold text-plum-700">Page not found</h1>
       <p className="mt-2 text-sm text-plum-500">

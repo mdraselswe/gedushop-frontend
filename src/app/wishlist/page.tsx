@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 import ProductGrid from "@/components/ProductGrid";
@@ -54,7 +54,7 @@ export default function WishlistPage() {
       ) : products.length === 0 ? (
         <div className="mt-10 flex flex-col items-center gap-3 text-center">
           <span className="flex size-20 items-center justify-center rounded-full bg-plum-50">
-            <Heart className="size-9 text-plum-300" strokeWidth={1.75} />
+            <Heart className="size-9 text-plum-400" strokeWidth={1.75} />
           </span>
           <p className="font-semibold text-plum-500">Your wishlist is empty</p>
           <Link href="/shop" className="rounded-full bg-coral-500 px-6 py-2.5 text-sm font-bold text-white hover:bg-coral-600">

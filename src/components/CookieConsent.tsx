@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import { Check, Settings2, X } from "lucide-react";
 import { CONSENT_OPEN, readConsent, saveConsent, type ConsentState } from "@/lib/consent";

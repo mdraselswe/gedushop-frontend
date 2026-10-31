@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight, CircleHelp, PackageCheck, RotateCcw, Sparkles, Truck } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { DeliveryFaqAnswer } from "@/components/DeliverySettingsCopy";

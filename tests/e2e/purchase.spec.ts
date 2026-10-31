@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { COUPON, mockShop, pixelEvents } from "./mocks";
+import { COUPON, gaEvents, mockShop, pixelEvents } from "./mocks";
 
 async function addFirstProductFromHome(page: Page) {
   await page.goto("/");
@@ -19,6 +19,19 @@ test("home adds a product and the card becomes a stepper", async ({ page }) => {
   await mockShop(page);
   await addFirstProductFromHome(page);
   expect(await pixelEvents(page)).toContain("AddToCart");
+  expect(await gaEvents(page)).toContain("add_to_cart");
+});
+
+test("GA stays silent without analytics consent", async ({ page }) => {
+  await mockShop(page);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "gedu_cookie_consent",
+      JSON.stringify({ necessary: true, analytics: false, marketing: true, savedAt: new Date().toISOString() }),
+    );
+  });
+  await addFirstProductFromHome(page);
+  expect(await gaEvents(page)).toEqual([]);
 });
 
 test("product page adds to cart and Buy Now reaches checkout", async ({ page }) => {
@@ -100,9 +113,11 @@ test("cash on delivery order reaches success once and tracks Purchase once", asy
   });
 
   await expect.poll(() => pixelEvents(page)).toContain("Purchase");
+  await expect.poll(() => gaEvents(page)).toContain("purchase");
   await page.reload();
   await expect(page.getByText("9001").first()).toBeVisible();
   expect((await pixelEvents(page)).filter((e) => e === "Purchase")).toHaveLength(1);
+  expect(await gaEvents(page)).not.toContain("purchase");
 
   await page.goto("/my-orders/");
   await expect(page.getByText("9001").first()).toBeVisible();

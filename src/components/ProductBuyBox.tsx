@@ -6,6 +6,7 @@ import { Loader2, Minus, Plus, ShoppingCart, Zap } from "lucide-react";
 import { apiFetch, STORE_API } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { fbTrack } from "@/lib/pixel";
+import { gaEvent } from "@/lib/ga";
 import { discountPercent, formatPrice } from "@/lib/format";
 import { addRecent } from "@/lib/recentlyViewed";
 import RestockNotify from "./RestockNotify";
@@ -44,6 +45,11 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
       content_type: "product",
       value: Number(initial.prices.price) / 10 ** minor,
       currency: "BDT",
+    });
+    const price = Number(initial.prices.price) / 10 ** minor;
+    gaEvent("view_item", {
+      value: price,
+      items: [{ item_id: initial.id, item_name: initial.name, price, quantity: 1 }],
     });
     addRecent({
       slug: initial.slug,
@@ -181,7 +187,7 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
         </span>
         {shownOnSale && (
           <>
-            <span className="text-base text-plum-300 line-through tabular-nums">
+            <span className="text-base text-plum-400 line-through tabular-nums">
               {formatPrice(shownPrices.regular_price, shownPrices)}
             </span>
             {discount && (
@@ -193,7 +199,7 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
         )}
       </div>
 
-      <p className={`mt-2 text-sm font-bold ${available ? "text-emerald-600" : "text-coral-600"}`}>
+      <p className={`mt-2 text-sm font-bold ${available ? "text-emerald-700" : "text-coral-600"}`}>
         {isVariable && needsSelection
           ? available
             ? "Select an option to see availability"

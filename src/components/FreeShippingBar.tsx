@@ -89,7 +89,7 @@ export default function FreeShippingBar({
               <><span className="text-coral-600">৳{Math.ceil(remaining)} away</span> from FREE delivery</>
             )}
           </span>
-          <span className={`mt-0.5 block text-[11px] font-semibold leading-relaxed ${achieved ? "text-emerald-600" : "text-plum-400"}`}>
+          <span className={`mt-0.5 block text-[11px] font-semibold leading-relaxed ${achieved ? "text-emerald-700" : "text-plum-400"}`}>
             {achieved
               ? hasFreeItem
                 ? "An eligible item includes delivery with this order."
@@ -163,7 +163,7 @@ export default function FreeShippingBar({
         {/* Milestone Labels */}
         <div className="mt-2.5 flex items-center justify-between text-[11px] font-bold">
           {achieved ? (
-            <span className="w-full text-center font-extrabold text-emerald-600">
+            <span className="w-full text-center font-extrabold text-emerald-700">
               🎉 Free Delivery Unlocked on this order!
             </span>
           ) : (

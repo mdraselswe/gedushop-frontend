@@ -109,7 +109,7 @@ export default function ProductReviews({
   }
 
   const inputCls =
-    "w-full rounded-xl border border-plum-100 bg-white px-4 py-2.5 text-sm text-plum-800 placeholder:text-plum-300 outline-none";
+    "w-full rounded-xl border border-plum-100 bg-white px-4 py-2.5 text-sm text-plum-800 placeholder:text-plum-400 outline-none";
 
   return (
     <section className="mt-8 rounded-3xl bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-plum-100/50">
@@ -225,7 +225,7 @@ export default function ProductReviews({
       <div className="mt-5 space-y-4 border-t border-plum-100 pt-4">
         {loading ? (
           <div className="flex justify-center py-4">
-            <Loader2 className="size-5 animate-spin text-plum-300" />
+            <Loader2 className="size-5 animate-spin text-plum-400" />
           </div>
         ) : reviews.length === 0 ? (
           <p className="text-sm text-plum-400">No reviews to show yet.</p>
@@ -235,8 +235,8 @@ export default function ProductReviews({
               <div className="flex items-center gap-2">
                 <Stars value={r.rating} className="size-3.5" />
                 <span className="text-sm font-bold text-plum-700">{decodeEntities(r.reviewer)}</span>
-                {r.verified && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-600">Verified</span>}
-                <span className="ml-auto text-xs text-plum-300">{formatDate(r.date_created)}</span>
+                {r.verified && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">Verified</span>}
+                <span className="ml-auto text-xs text-plum-400">{formatDate(r.date_created)}</span>
               </div>
               <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-plum-600">
                 {plainTextFromHtml(r.review)}

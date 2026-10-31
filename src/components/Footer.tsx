@@ -22,7 +22,7 @@ export default function Footer({ categories }: { categories: StoreCategory[] }) 
         {/* Brand */}
         <div className="sm:col-span-2 lg:col-span-1">
           <FooterTopLink href="/" aria-label="GeduShop home" className="inline-flex rounded-2xl bg-white px-3 py-2 shadow-lg shadow-black/10">
-            <Image src="/logo-light.png" alt="GeduShop" width={120} height={44} className="h-10 w-auto" />
+            <Image src="/logo-light.webp" alt="GeduShop" width={277} height={200} className="h-10 w-auto" />
           </FooterTopLink>
           <p className="mt-4 max-w-[32ch] text-sm leading-relaxed text-white/60">
             Baby items, toys and kids essentials — safe, fun and fairly priced. Cash on delivery all over

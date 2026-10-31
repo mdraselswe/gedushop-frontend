@@ -6,7 +6,7 @@
   --color-plum-100: #e7e3f4;
   --color-plum-200: #cfc7e8;
   --color-plum-300: #a99dd1;
-  --color-plum-400: #8577b8;
+  --color-plum-400: #7263a8;
   --color-plum-500: #6b5ca8;
   --color-plum-600: #4f4274;
   --color-plum-700: #3f3560;
@@ -19,14 +19,35 @@
   --color-coral-200: #fac5c1;
   --color-coral-300: #f5aba5;
   --color-coral-400: #ee8881;
-  --color-coral-500: #e96d65;
-  --color-coral-600: #d7534b;
-  --color-coral-700: #b23f38;
+  /* 500 and up carry white text, so they stay at 4.5:1 or better on white. */
+  --color-coral-500: #cf4339;
+  --color-coral-600: #b83c33;
+  --color-coral-700: #9a3029;
 
-  --color-cream: #f6f5fb;
+  --color-cream: #fdf9f5;
 
-  --font-heading: var(--font-fredoka), "Fredoka", var(--font-bengali), sans-serif;
-  --font-body: var(--font-nunito), "Nunito", var(--font-bengali), sans-serif;
+  /* Kids palette: soft fills for surfaces and characters, never for body text. */
+  --color-sun-100: #fff3c9;
+  --color-sun-300: #ffd966;
+  --color-sun-500: #f5b92e;
+  --color-mint-100: #d8f5e9;
+  --color-mint-300: #8fe0c0;
+  --color-mint-500: #2fb98a;
+  --color-sky-100: #dcf0fd;
+  --color-sky-300: #99d4f7;
+  --color-sky-500: #3fa6e6;
+  --color-bubble-100: #ffe3ee;
+  --color-bubble-300: #ffb3cf;
+  --color-bubble-500: #f36f9f;
+
+  --font-heading: var(--font-heading-face), "Baloo Da 2", sans-serif;
+  --font-body: var(--font-body-face), "Hind Siliguri", sans-serif;
+
+  --radius-blob: 2rem;
+
+  /* Motion: overshoot for playful moments, settle for everything functional. */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Plum-tinted shadows — softer & more premium than flat black */
   --shadow-soft: 0 2px 8px rgba(47, 39, 73, 0.045);

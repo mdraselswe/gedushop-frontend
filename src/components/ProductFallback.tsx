@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Loader2 } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductBuyBox from "@/components/ProductBuyBox";
@@ -56,7 +56,7 @@ export default function ProductFallback({ onMiss }: { onMiss: () => void }) {
   if (!product) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="size-6 animate-spin text-plum-300" />
+        <Loader2 className="size-6 animate-spin text-plum-400" />
       </div>
     );
   }

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ChevronRight } from "lucide-react";
 
 export interface Crumb {
@@ -18,7 +18,7 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
             ) : (
               <span className={last ? "line-clamp-1 max-w-[60vw] text-plum-600" : ""}>{c.label}</span>
             )}
-            {!last && <ChevronRight className="size-3.5 text-plum-300" strokeWidth={2.5} />}
+            {!last && <ChevronRight className="size-3.5 text-plum-400" strokeWidth={2.5} />}
           </span>
         );
       })}

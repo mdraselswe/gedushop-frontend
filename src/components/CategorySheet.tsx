@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import type { StoreCategory } from "@/lib/types";
@@ -79,7 +79,7 @@ export default function CategorySheet({
             ))}
           </div>
 
-          <p className="mb-2 mt-5 text-[11px] font-extrabold uppercase tracking-wider text-plum-300">Categories</p>
+          <p className="mb-2 mt-5 text-[11px] font-extrabold uppercase tracking-wider text-plum-400">Categories</p>
           <div className="grid grid-cols-2 gap-2">
             <Link
               href="/shop"
@@ -99,7 +99,7 @@ export default function CategorySheet({
                 >
                   <Icon className="size-4.5 shrink-0 text-plum-400" strokeWidth={2} />
                   <span className="flex-1 leading-tight">{c.name}</span>
-                  <span className="shrink-0 text-[11px] font-bold text-plum-300">{c.count}</span>
+                  <span className="shrink-0 text-[11px] font-bold text-plum-400">{c.count}</span>
                 </Link>
               );
             })}

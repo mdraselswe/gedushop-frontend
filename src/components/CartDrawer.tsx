@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useCart } from "@/context/CartContext";
 import { decodeEntities } from "@/lib/decode";
 import { formatPrice } from "@/lib/format";
@@ -56,7 +56,7 @@ export default function CartDrawer() {
         {!cart || cart.items.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
             <span className="flex size-16 items-center justify-center rounded-full bg-plum-50">
-              <CartIcon className="size-8 text-plum-300" strokeWidth={1.75} />
+              <CartIcon className="size-8 text-plum-400" strokeWidth={1.75} />
             </span>
             <p className="text-sm font-semibold text-plum-400">Cart is empty</p>
           </div>
@@ -109,7 +109,7 @@ export default function CartDrawer() {
                         {formatPrice(item.totals.line_subtotal, item.totals)}
                       </span>
                       {Number(item.prices.regular_price) > Number(item.prices.price) && (
-                        <span className="text-[11px] font-semibold text-plum-300 line-through tabular-nums">
+                        <span className="text-[11px] font-semibold text-plum-400 line-through tabular-nums">
                           {formatPrice(String(Number(item.prices.regular_price) * item.quantity), item.prices)}
                         </span>
                       )}
@@ -125,7 +125,7 @@ export default function CartDrawer() {
                       onClick={() => removeItem(item.key)}
                       disabled={busy}
                       aria-label="Remove item"
-                      className="text-plum-300 transition-colors hover:text-coral-500 disabled:opacity-50"
+                      className="text-plum-400 transition-colors hover:text-coral-500 disabled:opacity-50"
                     >
                       <TrashIcon className="size-3.5" />
                     </button>

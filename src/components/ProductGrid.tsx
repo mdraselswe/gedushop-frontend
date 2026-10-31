@@ -11,10 +11,13 @@ export default function ProductGrid({
   products,
   reveal = false,
   respectStockFilter = true,
+  priorityCount = 0,
 }: {
   products: StoreProduct[];
   reveal?: boolean;
   respectStockFilter?: boolean;
+  /** How many leading cards are above the fold; set when the grid leads its page. */
+  priorityCount?: number;
 }) {
   const { inStockOnly } = useInStock();
   const { drawerOpen } = useCart();
@@ -45,10 +48,10 @@ export default function ProductGrid({
       {shown.map((p, i) =>
         reveal ? (
           <Reveal key={p.id} index={i}>
-            <ProductCard product={p} />
+            <ProductCard product={p} priority={i < priorityCount} />
           </Reveal>
         ) : (
-          <ProductCard key={p.id} product={p} />
+          <ProductCard key={p.id} product={p} priority={i < priorityCount} />
         ),
       )}
     </div>

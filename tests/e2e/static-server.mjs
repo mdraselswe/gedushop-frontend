@@ -3,6 +3,7 @@
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
+import { createGzip } from "node:zlib";
 
 const ROOT = resolve("out");
 const PORT = Number(process.argv[2] ?? 4173);
@@ -34,8 +35,10 @@ function resolveFile(pathname) {
 createServer((req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");
   const file = resolveFile(pathname);
-  res.writeHead(file ? 200 : 404, {
-    "content-type": TYPES[extname(file ?? ".html")] ?? "application/octet-stream",
-  });
-  createReadStream(file ?? join(ROOT, "404.html")).pipe(res);
+  const type = TYPES[extname(file ?? ".html")] ?? "application/octet-stream";
+  // Cloudflare compresses text, so sizes measured here should reflect that too.
+  const compress = /^(text|application\/(json|xml|manifest))/.test(type);
+  res.writeHead(file ? 200 : 404, { "content-type": type, ...(compress ? { "content-encoding": "gzip" } : {}) });
+  const stream = createReadStream(file ?? join(ROOT, "404.html"));
+  (compress ? stream.pipe(createGzip()) : stream).pipe(res);
 }).listen(PORT, "127.0.0.1");

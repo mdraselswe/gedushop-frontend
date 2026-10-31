@@ -54,7 +54,7 @@ export default function ProductAssurance({ product }: { product?: StoreProduct }
             <span
               className={
                 highlight
-                  ? "flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"
+                  ? "flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"
                   : "flex size-9 shrink-0 items-center justify-center rounded-full bg-coral-50 text-coral-500"
               }
             >
@@ -70,7 +70,7 @@ export default function ProductAssurance({ product }: { product?: StoreProduct }
               >
                 {title}
               </span>
-              <span className={highlight ? "block text-xs text-emerald-600" : "block text-xs text-plum-400"}>
+              <span className={highlight ? "block text-xs text-emerald-700" : "block text-xs text-plum-400"}>
                 {sub}
               </span>
             </span>

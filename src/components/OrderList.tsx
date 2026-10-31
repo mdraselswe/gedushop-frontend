@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CircleAlert, Loader2, PackageSearch, Search } from "lucide-react";
 import { decodeEntities } from "@/lib/decode";
@@ -267,7 +267,7 @@ function LookupForm({
   }
 
   const inputCls =
-    "w-full rounded-xl border border-plum-100 bg-white px-4 py-3 text-sm text-plum-800 placeholder:text-plum-300 outline-none";
+    "w-full rounded-xl border border-plum-100 bg-white px-4 py-3 text-sm text-plum-800 placeholder:text-plum-400 outline-none";
 
   return (
     <div className="fancy-surface-strong rounded-3xl p-5">

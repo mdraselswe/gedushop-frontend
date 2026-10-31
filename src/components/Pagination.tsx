@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface Props {
@@ -34,7 +34,7 @@ export default function Pagination({ current, totalPages, baseParams }: Props) {
       )}
       {pages.map((p, i) => (
         <span key={p} className="flex items-center gap-1.5">
-          {i > 0 && pages[i - 1] !== p - 1 && <span className="text-plum-300">…</span>}
+          {i > 0 && pages[i - 1] !== p - 1 && <span className="text-plum-400">…</span>}
           <Link
             href={pageHref(baseParams, p)}
             aria-current={p === current ? "page" : undefined}

@@ -5,6 +5,7 @@ import type { Cart, CartItem } from "@/lib/types";
 import { apiFetch, STORE_API } from "@/lib/api";
 import { decodeEntities } from "@/lib/decode";
 import { fbTrack } from "@/lib/pixel";
+import { gaEvent } from "@/lib/ga";
 import { useToast } from "./ToastContext";
 
 /** Turn Woo's verbose cart errors into a short, friendly message. */
@@ -73,9 +74,15 @@ function trackAddToCart(before: Cart | null, after: Cart, productId: number, qua
     // Line unidentifiable (shouldn't happen) — send the plain event rather
     // than reporting a ৳0 add.
     fbTrack("AddToCart", { content_ids: [productId], content_type: "product", currency: "BDT" });
+    gaEvent("add_to_cart", { items: [{ item_id: productId, quantity }] });
     return;
   }
   const minor = line.prices.currency_minor_unit ?? 2;
+  const unitPrice = Number(line.prices.price) / 10 ** minor;
+  gaEvent("add_to_cart", {
+    value: unitPrice * quantity,
+    items: [{ item_id: productId, item_name: decodeEntities(line.name), price: unitPrice, quantity }],
+  });
   fbTrack("AddToCart", {
     content_ids: [productId],
     content_type: "product",

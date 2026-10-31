@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { apiFetch, GEDU_API } from "@/lib/api";

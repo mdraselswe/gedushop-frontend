@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowLeft } from "lucide-react";
 
 export default function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import type { StoreCategory } from "@/lib/types";
@@ -41,7 +41,7 @@ function SidebarInner({ categories }: { categories: StoreCategory[] }) {
         })}
       </nav>
 
-      <p className="mt-5 px-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-plum-300">
+      <p className="mt-5 px-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-plum-400">
         Categories
       </p>
       <nav className="mt-1.5 space-y-1">
@@ -52,7 +52,7 @@ function SidebarInner({ categories }: { categories: StoreCategory[] }) {
             <Link key={c.id} href={`/category/${c.slug}`} className={itemCls(active)}>
               <Icon className={`size-4.5 shrink-0 ${active ? "" : "text-plum-400"}`} strokeWidth={2} />
               <span className="flex-1 leading-tight">{c.name}</span>
-              <span className={`shrink-0 text-[11px] font-bold ${active ? "text-white/80" : "text-plum-300"}`}>
+              <span className={`shrink-0 text-[11px] font-bold ${active ? "text-white/80" : "text-plum-400"}`}>
                 {c.count}
               </span>
             </Link>

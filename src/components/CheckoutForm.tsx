@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Banknote, Loader2, ShoppingCart } from "lucide-react";
@@ -10,6 +10,7 @@ import { formatPrice } from "@/lib/format";
 import { cartItemsTotal } from "@/lib/cart-total";
 import { addOrder } from "@/lib/orderHistory";
 import { fbTrack } from "@/lib/pixel";
+import { gaEvent } from "@/lib/ga";
 import { DHAKA_AREAS, DHAKA_CODE, DISTRICTS } from "@/lib/districts";
 import { apiFetch, GEDU_API, STORE_API } from "@/lib/api";
 import { formatTaka, useStoreSettings } from "@/context/StoreSettingsContext";
@@ -108,6 +109,15 @@ export default function CheckoutForm() {
       currency: "BDT",
       value: Number(cartItemsTotal(cart.totals)) / 10 ** minor,
       num_items: cart.items_count,
+    });
+    gaEvent("begin_checkout", {
+      value: Number(cartItemsTotal(cart.totals)) / 10 ** minor,
+      items: cart.items.map((i) => ({
+        item_id: i.id,
+        item_name: decodeEntities(i.name),
+        price: Number(i.prices.price) / 10 ** minor,
+        quantity: i.quantity,
+      })),
     });
   }, [cart]);
 
@@ -371,7 +381,7 @@ export default function CheckoutForm() {
     return (
       <div className="mt-10 flex flex-col items-center gap-3 text-center">
         <span className="flex size-20 items-center justify-center rounded-full bg-plum-50">
-          <ShoppingCart className="size-9 text-plum-300" strokeWidth={1.75} />
+          <ShoppingCart className="size-9 text-plum-400" strokeWidth={1.75} />
         </span>
         <p className="font-semibold text-plum-500">Your cart is empty — add something first</p>
         <Link href="/" className="rounded-full bg-coral-500 px-6 py-2.5 text-sm font-bold text-white hover:bg-coral-600">
@@ -382,7 +392,7 @@ export default function CheckoutForm() {
   }
 
   const inputCls =
-    "w-full rounded-xl border border-plum-100 bg-white px-4 py-3 text-sm text-plum-800 placeholder:text-plum-300 outline-none";
+    "w-full rounded-xl border border-plum-100 bg-white px-4 py-3 text-sm text-plum-800 placeholder:text-plum-400 outline-none";
 
   const shipping = cart.totals.total_shipping;
   const isDhaka = form.district === DHAKA_CODE;
@@ -408,10 +418,10 @@ export default function CheckoutForm() {
   const grandTotal = Number(totalDisplay) + bkashFee;
 
   function renderDelivery() {
-    if (!form.district) return <span className="text-plum-300">Select district</span>;
-    if (isDhaka && !form.area) return <span className="text-plum-300">Select area</span>;
+    if (!form.district) return <span className="text-plum-400">Select district</span>;
+    if (isDhaka && !form.area) return <span className="text-plum-400">Select area</span>;
     if (shippingLoading) return <Loader2 className="size-4 animate-spin text-plum-400" />;
-    if (shippingIsFree) return <span className="font-bold text-emerald-600">FREE</span>;
+    if (shippingIsFree) return <span className="font-bold text-emerald-700">FREE</span>;
     return <span>{formatPrice(shipping ?? "0", cart!.totals)}</span>;
   }
 
@@ -465,7 +475,7 @@ export default function CheckoutForm() {
             required
             value={form.district}
             onChange={onDistrictChange}
-            className={`${inputCls} ${form.district ? "text-plum-800" : "text-plum-300"}`}
+            className={`${inputCls} ${form.district ? "text-plum-800" : "text-plum-400"}`}
             aria-invalid={Boolean(fieldErrors.district)}
             aria-describedby={fieldErrors.district ? "checkout-district-error" : undefined}
           >
@@ -484,7 +494,7 @@ export default function CheckoutForm() {
               required
               value={form.area}
               onChange={onAreaChange}
-              className={`${inputCls} ${form.area ? "text-plum-800" : "text-plum-300"}`}
+              className={`${inputCls} ${form.area ? "text-plum-800" : "text-plum-400"}`}
               aria-invalid={Boolean(fieldErrors.area)}
               aria-describedby={fieldErrors.area ? "checkout-area-error" : undefined}
             >
@@ -516,7 +526,7 @@ export default function CheckoutForm() {
             >
               <input type="radio" name="pay" checked={method === "cod"} onChange={() => setMethod("cod")} className="size-4 accent-coral-500" />
               <span className="flex w-6 shrink-0 justify-center">
-                <Banknote className="size-5 text-emerald-600" strokeWidth={2} />
+                <Banknote className="size-5 text-emerald-700" strokeWidth={2} />
               </span>
               <span className="text-sm font-bold text-plum-800">Cash on Delivery</span>
             </label>
@@ -604,7 +614,7 @@ export default function CheckoutForm() {
                 )}
                 <p className="mt-0.5 text-xs text-plum-400 tabular-nums">
                   {Number(item.prices.regular_price) > Number(item.prices.price) && (
-                    <span className="mr-1 text-plum-300 line-through">
+                    <span className="mr-1 text-plum-400 line-through">
                       {formatPrice(item.prices.regular_price, item.prices)}
                     </span>
                   )}
@@ -622,7 +632,7 @@ export default function CheckoutForm() {
           <span>{formatPrice(cart.totals.total_items, cart.totals)}</span>
         </div>
         {Number(cart.totals.total_discount) > 0 && (
-          <div className="mt-1 flex justify-between text-sm font-semibold text-emerald-600">
+          <div className="mt-1 flex justify-between text-sm font-semibold text-emerald-700">
             <span>Discount</span>
             <span>−{formatPrice(cart.totals.total_discount, cart.totals)}</span>
           </div>

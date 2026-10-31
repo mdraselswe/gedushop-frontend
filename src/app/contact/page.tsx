@@ -76,7 +76,7 @@ export default function ContactPage() {
                 <Icon className="size-5" strokeWidth={2.25} />
               </span>
               <span className="min-w-0">
-                <span className="block text-xs font-bold uppercase tracking-wide text-plum-300">{label}</span>
+                <span className="block text-xs font-bold uppercase tracking-wide text-plum-400">{label}</span>
                 <span className="block truncate font-extrabold text-plum-700">{value}</span>
                 <span className="block text-xs font-semibold text-plum-400">{note}</span>
               </span>

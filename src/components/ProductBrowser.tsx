@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ChevronDown, SlidersHorizontal, X, Check, ArrowDownUp } from "lucide-react";
 import ProductGrid from "@/components/ProductGrid";
 import ProductGridSkeleton from "@/components/ProductGridSkeleton";
@@ -373,7 +373,8 @@ export default function ProductBrowser({
         <ProductGridSkeleton count={24} />
       ) : loadFailed && products.length === 0 ? null : (
         <>
-          <ProductGrid products={products} respectStockFilter={false} />
+          <h2 className="sr-only">Products</h2>
+          <ProductGrid products={products} respectStockFilter={false} priorityCount={2} />
           {totalPages > 1 && (
             <ClientPager
               page={page}
@@ -444,7 +445,7 @@ export default function ProductBrowser({
                     value={minPrice} onChange={(e) => { setMinPrice(e.target.value); resetPage(); }}
                     className="w-full rounded-xl border border-plum-100 px-3 py-2 text-sm font-semibold text-plum-700 outline-none"
                   />
-                  <span className="text-plum-300">–</span>
+                  <span className="text-plum-400">–</span>
                   <input
                     type="number" inputMode="numeric" min={0} placeholder="Max ৳"
                     value={maxPrice} onChange={(e) => { setMaxPrice(e.target.value); resetPage(); }}
@@ -570,7 +571,7 @@ function ClientPager({
             Prev
           </Link>
         ) : (
-          <span className="rounded-full px-3 py-2 text-sm font-bold text-plum-600 opacity-40 ring-1 ring-plum-200">Prev</span>
+          <span aria-disabled="true" className="rounded-full px-3 py-2 text-sm font-bold text-plum-400 ring-1 ring-plum-100">Prev</span>
         )}
         <span className="px-3 text-sm font-bold text-plum-500">{page} / {totalPages}</span>
         {page < totalPages ? (
@@ -578,7 +579,7 @@ function ClientPager({
             Next
           </Link>
         ) : (
-          <span className="rounded-full px-3 py-2 text-sm font-bold text-plum-600 opacity-40 ring-1 ring-plum-200">Next</span>
+          <span aria-disabled="true" className="rounded-full px-3 py-2 text-sm font-bold text-plum-400 ring-1 ring-plum-100">Next</span>
         )}
       </nav>
     );

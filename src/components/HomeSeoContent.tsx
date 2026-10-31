@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Sparkles, HelpCircle, PackageCheck, ShieldCheck, Truck } from "lucide-react";
 import { serializeJsonLd } from "@/lib/jsonLd";
 

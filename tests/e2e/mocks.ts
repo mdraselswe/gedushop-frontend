@@ -126,7 +126,7 @@ export async function mockShop(page: Page): Promise<ShopMock> {
   await page.addInitScript(() => {
     localStorage.setItem(
       "gedu_cookie_consent",
-      JSON.stringify({ necessary: true, analytics: false, marketing: true, savedAt: new Date().toISOString() }),
+      JSON.stringify({ necessary: true, analytics: true, marketing: true, savedAt: new Date().toISOString() }),
     );
     const calls: unknown[][] = JSON.parse(sessionStorage.getItem("__fbqCalls") ?? "[]");
     const fbq = (...args: unknown[]) => {
@@ -163,6 +163,13 @@ export async function mockShop(page: Page): Promise<ShopMock> {
       failures = count;
     },
   };
+}
+
+/** GA4 events queued on the current page. */
+export function gaEvents(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    (((window as any).dataLayer ?? []) as ArrayLike<unknown>[]).filter((c) => c[0] === "event").map((c) => String(c[1])),
+  );
 }
 
 /** Names of the pixel events sent so far on this tab, including `track` only. */

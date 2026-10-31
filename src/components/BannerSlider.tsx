@@ -104,7 +104,7 @@ export default function BannerSlider() {
   }, [page, pageCount, scrollTo]);
 
   const arrowBase =
-    "absolute top-1/2 z-20 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-plum-600 shadow-md backdrop-blur transition-colors hover:bg-plum-600 hover:text-white md:flex md:opacity-0 md:group-hover:opacity-100 disabled:pointer-events-auto disabled:cursor-not-allowed disabled:bg-plum-50 disabled:text-plum-300 disabled:shadow-none disabled:hover:bg-plum-50 disabled:hover:text-plum-300";
+    "absolute top-1/2 z-20 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-plum-600 shadow-md backdrop-blur transition-colors hover:bg-plum-600 hover:text-white md:flex md:opacity-0 md:group-hover:opacity-100 disabled:pointer-events-auto disabled:cursor-not-allowed disabled:bg-plum-50 disabled:text-plum-400 disabled:shadow-none disabled:hover:bg-plum-50 disabled:hover:text-plum-400";
 
   return (
     <div
@@ -136,6 +136,8 @@ export default function BannerSlider() {
                 alt={imageAlt}
                 fill
                 sizes="(min-width: 768px) 28vw, 55vw"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
                 className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </span>
@@ -184,7 +186,7 @@ export default function BannerSlider() {
         <ChevronRight className="size-5" strokeWidth={2.5} />
       </button>
 
-      <div className="mt-2 flex justify-center gap-1.5">
+      <div className="flex justify-center">
         {Array.from({ length: pageCount }).map((_, i) => (
           <button
             key={i}
@@ -195,10 +197,14 @@ export default function BannerSlider() {
               scrollTo(i);
             }}
             aria-label={`Go to slide ${i + 1}`}
-            className={`h-1.5 rounded-full transition-all ${
-              i === page ? "w-5 bg-plum-600" : "w-1.5 bg-plum-200 hover:bg-plum-300"
-            }`}
-          />
+            className="flex h-6 min-w-6 items-center justify-center"
+          >
+            <span
+              className={`h-1.5 rounded-full transition-all ${
+                i === page ? "w-5 bg-plum-600" : "w-1.5 bg-plum-200 hover:bg-plum-300"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>

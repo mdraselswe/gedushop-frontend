@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useLayoutEffect } from "react";
 import type { ComponentProps } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
