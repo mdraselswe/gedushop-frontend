@@ -53,6 +53,20 @@ the product card is rebuilt.
 
 Home HTML went from 522 KB to 333 KB raw after trimming the card payload.
 
+## After Phase 3, same setup, machine otherwise idle
+
+| Page | Perf | A11y | Best practices | SEO | LCP | TBT | CLS | Weight |
+|---|---|---|---|---|---|---|---|---|
+| Home (run 1) | 53 | 100 | 96 | 100 | 6.7 s | 560 ms | 0 | 1,673 KiB |
+| Home (run 2) | 44 | 100 | 96 | 100 | 7.0 s | 1,000 ms | 0 | 1,673 KiB |
+| Shop | 58 | 100 | 96 | 100 | 7.3 s | 550 ms | 0.005 | 1,817 KiB |
+| Category (toys) | 63 | 100 | 96 | 100 | 6.9 s | 380 ms | 0.005 | 1,792 KiB |
+| Checkout | 74 | 100 | 96 | 66* | 5.1 s | 310 ms | 0 | 595 KiB |
+
+TBT on identical builds has ranged from 300 ms to 1,000 ms, so one run cannot show
+a small change. Compare medians of at least three runs from here on. Home's
+measured LCP was about 2.4 s against the simulated 7 s.
+
 ## Lighthouse 12, mobile, live gedushop.com
 
 | Page | Perf | A11y | Best practices | SEO | LCP | TBT | CLS | Weight |

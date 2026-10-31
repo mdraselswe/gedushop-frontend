@@ -1,3 +1,5 @@
+import type { SVGProps } from "react";
+
 /**
  * Gedu, the shop's baby. "Gedu" is what a little one gets called at home, and
  * the black dot on the forehead is the nojor tika a Bengali baby wears against
@@ -49,9 +51,13 @@ function Mouth({ mood }: { mood: GeduMood }) {
   }
 }
 
-export default function GeduBaby({ mood = "happy", className = "" }: { mood?: GeduMood; className?: string }) {
+export default function GeduBaby({
+  mood = "happy",
+  className = "",
+  ...svgProps
+}: { mood?: GeduMood } & SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 120 124" className={className} aria-hidden="true" focusable="false">
+    <svg {...svgProps} viewBox="0 0 120 124" className={className} aria-hidden="true" focusable="false">
       <g className={mood === "sleep" ? "gedu-breathe" : undefined}>
         {/* onesie */}
         <path d="M34 92c0-9 12-14 26-14s26 5 26 14v16c0 9-12 14-26 14s-26-5-26-14z" fill="var(--color-sky-300)" />
@@ -75,7 +81,9 @@ export default function GeduBaby({ mood = "happy", className = "" }: { mood?: Ge
         {/* hair curl and nojor tika */}
         <path d="M62 13c-1-7-13-10-17-3-3 6 4 11 9 7" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
         <circle cx="42" cy="30" r="3.4" fill={INK} />
-        <Eyes mood={mood} />
+        <g data-gedu-eyes>
+          <Eyes mood={mood} />
+        </g>
         <Mouth mood={mood} />
       </g>
     </svg>

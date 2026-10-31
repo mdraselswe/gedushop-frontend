@@ -45,6 +45,8 @@ interface Props {
   /** Categories for the picker on the shop page. */
   categories?: StoreCategory[];
   defaultSort?: SortKey;
+  /** Leading cards above the fold; 0 where something else leads the page. */
+  priorityCount?: number;
   defaultOnSale?: boolean;
   /** Initial page and clean URL base used by statically generated pagination. */
   initialPage?: number;
@@ -58,6 +60,7 @@ export default function ProductBrowser({
   initialTotal,
   categories = [],
   defaultSort = "popularity",
+  priorityCount = 2,
   defaultOnSale = false,
   initialPage = 1,
   paginationBase,
@@ -374,7 +377,7 @@ export default function ProductBrowser({
       ) : loadFailed && products.length === 0 ? null : (
         <>
           <h2 className="sr-only">Products</h2>
-          <ProductGrid products={products} respectStockFilter={false} priorityCount={2} />
+          <ProductGrid products={products} respectStockFilter={false} priorityCount={priorityCount} />
           {totalPages > 1 && (
             <ClientPager
               page={page}

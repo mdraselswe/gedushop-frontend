@@ -184,12 +184,53 @@ test("quick view loads the full product and adds it to the cart", async ({ page 
     },
   }));
   await page.goto("/");
-  await page.getByRole("button", { name: /^Quick view:/ }).first().click({ force: true });
+  await page.getByRole("button", { name: /^Quick view:/ }).first().dispatchEvent("click");
   // Named, because desktop also opens the cart drawer, which is a dialog too.
   const dialog = page.getByRole("dialog", { name: "Full product" });
   await expect(dialog.getByText("Loaded when the modal opens.")).toBeVisible();
   await dialog.getByRole("button", { name: "Add to cart", exact: true }).click();
   await expect(dialog.getByRole("button", { name: "Increase quantity" })).toBeVisible();
+});
+
+test("home hero leads with one h1 and answers a tap on the baby", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/");
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("h1")).toContainText("বাচ্চাদের খেলনা");
+  await page.locator("[data-baby]").click();
+  await expect(page.locator("[data-gedu-speech]")).toHaveText("হি হি!");
+  await page.getByRole("link", { name: "কেনাকাটা শুরু করুন" }).click();
+  await expect(page).toHaveURL(/\/shop\/?$/);
+});
+
+test("reduced motion never downloads GSAP but keeps the tap reply", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await mockShop(page);
+  const scripts: string[] = [];
+  page.on("response", async (res) => {
+    if (res.url().endsWith(".js") && (await res.text().catch(() => "")).includes("GreenSock")) scripts.push(res.url());
+  });
+  await page.goto("/", { waitUntil: "load" });
+  await page.waitForTimeout(2500);
+  await page.locator("[data-baby]").click();
+  await expect(page.locator("[data-gedu-speech]")).toBeVisible();
+  expect(scripts).toEqual([]);
+});
+
+test("GSAP loads on home and moves the toys, but stays off other pages", async ({ page }) => {
+  await mockShop(page);
+  const scripts: string[] = [];
+  page.on("response", async (res) => {
+    if (res.url().endsWith(".js") && (await res.text().catch(() => "")).includes("GreenSock")) scripts.push(res.url());
+  });
+  await page.goto("/shop/", { waitUntil: "load" });
+  await page.waitForTimeout(5000);
+  expect(scripts).toEqual([]);
+
+  await page.goto("/");
+  await expect.poll(() => scripts.length, { timeout: 15000 }).toBeGreaterThan(0);
+  // GSAP writes an inline transform on every cloud once the scene is running.
+  await expect(page.locator("[data-cloud]").first()).toHaveAttribute("transform", /matrix|translate/, { timeout: 5000 });
 });
 
 test("category and shop pages list products", async ({ page }) => {
