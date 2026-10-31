@@ -35,9 +35,9 @@ async function PopularProducts() {
   // Do not publish an empty homepage when WordPress is temporarily down.
   // The build fetch already retries; if it still fails, keeping the current
   // production deployment is safer than replacing it with "No products".
-  const { products, total } = await getProductsPaged({ perPage: 24, orderby: "popularity" });
+  const { products, total } = await getProductsPaged({ perPage: 12, orderby: "popularity" });
 
-  return <ProductBrowser initialProducts={productCardPayloads(products)} initialTotal={total} defaultSort="popularity" priorityCount={0} />;
+  return <ProductBrowser initialProducts={productCardPayloads(products)} initialTotal={total} defaultSort="popularity" priorityCount={0} perPage={12} gridOnly />;
 }
 
 export default async function HomePage() {
@@ -60,6 +60,11 @@ export default async function HomePage() {
           </Link>
         </div>
         <PopularProducts />
+        <div className="flex justify-center pt-2">
+          <Link href="/shop" lang="bn" className="toy-press rounded-full bg-plum-600 px-6 py-3 font-bold text-white [--lip:var(--color-plum-800)] hover:bg-plum-500">
+            সব পণ্য দেখুন
+          </Link>
+        </div>
       </section>
       <HomeSeoContent />
       <RecentlyViewed />

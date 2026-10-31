@@ -52,6 +52,10 @@ interface Props {
   /** Initial page and clean URL base used by statically generated pagination. */
   initialPage?: number;
   paginationBase?: string;
+  /** Cards per request; home shows a short list and links on to the shop. */
+  perPage?: number;
+  /** Just the cards, without toolbar or pager. */
+  gridOnly?: boolean;
 }
 
 export default function ProductBrowser({
@@ -65,6 +69,8 @@ export default function ProductBrowser({
   defaultOnSale = false,
   initialPage = 1,
   paginationBase,
+  perPage = PER_PAGE,
+  gridOnly = false,
 }: Props) {
   const { inStockOnly, setInStockOnly } = useInStock();
 
@@ -80,7 +86,7 @@ export default function ProductBrowser({
 
   const [products, setProducts] = useState<StoreProduct[]>(initialProducts ?? []);
   const [total, setTotal] = useState(initialTotal ?? 0);
-  const [totalPages, setTotalPages] = useState(initialTotal ? Math.ceil(initialTotal / PER_PAGE) : 1);
+  const [totalPages, setTotalPages] = useState(initialTotal ? Math.ceil(initialTotal / perPage) : 1);
   const [loading, setLoading] = useState(initialProducts == null);
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -179,7 +185,7 @@ export default function ProductBrowser({
     const currentReqId = ++reqIdRef.current;
     if (!quiet) setLoading(true);
     setLoadFailed(false);
-    const q = new URLSearchParams({ per_page: String(PER_PAGE), page: String(page) });
+    const q = new URLSearchParams({ per_page: String(perPage), page: String(page) });
     if (cat) q.set("category", cat);
     if (search) q.set("search", search);
     if (onSale) q.set("on_sale", "true");
@@ -236,7 +242,7 @@ export default function ProductBrowser({
           setLoading(false);
         }
       });
-  }, [age, cat, search, onSale, inStockOnly, freeShipping, minRating, minPrice, maxPrice, sort, page]);
+  }, [age, cat, search, onSale, inStockOnly, freeShipping, minRating, minPrice, maxPrice, sort, page, perPage]);
 
   useEffect(() => {
     if (!urlHydrated) return;
@@ -286,7 +292,7 @@ export default function ProductBrowser({
   return (
     <div className="space-y-3">
       {/* Toolbar */}
-      <div className="flex items-center justify-between gap-2 sm:fancy-surface sm:rounded-xl sm:p-2">
+      {!gridOnly && <div className="flex items-center justify-between gap-2 sm:fancy-surface sm:rounded-xl sm:p-2">
         <button
           onClick={() => setFilterOpen(true)}
           className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-plum-700 shadow-sm ring-1 ring-plum-100 transition-[box-shadow,color,border-color] duration-200 hover:shadow-[var(--shadow-soft)] hover:ring-coral-300 hover:text-plum-900"
@@ -336,7 +342,7 @@ export default function ProductBrowser({
             )}
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Active filter chips */}
       {activeCount > 0 && (
@@ -382,12 +388,12 @@ export default function ProductBrowser({
         </div>
       )}
       {loading ? (
-        <ProductGridSkeleton count={24} />
+        <ProductGridSkeleton count={perPage} />
       ) : loadFailed && products.length === 0 ? null : (
         <>
           <h2 className="sr-only">Products</h2>
           <ProductGrid products={products} respectStockFilter={false} priorityCount={priorityCount} />
-          {totalPages > 1 && (
+          {totalPages > 1 && !gridOnly && (
             <ClientPager
               page={page}
               totalPages={totalPages}
