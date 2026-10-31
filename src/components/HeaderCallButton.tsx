@@ -27,7 +27,7 @@ export default function HeaderCallButton() {
       {/* Hidden rather than absent on mobile: one element, so the number can
           never say two different things on two screen sizes. */}
       <span className="hidden text-left leading-tight md:block">
-        <span className="block text-[10px] font-bold uppercase tracking-wide text-coral-600/80">
+        <span className="block text-[11px] font-medium text-coral-700">
           Call to order
         </span>
         <span className="block text-sm font-extrabold tabular-nums text-plum-700">

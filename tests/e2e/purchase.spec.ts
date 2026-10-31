@@ -163,6 +163,35 @@ test("the abandoned-cart beacon sends the number typed at checkout", async ({ pa
   expect(shop.beacons[0].phone).toBe("01712345678");
 });
 
+test("quick view loads the full product and adds it to the cart", async ({ page }) => {
+  await mockShop(page);
+  await page.route(/\/wp\/wc\/store\/v1\/products\/\d+/, (route) => route.fulfill({
+    json: {
+      id: Number(route.request().url().match(/products\/(\d+)/)![1]),
+      name: "Full product",
+      slug: "full-product",
+      type: "simple",
+      short_description: "<p>Loaded when the modal opens.</p>",
+      description: "",
+      on_sale: false,
+      prices: { price: "50000", regular_price: "50000", sale_price: "50000", currency_code: "BDT", currency_minor_unit: 2 },
+      images: [],
+      categories: [],
+      is_in_stock: true,
+      is_purchasable: true,
+      average_rating: "0",
+      review_count: 0,
+    },
+  }));
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Quick view:/ }).first().click({ force: true });
+  // Named, because desktop also opens the cart drawer, which is a dialog too.
+  const dialog = page.getByRole("dialog", { name: "Full product" });
+  await expect(dialog.getByText("Loaded when the modal opens.")).toBeVisible();
+  await dialog.getByRole("button", { name: "Add to cart", exact: true }).click();
+  await expect(dialog.getByRole("button", { name: "Increase quantity" })).toBeVisible();
+});
+
 test("category and shop pages list products", async ({ page }) => {
   await mockShop(page);
   await page.goto("/category/toys/");

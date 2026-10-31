@@ -5,11 +5,11 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
 const LINKS = [
-  { href: "/shop", label: "Shop" },
-  { href: "/combos", label: "Combos" },
-  { href: "/my-orders", label: "My Orders" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/shop", label: "Shop", tint: "hover:bg-sky-100" },
+  { href: "/combos", label: "Combos", tint: "hover:bg-mint-100" },
+  { href: "/my-orders", label: "My Orders", tint: "hover:bg-sun-100" },
+  { href: "/about", label: "About", tint: "hover:bg-bubble-100" },
+  { href: "/contact", label: "Contact", tint: "hover:bg-sky-100" },
 ] as const;
 
 function HeaderNavInner() {
@@ -28,19 +28,15 @@ function HeaderNavInner() {
   }
 
   return (
-    <nav className="ml-auto hidden items-center gap-1 rounded-full border border-plum-100/70 bg-white/70 p-1 text-sm font-semibold shadow-[var(--shadow-soft)] md:flex">
-      {LINKS.map(({ href, label }) => {
+    <nav className="ml-auto hidden items-center gap-1 text-sm font-bold md:flex">
+      {LINKS.map(({ href, label, tint }) => {
         const active = isActive(href);
         return (
           <Link
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`rounded-full px-3 py-2 transition-[color,background-color,box-shadow] ${
-              active
-                ? "bg-white text-coral-600 shadow-[var(--shadow-soft)]"
-                : "text-plum-600 hover:bg-white/80 hover:text-coral-500"
-            }`}
+            className={`rounded-xl px-3 py-2 text-plum-700 transition-colors ${active ? "bg-sun-300 text-plum-900" : tint}`}
           >
             {label}
           </Link>

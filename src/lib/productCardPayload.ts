@@ -1,22 +1,37 @@
 import type { StoreProduct } from "@/lib/types";
 
 /**
- * Collection pages hand their data to a Client Component. Keep only fields
- * used by ProductBrowser/ProductCard/QuickView so long descriptions, combo
- * recipes and variation references are not duplicated into the RSC payload.
+ * Collection pages hand their data to a Client Component, so every field here
+ * is written into the HTML once per card. This is an allowlist of what a card
+ * draws. QuickView fetches the full product when it opens.
  */
 export function productCardPayload(product: StoreProduct): StoreProduct {
+  const image = product.images[0];
+  const gedushop = product.extensions?.gedushop;
   return {
-    ...product,
+    id: product.id,
+    name: product.name,
+    slug: product.slug,
+    type: product.type,
+    short_description: "",
     description: "",
+    on_sale: product.on_sale,
+    prices: product.prices,
+    images: image
+      ? [{ id: image.id, src: image.src, thumbnail: image.thumbnail, srcset: image.srcset, alt: image.alt }]
+      : [],
     categories: [],
-    variations: undefined,
-    extensions: product.extensions?.gedushop
+    is_in_stock: product.is_in_stock,
+    is_purchasable: product.is_purchasable,
+    average_rating: product.average_rating,
+    review_count: product.review_count,
+    // Only swatch colors read these, and only variation attributes get swatches.
+    attributes: product.attributes?.filter((a) => a.has_variations),
+    extensions: gedushop
       ? {
           gedushop: {
-            free_shipping: product.extensions.gedushop.free_shipping,
-            video: product.extensions.gedushop.video,
-            attribute_colors: product.extensions.gedushop.attribute_colors,
+            free_shipping: gedushop.free_shipping,
+            attribute_colors: gedushop.attribute_colors,
           },
         }
       : undefined,

@@ -8,6 +8,15 @@ import Stars from "./Stars";
 import WishlistButton from "./WishlistButton";
 import { productCardPayload } from "@/lib/productCardPayload";
 
+// Whole class names so Tailwind can see them. Chosen by id so a card keeps its
+// color wherever it appears.
+const CARD_TINTS = [
+  { panel: "bg-sky-100", hover: "hover:border-sky-300 hover:shadow-[0_6px_0_var(--color-sky-300)]" },
+  { panel: "bg-mint-100", hover: "hover:border-mint-300 hover:shadow-[0_6px_0_var(--color-mint-300)]" },
+  { panel: "bg-sun-100", hover: "hover:border-sun-300 hover:shadow-[0_6px_0_var(--color-sun-300)]" },
+  { panel: "bg-bubble-100", hover: "hover:border-bubble-300 hover:shadow-[0_6px_0_var(--color-bubble-300)]" },
+];
+
 export default function ProductCard({ product, priority = false }: { product: StoreProduct; priority?: boolean }) {
   const image = product.images[0];
   const discount = discountPercent(product.prices);
@@ -35,10 +44,12 @@ export default function ProductCard({ product, priority = false }: { product: St
   // not used in that modal and made collection HTML/RSC payloads needlessly huge.
   const quickProduct = productCardPayload(product);
 
+  const tint = CARD_TINTS[product.id % CARD_TINTS.length];
+
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-plum-100/70 bg-white shadow-[var(--shadow-soft)] transition-[border-color,box-shadow] duration-300 hover:border-coral-200 hover:shadow-[var(--shadow-lift)]">
+    <article className={`group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border-2 border-plum-100 bg-white transition-[transform,border-color,box-shadow] duration-200 ease-settle hover:-translate-y-1 ${tint.hover}`}>
       <Link href={`/product/${product.slug}`} className="flex flex-1 flex-col">
-        <div className="relative mx-1.5 mt-1.5 aspect-square overflow-hidden rounded-xl bg-gradient-to-br from-plum-50 to-coral-50/50 sm:mx-2 sm:mt-2">
+        <div className={`relative mx-1.5 mt-1.5 aspect-square overflow-hidden rounded-2xl sm:mx-2 sm:mt-2 ${tint.panel}`}>
           {image ? (
             // Plain <img> + WP srcset: static export can't run the Next optimizer,
             // so this lets the browser fetch a sized WebP instead of the full image.
@@ -55,17 +66,17 @@ export default function ProductCard({ product, priority = false }: { product: St
             />
           ) : (
             <div className="flex h-full items-center justify-center">
-              <ImageOff className="size-10 text-plum-200" strokeWidth={1.5} />
+              <ImageOff className="size-10 text-plum-300" strokeWidth={1.5} />
             </div>
           )}
           {showDiscount && (
-            <span className="absolute left-2.5 top-2.5 rounded-full bg-coral-500 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-[var(--shadow-coral)]">
+            <span className="absolute left-2 top-2 -rotate-6 rounded-lg bg-sun-300 px-2 py-0.5 font-heading text-sm font-bold text-plum-900 shadow-[0_2px_0_var(--color-sun-500)]">
               -{discount}%
             </span>
           )}
           {soldOut && (
-            <span className="absolute left-2.5 top-2.5 rounded-full bg-plum-800/90 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white shadow-sm">
-              Sold Out
+            <span className="absolute left-2 top-2 -rotate-6 rounded-lg bg-plum-800 px-2 py-0.5 font-heading text-sm font-semibold text-white">
+              Sold out
             </span>
           )}
           <span className="absolute right-2.5 top-2.5">
@@ -107,7 +118,7 @@ export default function ProductCard({ product, priority = false }: { product: St
             {freeDelivery && (
               <span className="ml-auto flex shrink-0 items-center gap-0.5 text-emerald-700">
                 <Truck className="size-3" strokeWidth={2.25} />
-                <span className="text-[10px] font-extrabold uppercase tracking-wide">
+                <span className="text-[11px] font-bold">
                   Free delivery
                 </span>
               </span>
@@ -120,7 +131,7 @@ export default function ProductCard({ product, priority = false }: { product: St
       <div className="flex items-center justify-between gap-1.5 px-3 pb-3 pt-1.5 sm:gap-2 sm:px-4 sm:pb-4 sm:pt-2">
         {/* mobile stacks to save width; sm+ shows both prices on one line */}
         <div className="flex shrink-0 flex-col leading-none sm:flex-row sm:items-baseline sm:gap-1.5">
-          <span className="whitespace-nowrap text-[15px] font-black tracking-tight text-plum-800 tabular-nums sm:text-lg">
+          <span className="whitespace-nowrap font-heading text-base font-bold text-plum-800 tabular-nums sm:text-xl">
             {formatPrice(product.prices.price, product.prices)}
           </span>
           {product.on_sale && (
@@ -136,7 +147,7 @@ export default function ProductCard({ product, priority = false }: { product: St
         ) : needsOptions ? (
           <Link
             href={`/product/${product.slug}`}
-            className="shrink-0 rounded-full bg-gradient-to-r from-plum-700 to-plum-500 px-2.5 py-1.5 text-[11px] font-extrabold text-white shadow-sm transition-transform hover:scale-[1.03] sm:px-3.5 sm:py-2 sm:text-xs"
+            className="toy-press shrink-0 rounded-full bg-plum-600 px-2.5 py-1.5 text-xs font-bold text-white [--lip:var(--color-plum-800)] hover:bg-plum-500 sm:px-3.5 sm:py-2"
           >
             Options
           </Link>

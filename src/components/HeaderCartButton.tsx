@@ -21,7 +21,7 @@ export default function HeaderCartButton() {
           setDrawerOpen(!drawerOpen);
         }
       }}
-      className="relative flex items-center gap-2 rounded-full bg-coral-500 px-3 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-coral-600"
+      className="toy-press relative flex items-center gap-2 rounded-full bg-coral-500 px-3 py-2 text-sm font-bold text-white hover:bg-coral-600"
     >
       <CartIcon className="size-5" />
       <span className="hidden sm:inline">

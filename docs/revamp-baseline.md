@@ -42,6 +42,17 @@ Next performance target: the home HTML is 523 KiB raw (50 KiB gzipped), mostly
 serialized product data, and costs about 1 s of style and layout. Trim it when
 the product card is rebuilt.
 
+## After Phase 2, same setup as Phase 1 final
+
+| Page | Perf | A11y | Best practices | SEO | LCP | TBT | CLS | Weight |
+|---|---|---|---|---|---|---|---|---|
+| Home | 62 | 100 | 96 | 100 | 7.7 s | 340 ms | 0.005 | 1,847 KiB |
+| Shop | 67 | 100 | 96 | 100 | 6.3 s | 310 ms | 0.005 | 1,816 KiB |
+| Category (toys) | 67 | 100 | 96 | 100 | 6.2 s | 320 ms | 0.005 | 1,791 KiB |
+| Checkout | 75 | 100 | 96 | 66* | 5.0 s | 290 ms | 0 | 595 KiB |
+
+Home HTML went from 522 KB to 333 KB raw after trimming the card payload.
+
 ## Lighthouse 12, mobile, live gedushop.com
 
 | Page | Perf | A11y | Best practices | SEO | LCP | TBT | CLS | Weight |

@@ -1,8 +1,8 @@
 /** Mirrors ProductCard's geometry so loading content can be replaced in place. */
 export default function ProductCardSkeleton() {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-plum-100/70 bg-white shadow-[var(--shadow-soft)]">
-      <div className="relative mx-1.5 mt-1.5 aspect-square overflow-hidden rounded-xl bg-plum-50 sm:mx-2 sm:mt-2">
+    <div className="flex h-full flex-col overflow-hidden rounded-[1.25rem] border-2 border-plum-100 bg-white">
+      <div className="relative mx-1.5 mt-1.5 aspect-square overflow-hidden rounded-2xl bg-plum-50 sm:mx-2 sm:mt-2">
         <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-plum-50 via-white/70 to-plum-50" />
       </div>
       <div className="flex flex-1 flex-col px-3 pt-2.5 sm:px-4 sm:pt-3.5">

@@ -7,6 +7,7 @@ import { ArrowRight, Eye, X } from "lucide-react";
 import type { StoreProduct } from "@/lib/types";
 import { discountPercent, formatPrice } from "@/lib/format";
 import { plainTextFromHtml } from "@/lib/decode";
+import { fetchLiveProduct } from "@/lib/liveProduct";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 import AddToCartButton from "./AddToCartButton";
 import ProductGallery from "./ProductGallery";
@@ -15,13 +16,20 @@ import ProductGallery from "./ProductGallery";
  * Quick view: eye button on the product card opens a modal with the product
  * essentials — no page navigation, cart stays one tap away.
  */
-export default function QuickView({ product }: { product: StoreProduct }) {
+export default function QuickView({ product: card }: { product: StoreProduct }) {
+  const [full, setFull] = useState<StoreProduct | null>(null);
+  // The card only carries what it draws; the gallery and description arrive
+  // when the modal opens, and the card's copy stands in until then.
+  const product = full ?? card;
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false); // drives the enter/leave transition
   const dialogRef = useDialogFocus<HTMLDivElement>(open);
 
   useEffect(() => {
     if (!open) return;
+    void fetchLiveProduct(card.id).then((p) => {
+      if (p) setFull(p);
+    });
     // next frame → transition runs on mount
     const raf = requestAnimationFrame(() => setShown(true));
     const onKey = (e: KeyboardEvent) => {
@@ -35,7 +43,7 @@ export default function QuickView({ product }: { product: StoreProduct }) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [open, card.id]);
 
   function close() {
     setShown(false);

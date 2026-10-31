@@ -22,7 +22,7 @@ export default function AddToCartButton({ productId, disabled }: { productId: nu
         }}
         disabled={disabled || busy}
         aria-label="Add to cart"
-        className="flex size-8 sm:size-9 items-center justify-center rounded-full bg-coral-500 text-white shadow-md shadow-coral-500/40 transition-[transform,background-color,box-shadow] duration-300 ease-out hover:bg-coral-600 hover:shadow-[var(--shadow-coral)] active:scale-90 disabled:opacity-50"
+        className="toy-press flex size-9 sm:size-10 items-center justify-center rounded-full bg-coral-500 text-white hover:bg-coral-600 disabled:opacity-50"
       >
         <PlusIcon className="size-4.5 sm:size-5" />
       </button>
@@ -30,7 +30,7 @@ export default function AddToCartButton({ productId, disabled }: { productId: nu
   }
 
   return (
-    <div className="flex shrink-0 items-center rounded-full bg-plum-600 p-0.5 text-white shadow-md shadow-plum-600/30">
+    <div className="pop-in flex shrink-0 items-center rounded-full bg-plum-600 p-0.5 text-white shadow-[0_3px_0_var(--color-plum-800)]">
       <button
         onClick={(e) => {
           e.preventDefault();

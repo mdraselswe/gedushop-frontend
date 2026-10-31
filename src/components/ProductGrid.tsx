@@ -1,9 +1,9 @@
 "use client";
 
-import { PackageOpen } from "lucide-react";
 import type { StoreProduct } from "@/lib/types";
 import { useCart } from "@/context/CartContext";
 import { useInStock } from "@/context/InStockContext";
+import GeduBaby from "./GeduBaby";
 import ProductCard from "./ProductCard";
 import Reveal from "./Reveal";
 
@@ -28,8 +28,8 @@ export default function ProductGrid({
 
   if (shown.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-3xl bg-white p-12 text-center text-sm font-semibold text-plum-400 shadow-[var(--shadow-soft)] ring-1 ring-plum-100/50">
-        <PackageOpen className="size-10 text-plum-200" strokeWidth={1.5} />
+      <div className="flex flex-col items-center gap-2 rounded-3xl border-2 border-plum-100 bg-white p-10 text-center text-sm font-semibold text-plum-500">
+        <GeduBaby mood="sad" className="size-24" />
         {inStockOnly ? "No in-stock products here" : "No products found"}
       </div>
     );
