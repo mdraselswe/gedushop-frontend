@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useState } from "react";
 import { Eye } from "lucide-react";
 import type { StoreProduct } from "@/lib/types";
+import { useT } from "@/lib/i18n";
 
 const QuickViewDialog = dynamic(() => import("./QuickViewDialog"), { ssr: false });
 
@@ -12,6 +13,7 @@ const QuickViewDialog = dynamic(() => import("./QuickViewDialog"), { ssr: false 
  * essentials — no page navigation, cart stays one tap away.
  */
 export default function QuickView({ product }: { product: StoreProduct }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
 
@@ -22,7 +24,7 @@ export default function QuickView({ product }: { product: StoreProduct }) {
           e.preventDefault();
           setOpen(true);
         }}
-        aria-label={`Quick view: ${product.name}`}
+        aria-label={t(`এক নজরে দেখুন: ${product.name}`, `Quick view: ${product.name}`)}
         className="flex size-8 items-center justify-center rounded-full bg-white text-plum-600 shadow-md transition-[opacity,color,background-color,transform,box-shadow] duration-300 ease-out hover:scale-105 hover:bg-plum-600 hover:text-white md:opacity-0 md:group-hover:opacity-100"
       >
         <Eye className="size-4" strokeWidth={2.25} />

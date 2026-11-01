@@ -1,6 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 import { COUPON, gaEvents, mockShop, pixelEvents } from "./mocks";
 
+/** The purchase flow is asserted against the English labels; Bangla is checked on its own below. */
+async function useEnglish(page: Page) {
+  const goto = page.goto.bind(page);
+  page.goto = (url, options) => goto(url.startsWith("/en") ? url : `/en${url}`, options);
+}
+
 async function addFirstProductFromHome(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Add to cart", exact: true }).first().click();
@@ -17,6 +23,7 @@ async function fillCheckout(page: Page, phone = "01712345678") {
 
 test("home adds a product and the card becomes a stepper", async ({ page }) => {
   await mockShop(page);
+  await useEnglish(page);
   await addFirstProductFromHome(page);
   expect(await pixelEvents(page)).toContain("AddToCart");
   expect(await gaEvents(page)).toContain("add_to_cart");
@@ -24,6 +31,7 @@ test("home adds a product and the card becomes a stepper", async ({ page }) => {
 
 test("GA stays silent without analytics consent", async ({ page }) => {
   await mockShop(page);
+  await useEnglish(page);
   await page.addInitScript(() => {
     localStorage.setItem(
       "gedu_cookie_consent",
@@ -36,8 +44,9 @@ test("GA stays silent without analytics consent", async ({ page }) => {
 
 test("product page adds to cart and Buy Now reaches checkout", async ({ page }) => {
   await mockShop(page);
+  await useEnglish(page);
   await page.goto("/");
-  const href = await page.locator('a[href^="/product/"]').first().getAttribute("href");
+  const href = await page.locator('a[href^="/en/product/"]').first().getAttribute("href");
   await page.goto(href!);
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
@@ -51,6 +60,7 @@ test("product page adds to cart and Buy Now reaches checkout", async ({ page }) 
 
 test("cart changes quantity, applies coupons and removes the item", async ({ page }) => {
   await mockShop(page);
+  await useEnglish(page);
   await addFirstProductFromHome(page);
   await page.goto("/cart/");
   const main = page.locator("main");
@@ -73,6 +83,7 @@ test("cart changes quantity, applies coupons and removes the item", async ({ pag
 
 test("checkout refuses an incomplete form without calling the shop", async ({ page }) => {
   const shop = await mockShop(page);
+  await useEnglish(page);
   await addFirstProductFromHome(page);
   await page.goto("/checkout/");
   await page.getByRole("button", { name: "Place Order" }).click();
@@ -87,6 +98,7 @@ test("checkout refuses an incomplete form without calling the shop", async ({ pa
 
 test("cash on delivery order reaches success once and tracks Purchase once", async ({ page }) => {
   const shop = await mockShop(page);
+  await useEnglish(page);
   await addFirstProductFromHome(page);
   await page.goto("/checkout/");
   await fillCheckout(page);
@@ -125,6 +137,7 @@ test("cash on delivery order reaches success once and tracks Purchase once", asy
 
 test("a retried order reuses its idempotency key", async ({ page }) => {
   const shop = await mockShop(page);
+  await useEnglish(page);
   shop.failNextCheckouts(1);
   await addFirstProductFromHome(page);
   await page.goto("/checkout/");
@@ -139,6 +152,7 @@ test("a retried order reuses its idempotency key", async ({ page }) => {
 
 test("bKash requires a transaction id and sends it with the order", async ({ page }) => {
   const shop = await mockShop(page);
+  await useEnglish(page);
   await addFirstProductFromHome(page);
   await page.goto("/checkout/");
   await fillCheckout(page);
@@ -156,6 +170,7 @@ test("bKash requires a transaction id and sends it with the order", async ({ pag
 
 test("the abandoned-cart beacon sends the number typed at checkout", async ({ page }) => {
   const shop = await mockShop(page);
+  await useEnglish(page);
   await addFirstProductFromHome(page);
   await page.goto("/checkout/");
   await page.locator("#checkout-phone").fill("01712345678");
@@ -165,6 +180,7 @@ test("the abandoned-cart beacon sends the number typed at checkout", async ({ pa
 
 test("quick view loads the full product and adds it to the cart", async ({ page }) => {
   await mockShop(page);
+  await useEnglish(page);
   await page.route(/\/wp\/wc\/store\/v1\/products\/\d+/, (route) => route.fulfill({
     json: {
       id: Number(route.request().url().match(/products\/(\d+)/)![1]),
@@ -197,8 +213,9 @@ test("home hero leads with one h1 and answers a tap on the baby", async ({ page 
   await page.goto("/");
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("h1")).toContainText("বাচ্চাদের খেলনা");
-  await page.locator("[data-baby]").click();
-  await expect(page.locator("[data-gedu-speech]")).toHaveText("হি হি!");
+  // Forced: the waving arm keeps the baby's box moving, so it never counts as stable.
+  await page.locator("[data-baby]").click({ force: true });
+  await expect(page.locator("[data-gedu-speech]")).toHaveText("হ্যালো! আমি গেদু।");
   await page.getByRole("link", { name: "কেনাকাটা শুরু করুন" }).click();
   await expect(page).toHaveURL(/\/shop\/?$/);
 });
@@ -212,7 +229,8 @@ test("reduced motion never downloads GSAP but keeps the tap reply", async ({ pag
   });
   await page.goto("/", { waitUntil: "load" });
   await page.waitForTimeout(2500);
-  await page.locator("[data-baby]").click();
+  // Forced: the waving arm keeps the baby's box moving, so it never counts as stable.
+  await page.locator("[data-baby]").click({ force: true });
   await expect(page.locator("[data-gedu-speech]")).toBeVisible();
   expect(scripts).toEqual([]);
 });
@@ -262,10 +280,11 @@ test("popping the named letter five times wins the balloon game", async ({ page 
   await page.goto("/play/balloons/");
   for (let i = 0; i < 5; i++) {
     const target = await page.locator("[data-target]").textContent();
-    await page.locator(`[data-balloon="${target}"]`).first().click();
+    // Dispatched: resting balloons can overlap, and the game logic is what is under test here.
+    await page.locator(`[data-balloon="${target}"]`).first().dispatchEvent("click");
     await expect(page.getByText(`${i + 1} / 5`).or(page.getByText("দারুণ"))).toBeVisible();
   }
-  await expect(page.getByText("দারুণ! সব বেলুন ফুটেছে!")).toBeVisible();
+  await expect(page.getByText("দারুণ! সব বেলুন ফুটে গেছে!")).toBeVisible();
 });
 
 test("letters show their word and picture", async ({ page }) => {
@@ -305,4 +324,96 @@ test("category and shop pages list products", async ({ page }) => {
   await expect(page.locator('a[href^="/product/"]').first()).toBeVisible();
   await page.goto("/shop/");
   await expect(page.locator('a[href^="/product/"]').first()).toBeAttached();
+});
+
+test("Bangla is the default and the switch opens the English URL, which stays English", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/faq/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "bn");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("কিছু জানার আছে? উত্তর এখানে।");
+
+  await page.getByRole("link", { name: "View in English" }).click();
+  await expect(page).toHaveURL(/\/en\/faq\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Questions? We have answers.");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Questions? We have answers.");
+});
+
+test("a tapped letter fetches its recorded clip", async ({ page }) => {
+  await mockShop(page);
+  const clips: string[] = [];
+  page.on("response", (r) => {
+    if (r.url().includes("/audio/bn/")) clips.push(`${r.status()} ${r.url().split("/").pop()}`);
+  });
+  await page.goto("/play/letters/");
+  await page.getByRole("button", { name: "ক", exact: true }).click();
+  await expect.poll(() => clips.some((c) => /^20[06] letter-/.test(c))).toBe(true);
+});
+
+test("tapping Gedu speaks a line in the chosen language", async ({ page }) => {
+  await mockShop(page);
+  const clips: string[] = [];
+  page.on("response", (r) => {
+    if (r.url().includes("/audio/")) clips.push(`${r.status()} ${new URL(r.url()).pathname}`);
+  });
+  await page.goto("/");
+  await page.locator("[data-baby]").click({ force: true });
+  await expect.poll(() => clips.some((c) => /^20[06] \/audio\/bn\/gedu-0\.mp3/.test(c))).toBe(true);
+});
+
+for (const [path, button, clip] of [
+  ["/play/abc/", "B", "/audio/en/abc-B.mp3"],
+  ["/play/numbers/", "৩", "/audio/bn/num-3.mp3"],
+] as const) {
+  test(`${path} plays its clip`, async ({ page }) => {
+    await mockShop(page);
+    const clips: string[] = [];
+    page.on("response", (r) => {
+      if (r.url().includes("/audio/")) clips.push(`${r.status()} ${new URL(r.url()).pathname}`);
+    });
+    await page.goto(path);
+    await page.getByRole("button", { name: button, exact: true }).click();
+    await expect.poll(() => clips.some((c) => /^20[06]/.test(c) && c.endsWith(clip))).toBe(true);
+  });
+}
+
+test("the sidebar and menu are in the HTML before any script runs", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator("aside a").first()).toBeVisible();
+  expect(await page.locator("aside a[href^='/category/']").count()).toBeGreaterThan(0);
+  // A loading.tsx would hide every page's content behind a script: no skeleton may ship in the HTML.
+  for (const path of ["/", "/faq/", "/category/toys/", "/checkout/"]) {
+    await page.goto(path);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("main > [hidden], div[hidden][id^='S:']")).toHaveCount(0);
+  }
+  await context.close();
+});
+
+test("a tapped link shows the skeleton straight away", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the sidebar is desktop only");
+  await mockShop(page);
+  await page.route(/\.txt/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    await route.continue();
+  });
+  await page.goto("/");
+  await page.locator("aside a[href^='/category/']").first().click();
+  await expect(page.locator("main .animate-pulse").first()).toBeVisible({ timeout: 500 });
+});
+
+test("English pages link within English and ship their own language in the HTML", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/en/faq/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("h1")).toHaveText("Questions? We have answers.");
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", /\/en\/faq\/$/);
+  await expect(page.locator("link[hreflang=bn]")).toHaveAttribute("href", /\/faq\/$/);
+  expect(await page.locator("header a[href='/shop']").count()).toBe(0);
+  await context.close();
 });

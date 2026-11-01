@@ -1,14 +1,16 @@
 import Link from "@/components/Link";
+import { T } from "@/lib/i18n";
 import { ChevronRight } from "lucide-react";
 
 export interface Crumb {
-  label: string;
+  label: React.ReactNode;
   href?: string;
 }
 
 export default function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 flex w-fit max-w-full flex-wrap items-center gap-1 rounded-full border border-plum-100/70 bg-white/75 px-3 py-1.5 text-xs font-semibold text-plum-400 shadow-[var(--shadow-soft)]">
+    <nav aria-labelledby="breadcrumb-label" className="mb-4 flex w-fit max-w-full flex-wrap items-center gap-1 rounded-full border border-plum-100/70 bg-white/75 px-3 py-1.5 text-xs font-semibold text-plum-400 shadow-[var(--shadow-soft)]">
+      <span id="breadcrumb-label" className="sr-only"><T en="You are here">আপনি এখানে আছেন</T></span>
       {items.map((c, i) => {
         const last = i === items.length - 1;
         return (

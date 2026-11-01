@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductBrowser from "@/components/ProductBrowser";
 import type { StoreCategory, StoreProduct } from "@/lib/types";
-import GeduBaby from "@/components/GeduBaby";
+import GeduPicture from "@/components/GeduPicture";
+import { useT } from "@/lib/i18n";
 
 interface Props {
   initialProducts: StoreProduct[];
@@ -21,6 +22,7 @@ function ShopContent({
   sortParam,
   hasAdvanced = false,
 }: Props & { search?: string; sale?: boolean; sortParam?: string | null; hasAdvanced?: boolean }) {
+  const t = useT();
   const defaultSort =
     sortParam === "date" ||
     sortParam === "price_asc" ||
@@ -37,19 +39,19 @@ function ShopContent({
           : "popularity";
   const filtered = Boolean(search || sale || sortParam || hasAdvanced);
   const title = search
-    ? `Results for “${search}”`
+    ? t(`“${search}” খুঁজে পাওয়া পণ্য`, `Results for “${search}”`)
     : sale
-      ? "Flash Sales"
+      ? t("ফ্ল্যাশ সেল", "Flash Sales")
       : sortParam === "date"
-        ? "New Arrivals"
-        : "Shop Baby Products & Kids Toys";
+        ? t("নতুন পণ্য", "New Arrivals")
+        : t("বেবি পণ্য ও বাচ্চাদের খেলনা", "Shop Baby Products & Kids Toys");
 
   return (
     <div className="space-y-4 px-3 sm:px-4 lg:px-3 pt-3 sm:pt-4 lg:pt-3">
       <div className="page-banner bg-sky-100 px-5 py-5 sm:px-7 sm:py-6">
-        <GeduBaby mood="happy" className="page-banner-gedu" />
+        <GeduPicture mood="happy" className="page-banner-gedu" />
         <h1 className="relative mt-1 font-heading text-2xl font-bold md:text-3xl">{title}</h1>
-        <p lang="bn" className="relative mt-1 text-sm text-plum-700">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
+        <p className="relative mt-1 text-sm text-plum-700">{t("সারা বাংলাদেশে ক্যাশ অন ডেলিভারি", "Cash on delivery all over Bangladesh")}</p>
       </div>
       <ProductBrowser
         key={`${search ?? ""}|${sale ? "1" : ""}|${sortParam ?? ""}`}

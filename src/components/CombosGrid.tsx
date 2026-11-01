@@ -10,6 +10,8 @@ import { decodeStoreProduct } from "@/lib/decode";
 import { comboSaving, isCombo } from "@/lib/wp";
 import type { StoreProduct } from "@/lib/types";
 import { useDialogFocus } from "@/lib/useDialogFocus";
+import { T, useT } from "@/lib/i18n";
+import { useLabel } from "@/lib/labels";
 
 const SORTS = [
   { key: "saving", label: "Biggest saving" },
@@ -53,6 +55,8 @@ function comboSavingPercent(product: StoreProduct) {
  * asking for the known ones by id could never turn up a new one.
  */
 export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
+  const label = useLabel();
+  const t = useT();
   const [combos, setCombos] = useState(initial);
   const { inStockOnly, setInStockOnly } = useInStock();
   const [sort, setSort] = useState<SortKey>("saving");
@@ -189,12 +193,12 @@ export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
   if (combos.length === 0) {
     return (
       <div className="rounded-3xl bg-white p-8 text-center shadow-[var(--shadow-soft)] ring-1 ring-plum-100/50">
-        <p className="font-semibold text-plum-700">No combo offers running right now.</p>
+        <p className="font-semibold text-plum-700">{t("এই মুহূর্তে কোনো কম্বো অফার নেই।", "No combo offers running right now.")}</p>
         <Link
           href="/shop"
           className="mt-3 inline-block rounded-full bg-plum-600 px-5 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-plum-700"
         >
-          Browse the shop
+          <T en="Browse the shop">শপে যান</T>
         </Link>
       </div>
     );
@@ -209,16 +213,16 @@ export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
           className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-plum-700 shadow-sm ring-1 ring-plum-100 transition-[box-shadow,color,border-color] duration-200 hover:shadow-[var(--shadow-soft)] hover:ring-coral-300 hover:text-plum-900"
         >
           <SlidersHorizontal className="size-4" strokeWidth={2.25} />
-          Filters
+          <T en="Filters">ফিল্টার</T>
           {activeCount > 0 && (
-            <span className="flex size-5 items-center justify-center rounded-full bg-coral-500 text-[11px] font-extrabold text-white">
+            <span className="flex size-5 items-center justify-center rounded-full bg-coral-500 text-xs font-extrabold text-white">
               {activeCount}
             </span>
           )}
         </button>
 
         <div className="flex items-center gap-2">
-          <span className="hidden text-xs font-bold text-plum-400 sm:inline">{sorted.length} combos</span>
+          <span className="hidden text-xs font-bold text-plum-400 sm:inline"><T en={`${sorted.length} combos`}>{`${sorted.length}টি কম্বো`}</T></span>
           <div className="relative">
             <button
               type="button"
@@ -226,7 +230,7 @@ export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
               className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-plum-700 shadow-sm ring-1 ring-plum-100 transition-[box-shadow,color,border-color] duration-200 hover:shadow-[var(--shadow-soft)] hover:ring-coral-300 hover:text-plum-900"
             >
               <ArrowDownUp className="size-4" strokeWidth={2.25} />
-              <span className="hidden sm:inline">Sort:</span> {sortLabel}
+              <span className="hidden sm:inline">{t("সাজান:", "Sort:")}</span> {label(sortLabel)}
               <ChevronDown className={`size-4 transition-transform ${sortOpen ? "rotate-180" : ""}`} strokeWidth={2.5} />
             </button>
             {sortOpen && (
@@ -245,8 +249,8 @@ export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
                         sort === option.key ? "text-coral-600" : "text-plum-700"
                       }`}
                     >
-                      {option.label}
-                      {sort === option.key && <Check className="size-4" strokeWidth={3} />}
+                      {label(option.label)}
+{sort === option.key && <Check className="size-4" strokeWidth={3} />}
                     </button>
                   ))}
                 </div>
@@ -267,13 +271,13 @@ export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
               }}
             />
           )}
-          {inStockOnly && <Chip label="In stock" onRemove={() => setInStockOnly(false)} />}
-          {onSale && <Chip label="Extra discount" onRemove={() => setOnSale(false)} />}
-          {freeShipping && <Chip label="Free delivery" onRemove={() => setFreeShipping(false)} />}
-          {minRating && <Chip label={`${minRating}★ & above`} onRemove={() => setMinRating("")} />}
-          {age && ageOptions[age] && <Chip label={`Age: ${ageOptions[age]}`} onRemove={() => setAge("")} />}
+          {inStockOnly && <Chip label={t("স্টকে আছে", "In stock")} onRemove={() => setInStockOnly(false)} />}
+          {onSale && <Chip label={t("বাড়তি ছাড়", "Extra discount")} onRemove={() => setOnSale(false)} />}
+          {freeShipping && <Chip label={t("ফ্রি ডেলিভারি", "Free delivery")} onRemove={() => setFreeShipping(false)} />}
+          {minRating && <Chip label={t(`${minRating}★ বা তার বেশি`, `${minRating}★ & above`)} onRemove={() => setMinRating("")} />}
+          {age && ageOptions[age] && <Chip label={t(`বয়স: ${ageOptions[age]}`, `Age: ${ageOptions[age]}`)} onRemove={() => setAge("")} />}
           <button type="button" onClick={clearAll} className="text-xs font-bold text-plum-400 underline hover:text-coral-500">
-            Clear all
+            <T en="Clear all">সব মুছুন</T>
           </button>
         </div>
       )}
@@ -283,48 +287,48 @@ export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
       ) : (
         <div className="flex flex-col items-center gap-2 rounded-3xl bg-white p-12 text-center shadow-[var(--shadow-soft)] ring-1 ring-plum-100/50">
           <PackageOpen className="size-10 text-plum-200" strokeWidth={1.5} />
-          <p className="text-sm font-semibold text-plum-500">No combo offers match these filters.</p>
+          <p className="text-sm font-semibold text-plum-500">{t("এই ফিল্টারে কোনো কম্বো মিলল না।", "No combo offers match these filters.")}</p>
           <button type="button" onClick={clearAll} className="mt-2 rounded-full bg-plum-600 px-5 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-plum-700">
-            Clear filters
+            <T en="Clear filters">ফিল্টার মুছুন</T>
           </button>
         </div>
       )}
 
       {filterOpen && (
-        <div ref={filterDialogRef} tabIndex={-1} className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Combo filters">
+        <div ref={filterDialogRef} tabIndex={-1} className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label={t("কম্বো ফিল্টার", "Combo filters")}>
           <div className="absolute inset-0 bg-plum-900/40 backdrop-blur-sm" onClick={() => setFilterOpen(false)} />
           <div className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:inset-y-0 sm:right-0 sm:left-auto sm:max-h-none sm:w-[24rem] sm:rounded-none">
             <div className="sticky top-0 flex items-center justify-between border-b border-plum-100 bg-white px-5 py-4">
-              <h2 className="font-heading text-lg font-bold text-plum-800">Filters</h2>
-              <button type="button" onClick={() => setFilterOpen(false)} aria-label="Close" className="rounded-full p-1.5 text-plum-500 hover:bg-plum-50">
+              <h2 className="font-heading text-lg font-bold text-plum-800"><T en="Filters">ফিল্টার</T></h2>
+              <button type="button" onClick={() => setFilterOpen(false)} aria-label={t("বন্ধ করুন", "Close")} className="rounded-full p-1.5 text-plum-500 hover:bg-plum-50">
                 <X className="size-5" strokeWidth={2.5} />
               </button>
             </div>
 
             <div className="space-y-6 px-5 py-5">
-              <Section title="Price">
+              <Section title={t("দাম", "Price")}>
                 <div className="flex flex-wrap gap-2">
                   {PRICE_PRESETS.map((preset) => (
                     <PillToggle
-                      key={preset.label}
-                      active={minPrice === preset.min && maxPrice === preset.max}
+                      key={label(preset.label)}
+active={minPrice === preset.min && maxPrice === preset.max}
                       onClick={() => {
                         setMinPrice(preset.min);
                         setMaxPrice(preset.max);
                       }}
                     >
-                      {preset.label}
-                    </PillToggle>
+                      {label(preset.label)}
+</PillToggle>
                   ))}
                 </div>
                 <div className="mt-3 flex items-center gap-2">
-                  <input type="number" inputMode="numeric" min={0} placeholder="Min ৳" value={minPrice} onChange={(event) => setMinPrice(event.target.value)} className="w-full rounded-xl border border-plum-100 px-3 py-2 text-sm font-semibold text-plum-700 outline-none" />
+                  <input type="number" inputMode="numeric" min={0} placeholder={t("সর্বনিম্ন ৳", "Min ৳")} value={minPrice} onChange={(event) => setMinPrice(event.target.value)} className="w-full rounded-xl border border-plum-100 px-3 py-2 text-sm font-semibold text-plum-700 outline-none" />
                   <span className="text-plum-400">–</span>
-                  <input type="number" inputMode="numeric" min={0} placeholder="Max ৳" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} className="w-full rounded-xl border border-plum-100 px-3 py-2 text-sm font-semibold text-plum-700 outline-none" />
+                  <input type="number" inputMode="numeric" min={0} placeholder={t("সর্বোচ্চ ৳", "Max ৳")} value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} className="w-full rounded-xl border border-plum-100 px-3 py-2 text-sm font-semibold text-plum-700 outline-none" />
                 </div>
               </Section>
 
-              <Section title="Customer rating">
+              <Section title={t("ক্রেতাদের রেটিং", "Customer rating")}>
                 <div className="flex flex-wrap gap-2">
                   {["4", "3"].map((rating) => (
                     <PillToggle key={rating} active={minRating === rating} onClick={() => setMinRating(minRating === rating ? "" : rating)}>
@@ -335,7 +339,7 @@ export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
               </Section>
 
               {Object.keys(ageOptions).length > 0 && (
-                <Section title="Recommended age">
+                <Section title={t("বয়স", "Recommended age")}>
                   <div className="flex flex-wrap gap-2">
                     {Object.entries(ageOptions).map(([key, label]) => (
                       <PillToggle key={key} active={age === key} onClick={() => setAge(age === key ? "" : key)}>
@@ -346,18 +350,18 @@ export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
                 </Section>
               )}
 
-              <Section title="Availability & offers">
+              <Section title={t("স্টক ও অফার", "Availability & offers")}>
                 <div className="flex flex-col gap-2">
-                  <CheckRow label="In stock only" checked={inStockOnly} onChange={setInStockOnly} />
-                  <CheckRow label="Extra price discount" checked={onSale} onChange={setOnSale} />
-                  <CheckRow label="Free delivery included" checked={freeShipping} onChange={setFreeShipping} />
+                  <CheckRow label={t("শুধু স্টকে থাকা পণ্য", "In stock only")} checked={inStockOnly} onChange={setInStockOnly} />
+                  <CheckRow label={t("বাড়তি ছাড়", "Extra price discount")} checked={onSale} onChange={setOnSale} />
+                  <CheckRow label={t("ফ্রি ডেলিভারি আছে", "Free delivery included")} checked={freeShipping} onChange={setFreeShipping} />
                 </div>
               </Section>
             </div>
 
             <div className="sticky bottom-0 flex gap-3 border-t border-plum-100 bg-white px-5 py-4">
               <button type="button" onClick={clearAll} className="flex-1 rounded-full py-3 text-sm font-extrabold text-plum-600 ring-1 ring-plum-200 hover:bg-plum-50">
-                Clear all
+                <T en="Clear all">সব মুছুন</T>
               </button>
               <button type="button" onClick={() => setFilterOpen(false)} className="flex-1 rounded-full bg-coral-500 py-3 text-sm font-extrabold text-white shadow-[var(--shadow-coral)] hover:bg-coral-600">
                 Show {sorted.length} results
@@ -371,10 +375,11 @@ export default function CombosGrid({ initial }: { initial: StoreProduct[] }) {
 }
 
 function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
+  const t = useT();
   return (
     <span className="flex items-center gap-1.5 rounded-full bg-coral-50 px-3 py-1.5 text-xs font-bold text-coral-600">
       {label}
-      <button type="button" onClick={onRemove} aria-label={`Remove ${label}`} className="rounded-full hover:bg-coral-100">
+      <button type="button" onClick={onRemove} aria-label={t(`${label} সরান`, `Remove ${label}`)} className="rounded-full hover:bg-coral-100">
         <X className="size-3.5" strokeWidth={2.5} />
       </button>
     </span>

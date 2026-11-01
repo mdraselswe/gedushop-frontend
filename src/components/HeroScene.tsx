@@ -3,10 +3,19 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { gsap as GsapType } from "gsap";
 import GeduBaby, { type GeduMood } from "./GeduBaby";
+import { useLang, useT } from "@/lib/i18n";
+import { playEffect, speak } from "@/lib/sound";
 
 const GSAP_DELAY_MS = 3000;
 
-const GIGGLES = ["হি হি!", "আবার করো!", "খেলবে?", "উউউ!"];
+// Each line has a recorded clip, /audio/{bn,en}/gedu-{index}.mp3.
+const LINES = [
+  ["হ্যালো! আমি গেদু।", "Hi! I'm Gedu."],
+  ["আমার সাথে খেলবে?", "Will you play with me?"],
+  ["হি হি, কাতুকুতু লাগে!", "Hee hee, that tickles!"],
+  ["চলো, খেলনা দেখি!", "Let's look at toys!"],
+] as const;
+const SPEECH_MS = 2600;
 
 const CLOUDS = [
   { x: 40, y: 50, scale: 1 },
@@ -22,6 +31,8 @@ const CLOUDS = [
  * motion never download it; tapping still gets Gedu's reply.
  */
 export default function HeroScene() {
+  const t = useT();
+  const lang = useLang();
   const root = useRef<HTMLDivElement>(null);
   const gsapRef = useRef<typeof GsapType | null>(null);
   const loadGsap = useRef<() => void>(() => {});
@@ -124,6 +135,9 @@ export default function HeroScene() {
 
     const toy = target.closest("[data-toy]");
     if (toy) {
+      const letter = toy.getAttribute("data-letter-clip");
+      if (letter) speak(letter);
+      else playEffect("pop");
       gsap?.fromTo(toy, { y: 0, rotation: 0 }, {
         y: -46,
         rotation: 360,
@@ -148,19 +162,20 @@ export default function HeroScene() {
       ease: "elastic.out(1, 0.4)",
     });
     setMood("wow");
-    setSpeech(GIGGLES[giggle.current++ % GIGGLES.length]);
+    const line = giggle.current++ % LINES.length;
+    setSpeech(t(LINES[line][0], LINES[line][1]));
+    speak(`gedu-${line}`, lang);
     clearTimeout(resetTimer.current);
     resetTimer.current = setTimeout(() => {
       setMood("wave");
       setSpeech(null);
-    }, 1400);
+    }, SPEECH_MS);
   };
 
   return (
     <div ref={root} onClick={onTap} data-hero-scene className="relative select-none" aria-hidden="true">
       {speech && (
         <span
-          lang="bn"
           data-gedu-speech
           className="pop-in absolute left-[58%] top-[6%] z-10 rounded-2xl rounded-bl-sm bg-white px-3 py-1 font-heading text-base font-semibold text-plum-800 sm:text-lg"
         >
@@ -186,15 +201,15 @@ export default function HeroScene() {
 
         {/* Alphabet blocks: the first toys a Bengali child learns from. */}
         <g fontFamily="var(--font-heading)" fontWeight="700" fontSize="30" textAnchor="middle" className="cursor-pointer">
-          <g data-toy="66 300">
+          <g data-toy="66 300" data-letter-clip="name-0">
             <rect x="34" y="256" width="58" height="58" rx="11" fill="var(--color-sky-500)" />
             <text x="63" y="296" fill="#fff">অ</text>
           </g>
-          <g data-toy="124 300">
+          <g data-toy="124 300" data-letter-clip="name-1">
             <rect x="96" y="256" width="58" height="58" rx="11" fill="var(--color-bubble-500)" />
             <text x="125" y="296" fill="#fff">আ</text>
           </g>
-          <g data-toy="95 228">
+          <g data-toy="95 228" data-letter-clip="name-8">
             <rect x="66" y="198" width="58" height="58" rx="11" fill="var(--color-sun-500)" />
             <text x="95" y="238" fill="var(--color-plum-900)">ক</text>
           </g>

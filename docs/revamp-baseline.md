@@ -141,3 +141,31 @@ only to Meta Pixel.
 - Channels: organic search 30%, organic social 30%, paid social 14%, referral
   14%, direct 8%. Organic social engagement is low at 21%, against 69% for search.
 - Top pages: home, shop, combo offers, two magnetic-toy product pages, checkout.
+
+## After the fonts, voice and skeleton round, Nov 1 2026
+
+Lighthouse mobile, `npm run lh`, local static server against the live shop, local dev server also running:
+
+| Page | Perf (3 runs) | A11y | SEO | FCP | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Home | 82 / 80 / 82 | 100 | 100 | 2.0s | 4.0s | 211ms | 0.053 |
+| Shop | 72 / 71 / 72 | 100 | 100 | 2.0s | 4.4s | 405ms | 0.053 |
+| Category | 71 / 81 / 71 | 100 | 100 | 2.0s | 4.8s | 355ms | 0.053 |
+| Checkout | 75 / 82 / 82 | 100 | 66 | 2.0s | 3.8s | 278ms | 0.000 |
+
+Checkout's SEO score is low on purpose: the page is noindex. The target of 90 for performance is still not met.
+
+Do not add loading.tsx: under static export it puts the skeleton in the HTML and hides the real page behind a script. RouteTransition shows skeletons on tap instead.
+
+## After the /en routes and font preload round, Nov 1 2026
+
+Lighthouse mobile, `npm run lh`, local static server against the live shop, local dev server also running:
+
+| Page | Perf (3 runs) | A11y | SEO | FCP | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Home | 77 / 78 / 66 | 100 | 100 | 1.7s | 4.4s | 286ms | 0.000 |
+| Shop | 73 / 63 / 65 | 100 | 100 | 1.6s | 5.3s | 463ms | 0.000 |
+| Category | 73 / 69 / 71 | 100 | 100 | 1.6s | 5.3s | 299ms | 0.000 |
+| Checkout | 80 / 81 / 84 | 100 | 66 | 1.6s | 4.0s | 267ms | 0.000 |
+
+The target of 90 for performance is still not met. What holds it back is main-thread work under simulated CPU throttling: React and the router are about 130 KB gzipped, and shop and category also wait on product images from WordPress. English pages were not measured separately.

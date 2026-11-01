@@ -26,9 +26,9 @@ export default function Pagination({ current, totalPages, baseParams }: Props) {
   const btn = "flex size-9 items-center justify-center rounded-full text-sm font-extrabold transition-colors";
 
   return (
-    <nav className="flex items-center justify-center gap-1.5 pt-2" aria-label="Pagination">
+    <nav className="flex items-center justify-center gap-1.5 pt-2" aria-label="পেজ">
       {current > 1 && (
-        <Link href={pageHref(baseParams, current - 1)} aria-label="Previous page" className={`${btn} bg-white text-plum-600 border border-plum-100 hover:border-plum-300`}>
+        <Link href={pageHref(baseParams, current - 1)} aria-label="আগের পেজ" className={`${btn} bg-white text-plum-600 border border-plum-100 hover:border-plum-300`}>
           <ChevronLeft className="size-4" strokeWidth={2.5} />
         </Link>
       )}
@@ -49,7 +49,7 @@ export default function Pagination({ current, totalPages, baseParams }: Props) {
         </span>
       ))}
       {current < totalPages && (
-        <Link href={pageHref(baseParams, current + 1)} aria-label="Next page" className={`${btn} bg-white text-plum-600 border border-plum-100 hover:border-plum-300`}>
+        <Link href={pageHref(baseParams, current + 1)} aria-label="পরের পেজ" className={`${btn} bg-white text-plum-600 border border-plum-100 hover:border-plum-300`}>
           <ChevronRight className="size-4" strokeWidth={2.5} />
         </Link>
       )}

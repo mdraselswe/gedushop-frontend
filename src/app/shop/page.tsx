@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/localePath";
 import ShopClient from "@/components/ShopClient";
 import { getCategories, getProductsPaged } from "@/lib/wp";
 import { productCardPayloads } from "@/lib/productCardPayload";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     "baby cloth bd",
     "baby shop bangladesh",
   ],
-  alternates: { canonical: "/shop/" },
+  alternates: alternatesFor("/shop/"),
 };
 
 export default async function ShopPage() {

@@ -11,9 +11,11 @@ import { fetchLiveProduct } from "@/lib/liveProduct";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 import AddToCartButton from "./AddToCartButton";
 import ProductGallery from "./ProductGallery";
+import { T, useT } from "@/lib/i18n";
 
 /** The quick view modal, loaded on first open so catalog pages skip the gallery code. */
 export default function QuickViewDialog({ card, onClose }: { card: StoreProduct; onClose: () => void }) {
+  const t = useT();
   const [full, setFull] = useState<StoreProduct | null>(null);
   // The card only carries what it draws; the gallery and description arrive
   // when the modal opens, and the card's copy stands in until then.
@@ -75,7 +77,7 @@ export default function QuickViewDialog({ card, onClose }: { card: StoreProduct;
       >
         <button
           onClick={close}
-          aria-label="Close quick view"
+          aria-label={t("বন্ধ করুন", "Close quick view")}
           className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-white/90 text-plum-600 shadow-md backdrop-blur transition-colors hover:bg-plum-600 hover:text-white"
         >
           <X className="size-4.5" strokeWidth={2.5} />
@@ -103,7 +105,7 @@ export default function QuickViewDialog({ card, onClose }: { card: StoreProduct;
             </div>
 
             <p className={`mt-1 text-xs font-bold ${product.is_in_stock ? "text-plum-400" : "text-coral-600"}`}>
-              {product.is_in_stock ? "In stock" : "Out of stock"}
+              {product.is_in_stock ? t("স্টকে আছে", "In stock") : t("স্টকে নেই", "Out of stock")}
             </p>
 
             {product.short_description && (
@@ -119,7 +121,7 @@ export default function QuickViewDialog({ card, onClose }: { card: StoreProduct;
                   onClick={close}
                   className="rounded-full bg-plum-600 px-5 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-plum-700"
                 >
-                  Select options
+                  <T en="Select options">অপশন বেছে নিন</T>
                 </Link>
               ) : (
                 <AddToCartButton

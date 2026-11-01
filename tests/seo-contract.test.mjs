@@ -50,3 +50,25 @@ test("sitemap lists final trailing-slash URLs", () => {
   assert.ok(urls.length > 100);
   for (const url of urls) assert.ok(url === SITE || url.endsWith("/"), url);
 });
+
+for (const path of ["", "shop", "category/toys", `product/${productSlug}`, "faq"]) {
+  test(`/en/${path} is a full English page paired with its Bangla one`, () => {
+    const page = html(join("en", path));
+    const suffix = path ? `${path}/` : "";
+    assert.ok(page.includes('<html lang="en"'), "lang");
+    assert.ok(!noindex(page), "indexable");
+    assert.equal(h1Count(page), 1, "one h1");
+    assert.equal(canonical(page), `${SITE}/en/${suffix}`);
+    assert.ok(/<title>[^<]{10,}<\/title>/.test(page), "title");
+    assert.ok(description(page), "description");
+    for (const [lang, url] of [["bn", `${SITE}/${suffix}`], ["en", `${SITE}/en/${suffix}`], ["x-default", `${SITE}/${suffix}`]]) {
+      assert.ok(page.includes(`hrefLang="${lang}" href="${url}"`), `hreflang ${lang}`);
+    }
+  });
+}
+
+test("a missing /en/ URL gets an English, unindexed 404", () => {
+  const page = readFileSync("out/en/404.html", "utf8");
+  assert.ok(page.includes('<html lang="en"'));
+  assert.ok(noindex(page));
+});

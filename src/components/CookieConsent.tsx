@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "@/components/Link";
+import { useT } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Check, Settings2, X } from "lucide-react";
 import { CONSENT_OPEN, readConsent, saveConsent, type ConsentState } from "@/lib/consent";
 
 export default function CookieConsent() {
+  const t = useT();
   const [ready, setReady] = useState(false);
   const [show, setShow] = useState(false);
   const [manage, setManage] = useState(false);
@@ -70,19 +72,18 @@ export default function CookieConsent() {
         <div className="grid gap-4 p-4 sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-heading text-base font-semibold text-plum-800">Cookie preferences</h2>
+              <h2 className="font-heading text-base font-semibold text-plum-800">{t("কুকি নিয়ে আপনার পছন্দ", "Cookie preferences")}</h2>
               <p className="mt-1 text-sm leading-relaxed text-plum-500">
-                We use essential storage for cart and orders. Analytics and ads cookies help us improve shopping and
-                measure campaigns.
+                {t("কার্ট আর অর্ডারের জন্য কিছু কুকি লাগে। বাকিগুলো আপনার ইচ্ছা।", "Cart and orders need some cookies. The rest are your choice.")}
               </p>
               <Link href="/privacy" className="mt-1 inline-block text-xs font-bold text-coral-600 hover:underline">
-                Privacy policy
+                {t("প্রাইভেসি পলিসি", "Privacy policy")}
               </Link>
             </div>
             <button
               type="button"
               onClick={rejectOptional}
-              aria-label="Reject optional cookies"
+              aria-label={t("দরকারি ছাড়া বাকি কুকি বন্ধ রাখুন", "Reject optional cookies")}
               className="shrink-0 rounded-full p-1.5 text-plum-400 transition-colors hover:bg-plum-50 hover:text-plum-700"
             >
               <X className="size-4" strokeWidth={2.5} />
@@ -91,9 +92,9 @@ export default function CookieConsent() {
 
           {manage && (
             <div className="grid gap-2 rounded-xl bg-plum-50/70 p-3">
-              <ConsentRow title="Essential" text="Cart, checkout, saved orders and security." checked disabled />
-              <ConsentRow title="Analytics" text="Google Analytics page and shopping performance reports." checked={analytics} onChange={setAnalytics} />
-              <ConsentRow title="Ads" text="Meta Pixel events for ad measurement and retargeting." checked={marketing} onChange={setMarketing} />
+              <ConsentRow title={t("দরকারি", "Essential")} text={t("কার্ট, চেকআউট, সেভ করা অর্ডার আর নিরাপত্তা।", "Cart, checkout, saved orders and security.")} checked disabled />
+              <ConsentRow title={t("অ্যানালিটিক্স", "Analytics")} text={t("সাইট কেমন চলছে তা Google Analytics দিয়ে দেখা।", "Google Analytics page and shopping performance reports.")} checked={analytics} onChange={setAnalytics} />
+              <ConsentRow title={t("বিজ্ঞাপন", "Ads")} text={t("বিজ্ঞাপনের ফল মাপা আর আবার দেখানোর জন্য Meta Pixel।", "Meta Pixel events for ad measurement and retargeting.")} checked={marketing} onChange={setMarketing} />
             </div>
           )}
 
@@ -105,7 +106,7 @@ export default function CookieConsent() {
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-coral-500 px-5 py-2.5 text-sm font-extrabold text-white shadow-md shadow-coral-500/25 transition-colors hover:bg-coral-600"
               >
                 <Check className="size-4" strokeWidth={2.5} />
-                Save choices
+                {t("পছন্দ সেভ করুন", "Save choices")}
               </button>
             ) : (
               <button
@@ -114,7 +115,7 @@ export default function CookieConsent() {
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-plum-200 px-5 py-2.5 text-sm font-extrabold text-plum-600 transition-colors hover:bg-plum-50"
               >
                 <Settings2 className="size-4" strokeWidth={2.5} />
-                Manage
+                {t("নিজে বেছে নিন", "Manage")}
               </button>
             )}
             <button
@@ -122,14 +123,14 @@ export default function CookieConsent() {
               onClick={rejectOptional}
               className="rounded-full border border-plum-200 px-5 py-2.5 text-sm font-extrabold text-plum-500 transition-colors hover:bg-plum-50"
             >
-              Reject optional
+              {t("শুধু দরকারিগুলো", "Reject optional")}
             </button>
             <button
               type="button"
               onClick={acceptAll}
               className="rounded-full bg-plum-700 px-5 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-plum-800"
             >
-              Accept all
+              {t("সব চালু রাখুন", "Accept all")}
             </button>
           </div>
         </div>

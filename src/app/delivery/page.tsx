@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/localePath";
 import LegalPage from "@/components/LegalPage";
 import { DeliveryChargesList } from "@/components/DeliverySettingsCopy";
+import { T } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Delivery Across Bangladesh",
-  description: "GeduShop delivery charges, estimated times and cash-on-delivery information for Dhaka and the rest of Bangladesh.",
-  alternates: { canonical: "/delivery/" },
+  title: "Delivery Across Bangladesh — সারা দেশে ডেলিভারি",
+  description: "GeduShop-এর ডেলিভারি চার্জ, কত দিন লাগে আর ক্যাশ অন ডেলিভারির তথ্য, ঢাকা ও সারা বাংলাদেশের জন্য। Delivery charges and times for Dhaka and all of Bangladesh.",
+  alternates: alternatesFor("/delivery/"),
 };
 
 export default function DeliveryPage() {
   return (
-    <LegalPage title="Delivery">
+    <LegalPage title={<T en="Delivery">ডেলিভারি</T>}>
+      <T
+        en={
+          <>
       <p>We deliver across Bangladesh. Cash on Delivery is available, and another payment option may appear at checkout when enabled.</p>
 
       <div>
@@ -36,6 +41,33 @@ export default function DeliveryPage() {
         <h2>Delays and address changes</h2>
         <p>Times are estimates and can be affected by holidays, weather, courier coverage or an unreachable phone. Contact us before dispatch if an address needs to change; a change after dispatch may not be possible.</p>
       </div>
+    </>
+        }
+      >
+        <>
+          <p>আমরা সারা বাংলাদেশে ডেলিভারি দিই। পণ্য হাতে পেয়ে দাম দিতে পারবেন। অন্য কোনো উপায় চালু থাকলে অর্ডারের সময় দেখতে পাবেন।</p>
+          <div>
+            <h2>ডেলিভারি চার্জ</h2>
+            <DeliveryChargesList />
+          </div>
+          <div>
+            <h2>কত দিন লাগে</h2>
+            <ul>
+              <li>ঢাকার ভেতরে: ১-২ কর্মদিবস</li>
+              <li>ঢাকার বাইরে: ৩-৫ কর্মদিবস</li>
+            </ul>
+            <p className="mt-2">পাঠানোর আগে আমরা প্রতিটি অর্ডার কল করে কনফার্ম করি, তাই ফোনটি খোলা রাখুন।</p>
+          </div>
+          <div>
+            <h2>দাম দেওয়া</h2>
+            <p>ক্যাশ অন ডেলিভারিতে ঠিক টাকাটা হাতে রাখলে সুবিধা হয়। বিকাশে দিলে শুধু অর্ডারের সময় দেখানো নম্বরে পাঠান, আর Transaction ID রেখে দিন।</p>
+          </div>
+          <div>
+            <h2>দেরি হলে বা ঠিকানা বদলাতে চাইলে</h2>
+            <p>এই সময়গুলো আনুমানিক। ছুটি, আবহাওয়া, কুরিয়ারের সীমা বা ফোনে না পাওয়া গেলে দেরি হতে পারে। ঠিকানা বদলাতে হলে পার্সেল পাঠানোর আগেই জানান, পাঠানোর পর হয়তো আর বদলানো যাবে না।</p>
+          </div>
+        </>
+      </T>
     </LegalPage>
   );
 }

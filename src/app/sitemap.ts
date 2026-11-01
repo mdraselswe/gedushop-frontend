@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { localizePath } from "@/lib/localePath";
 import { getAllProducts, getCategories } from "@/lib/wp";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gedushop.com";
@@ -22,6 +23,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/play/`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/play/coloring/`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/play/letters/`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE}/play/abc/`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE}/play/numbers/`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/play/match/`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/play/balloons/`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/gift-finder/`, changeFrequency: "monthly", priority: 0.6 },
@@ -66,5 +69,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: p.images?.[0]?.src ? [p.images[0].src] : undefined,
   }));
 
-  return [...staticRoutes, ...paginatedShopRoutes, ...categoryRoutes, ...paginatedCategoryRoutes, ...productRoutes];
+  const all: MetadataRoute.Sitemap = [...staticRoutes, ...paginatedShopRoutes, ...categoryRoutes, ...paginatedCategoryRoutes, ...productRoutes];
+  // Each page exists in both languages, and each URL names the other as its alternate.
+  return all.flatMap((entry) => {
+    const path = entry.url.slice(SITE.length);
+    const en = SITE + localizePath(path, "en");
+    const alternates = { languages: { bn: entry.url, en, "x-default": entry.url } };
+    return [
+      { ...entry, alternates },
+      { ...entry, url: en, alternates, priority: entry.priority === undefined ? undefined : Math.max(0.1, entry.priority - 0.1) },
+    ];
+  });
 }

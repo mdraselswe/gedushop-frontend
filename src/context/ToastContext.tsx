@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useRef, useState } from "react";
 import { TriangleAlert } from "lucide-react";
+import { useLabel } from "@/lib/labels";
 
 type Variant = "success" | "error";
 interface Toast {
@@ -13,6 +14,7 @@ interface Toast {
 const ToastContext = createContext<{ show: (message: string, variant?: Variant) => void } | null>(null);
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
+  const label = useLabel();
   const [toasts, setToasts] = useState<Toast[]>([]);
   const nextId = useRef(0);
 
@@ -59,7 +61,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 </svg>
               )}
             </span>
-            {t.message}
+            {label(t.message)}
           </div>
         ))}
       </div>

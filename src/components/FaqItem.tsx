@@ -10,7 +10,7 @@ export default function FaqItem({
   defaultOpen = false,
 }: {
   number: string;
-  question: string;
+  question: React.ReactNode;
   children: React.ReactNode;
   defaultOpen?: boolean;
 }) {

@@ -1,4 +1,5 @@
 import Link from "@/components/Link";
+import { T } from "@/lib/i18n";
 import { categoryIcon } from "@/lib/categoryIcons";
 import type { StoreCategory } from "@/lib/types";
 
@@ -9,7 +10,8 @@ export default function CategoryShelf({ categories }: { categories: StoreCategor
   const top = [...categories].sort((a, b) => b.count - a.count).slice(0, 8);
 
   return (
-    <nav aria-label="Popular categories" className="no-scrollbar -mx-3 flex snap-x gap-2 overflow-x-auto px-3 sm:-mx-4 sm:px-4 lg:hidden">
+    <nav aria-labelledby="shelf-label" className="no-scrollbar -mx-3 flex snap-x gap-2 overflow-x-auto px-3 sm:-mx-4 sm:px-4 lg:hidden">
+      <span id="shelf-label" className="sr-only"><T en="Popular categories">জনপ্রিয় ক্যাটাগরি</T></span>
       {top.map((c, i) => {
         const Icon = categoryIcon(c.slug);
         return (

@@ -3,7 +3,8 @@
 import Link from "@/components/Link";
 import { useLayoutEffect } from "react";
 import type { ComponentProps } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { usePathname } from "@/lib/i18n";
 
 type Props = Omit<ComponentProps<typeof Link>, "scroll" | "onNavigate">;
 

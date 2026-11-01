@@ -7,6 +7,7 @@ import type { StoreProduct } from "@/lib/types";
 import { comboSaving } from "@/lib/wp";
 import { formatPrice } from "@/lib/format";
 import { fetchLiveProduct } from "@/lib/liveProduct";
+import { T } from "@/lib/i18n";
 
 /**
  * "There is a cheaper way to buy this" — on the product's own page.
@@ -54,7 +55,7 @@ export default function ComboCrossSell({
     <section className="mt-5 rounded-3xl bg-sun-100 p-4 ring-1 ring-coral-100">
       <h2 className="flex items-center gap-1.5 font-heading text-sm font-bold text-plum-800">
         <Sparkles className="size-4 text-coral-500" strokeWidth={2.25} />
-        Buy it as a set and save
+        <T en="Buy it as a set and save">সেট হিসেবে কিনলে দাম কম পড়বে</T>
       </h2>
 
       <ul className="mt-3 space-y-2">

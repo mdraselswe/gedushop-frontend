@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "@/components/Link";
-import { PackageX } from "lucide-react";
+import GeduHideSeek from "@/components/GeduHideSeek";
 import ProductFallback from "@/components/ProductFallback";
+import { T } from "@/lib/i18n";
 
 /**
  * The 404 page, which is also the front door for products this build predates.
@@ -19,7 +20,7 @@ export default function NotFound() {
   const [isProductUrl, setIsProductUrl] = useState<boolean | null>(null);
 
   useEffect(() => {
-    queueMicrotask(() => setIsProductUrl(/^\/product\/[^/]+\/?$/.test(window.location.pathname)));
+    queueMicrotask(() => setIsProductUrl(/^(\/en)?\/product\/[^/]+\/?$/.test(window.location.pathname)));
   }, []);
 
   const onMiss = useCallback(() => setShowNotFound(true), []);
@@ -30,26 +31,24 @@ export default function NotFound() {
   if (isProductUrl && !showNotFound) return <ProductFallback onMiss={onMiss} />;
 
   return (
-    <div className="mx-auto flex max-w-md flex-col items-center px-4 pt-16 text-center">
-      <span className="flex size-20 items-center justify-center rounded-full bg-plum-50">
-        <PackageX className="size-10 text-plum-400" strokeWidth={1.75} />
-      </span>
-      <h1 className="mt-4 font-heading text-2xl font-semibold text-plum-700">Page not found</h1>
-      <p className="mt-2 text-sm text-plum-500">
-        The page you&apos;re looking for doesn&apos;t exist or has moved.
+    <div className="mx-auto flex max-w-md flex-col items-center px-4 pb-12 pt-10 text-center">
+      <h1 className="font-heading text-3xl font-extrabold text-plum-700"><T en="Oops! This page is playing hide and seek">উফ! এই পেজটা লুকোচুরি খেলছে</T></h1>
+      <p className="mb-6 mt-2 text-sm text-plum-500">
+        <T en="We couldn't find this page (404). While you're here, find Gedu instead.">পেজটা খুঁজে পাওয়া যায়নি (404)। এই ফাঁকে গেদুকে খুঁজে বের করো।</T>
       </p>
-      <div className="mt-6 flex gap-3">
+      <GeduHideSeek />
+<div className="mt-8 flex gap-3">
         <Link
           href="/"
           className="rounded-full bg-coral-500 px-6 py-2.5 text-sm font-extrabold text-white shadow-md shadow-coral-500/30 hover:bg-coral-600"
         >
-          Go Home
+          <T en="Go Home">হোমে ফিরুন</T>
         </Link>
         <Link
           href="/shop"
           className="rounded-full border border-plum-200 px-6 py-2.5 text-sm font-extrabold text-plum-600 hover:bg-plum-50"
         >
-          Browse Shop
+          <T en="Browse Shop">শপে যান</T>
         </Link>
       </div>
     </div>

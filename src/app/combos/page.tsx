@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/localePath";
+import JsonLd from "@/components/JsonLd";
 import { PackageCheck } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CombosGrid from "@/components/CombosGrid";
 import { getCombos, comboSaving } from "@/lib/wp";
-import { serializeJsonLd } from "@/lib/jsonLd";
-import GeduBaby from "@/components/GeduBaby";
+import GeduPicture from "@/components/GeduPicture";
+import { T } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Combo Offers — Buy Sets & Save",
+  title: "Combo Offers — কম্বো অফার, একসাথে কিনলে দাম কম",
   description:
-    "GeduShop combo packs: buy products together as a set and pay less than buying them one by one. Cash on delivery across Bangladesh.",
-  alternates: { canonical: "/combos/" },
+    "GeduShop-এর কম্বো প্যাকে কয়েকটি পণ্য একসাথে কিনুন, আলাদা কেনার চেয়ে দাম কম পড়বে। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি। Combo offers: buy sets and save.",
+  alternates: alternatesFor("/combos/"),
 };
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gedushop.com";
@@ -38,21 +40,18 @@ export default async function CombosPage() {
   return (
     <div className="w-full space-y-4 px-3 sm:px-4 lg:px-3 pt-3 sm:pt-4 lg:pt-3">
       {sorted.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(listLd) }}
-        />
+        <JsonLd data={listLd} />
       )}
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Combo offers" }]} />
+      <Breadcrumbs items={[{ label: <T en="Home">হোম</T>, href: "/" }, { label: <T en="Combo offers">কম্বো অফার</T> }]} />
 
       <div className="page-banner bg-bubble-100 p-6">
-        <GeduBaby mood="wow" className="page-banner-gedu" />
+        <GeduPicture mood="wow" className="page-banner-gedu" />
         <h1 className="relative flex items-center gap-2 font-heading text-2xl font-bold md:text-3xl">
           <span className="flex size-11 items-center justify-center rounded-2xl bg-white ring-1 ring-plum-100"><PackageCheck className="size-6" strokeWidth={2.25} /></span>
-          Combo offers
+          <T en="Combo offers">কম্বো অফার</T>
         </h1>
         <p className="relative mt-2 max-w-2xl text-sm text-plum-700">
-          Products bundled into a set at one price — always less than buying them one by one.
+          <T en="Products bundled into a set at one price — always less than buying them one by one.">কয়েকটি পণ্য একসাথে এক দামে। আলাদা আলাদা কেনার চেয়ে দাম কম পড়ে।</T>
         </p>
       </div>
 

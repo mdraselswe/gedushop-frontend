@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "@/components/Link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "@/lib/i18n";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, Clock, ImageOff, Loader2, X } from "lucide-react";
@@ -12,6 +13,7 @@ import { formatPrice } from "@/lib/format";
 import { fetchProductCollection } from "@/lib/productSearch";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 import { SearchIcon } from "./Icons";
+import { T, useT } from "@/lib/i18n";
 
 const DEBOUNCE_MS = 250;
 const MIN_CHARS = 2;
@@ -36,6 +38,7 @@ function saveHistory(list: string[]) {
 }
 
 function SearchBarInner() {
+  const t = useT();
   const router = useRouter();
   const params = useSearchParams();
   const urlQuery = params.get("search") ?? "";
@@ -237,16 +240,16 @@ function SearchBarInner() {
     history.length === 0 ? null : (
       <div className="py-1">
         <div className="flex items-center justify-between px-4 pb-1 pt-2.5">
-          <span className="text-[11px] font-extrabold text-plum-400">Recent searches</span>
+          <span className="text-xs font-extrabold text-plum-400"><T en="Recent searches">সম্প্রতি খুঁজেছেন</T></span>
           <button
             type="button"
             onClick={() => {
               setHistory([]);
               saveHistory([]);
             }}
-            className="text-[11px] font-bold text-plum-400 hover:text-coral-500"
+            className="text-xs font-bold text-plum-400 hover:text-coral-500"
           >
-            Clear all
+            <T en="Clear all">সব মুছুন</T>
           </button>
         </div>
         <ul>
@@ -263,7 +266,7 @@ function SearchBarInner() {
               <button
                 type="button"
                 onClick={() => forget(h)}
-                aria-label={`Remove ${h} from history`}
+                aria-label={t(`${h} মুছুন`, `Remove ${h} from history`)}
                 className="shrink-0 rounded-full p-1 text-plum-400 hover:text-coral-500"
               >
                 <X className="size-3.5" strokeWidth={2.5} />
@@ -289,7 +292,7 @@ function SearchBarInner() {
           }
           if (results.length > 0 || (query.trim().length < MIN_CHARS && history.length > 0)) setOpen(true);
         }}
-        placeholder="Search toys, baby items…"
+        placeholder={t("খেলনা, বেবি পণ্য খুঁজুন…", "Search toys, baby items…")}
         className="w-full rounded-full border border-plum-100 bg-white py-2.5 pl-4 pr-16 text-sm text-plum-800 placeholder:text-plum-400 outline-none"
       />
 
@@ -297,7 +300,7 @@ function SearchBarInner() {
         <button
           type="button"
           onClick={clear}
-          aria-label="Clear search"
+          aria-label={t("লেখা মুছুন", "Clear search")}
           className="absolute right-10 top-1/2 -translate-y-1/2 rounded-full p-1 text-plum-400 transition-colors hover:text-plum-600"
         >
           <X className="size-4" strokeWidth={2.5} />
@@ -306,7 +309,7 @@ function SearchBarInner() {
 
       <button
         type="submit"
-        aria-label="Search"
+        aria-label={t("খুঁজুন", "Search")}
         className="absolute right-1 top-1/2 -translate-y-1/2 rounded-full bg-plum-600 p-2 text-white transition-colors hover:bg-plum-700"
       >
         {loading ? <Loader2 className="size-4 animate-spin" /> : <SearchIcon className="size-4" />}
@@ -328,13 +331,13 @@ function SearchBarInner() {
             className="fixed inset-0 z-[80] flex flex-col bg-white md:hidden"
             role="dialog"
             aria-modal="true"
-            aria-label="Search"
+            aria-label={t("খুঁজুন", "Search")}
           >
             <div className="flex items-center gap-2 border-b border-plum-100 px-3 py-2.5">
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                aria-label="Close search"
+                aria-label={t("খোঁজা বন্ধ করুন", "Close search")}
                 className="flex size-10 shrink-0 items-center justify-center rounded-full text-plum-600 hover:bg-plum-50"
               >
                 <ArrowLeft className="size-5" strokeWidth={2.25} />
@@ -351,14 +354,14 @@ function SearchBarInner() {
                       goToAll();
                     }
                   }}
-                  placeholder="Search toys, baby items…"
+                  placeholder={t("খেলনা, বেবি পণ্য খুঁজুন…", "Search toys, baby items…")}
                   className="w-full rounded-full border border-plum-100 bg-plum-50/50 py-2.5 pl-4 pr-10 text-plum-800 placeholder:text-plum-400 outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
-                    aria-label="Clear"
+                    aria-label={t("মুছুন", "Clear")}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-plum-400"
                   >
                     <X className="size-4" strokeWidth={2.5} />
@@ -376,7 +379,7 @@ function SearchBarInner() {
               {!loading &&
                 query.trim().length < MIN_CHARS &&
                 (historyList ?? (
-                  <p className="pt-10 text-center text-sm font-semibold text-plum-400">Type to search products…</p>
+                  <p className="pt-10 text-center text-sm font-semibold text-plum-400"><T en="Type to search products…">পণ্যের নাম লিখুন…</T></p>
                 ))}
             </div>
           </div>,
@@ -386,9 +389,26 @@ function SearchBarInner() {
   );
 }
 
+/** What the box looks like before scripts arrive, so the header never gains a search bar late. */
+function SearchBarPlaceholder() {
+  const t = useT();
+  return (
+    <div className="relative w-full">
+      <input
+        readOnly
+        tabIndex={-1}
+        aria-hidden
+        placeholder={t("খেলনা, বেবি পণ্য খুঁজুন…", "Search toys, baby items…")}
+        className="w-full rounded-full border border-plum-100 bg-white py-2.5 pl-4 pr-16 text-sm placeholder:text-plum-400 outline-none"
+      />
+      <span className="absolute right-1 top-1/2 size-8 -translate-y-1/2 rounded-full bg-plum-600" />
+    </div>
+  );
+}
+
 export default function SearchBar() {
   return (
-    <Suspense fallback={<div className="h-10 w-full rounded-full bg-white" />}>
+    <Suspense fallback={<SearchBarPlaceholder />}>
       <SearchBarInner />
     </Suspense>
   );

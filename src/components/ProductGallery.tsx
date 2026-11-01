@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { T } from "@/lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ImageOff, Maximize2, Minus, Play, Plus, X } from "lucide-react";
 import ShareButton from "./ShareButton";
@@ -8,6 +9,7 @@ import type { StoreImage, StoreProduct } from "@/lib/types";
 import { useLiveProduct } from "@/lib/liveProduct";
 import { discountPercent } from "@/lib/format";
 import { useDialogFocus } from "@/lib/useDialogFocus";
+import { useT } from "@/lib/i18n";
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
@@ -43,6 +45,7 @@ export default function ProductGallery({
   video,
   product,
 }: Props) {
+  const t = useT();
   const live = useLiveProduct(product ?? null);
   const discount = live ? discountPercent(live.prices) : initialDiscount;
   const [index, setIndex] = useState(0);
@@ -169,7 +172,7 @@ export default function ProductGallery({
                 e.stopPropagation();
                 setLightbox(true);
               }}
-              aria-label="Open fullscreen zoom"
+              aria-label={t("বড় করে দেখুন", "Open fullscreen zoom")}
               className="absolute bottom-3 right-3 z-10 flex size-9 items-center justify-center rounded-full bg-white/90 text-plum-600 shadow-md backdrop-blur transition-colors hover:bg-plum-600 hover:text-white"
             >
               <Maximize2 className="size-4" strokeWidth={2.25} />
@@ -179,7 +182,7 @@ export default function ProductGallery({
 
         {discount && !isVideo && (
           <span className="absolute left-3 top-3 z-10 rounded-full bg-coral-500 px-3 py-1 text-xs font-extrabold text-white">
-            -{discount}% OFF
+            <T en={`-${discount}% OFF`}>{`${discount}% ছাড়`}</T>
           </span>
         )}
 
@@ -213,7 +216,7 @@ export default function ProductGallery({
                   setIndex(i);
                 }}
                 data-active={i === index && !override}
-                aria-label={`Image ${i + 1}`}
+                aria-label={t(`ছবি ${i + 1}`, `Image ${i + 1}`)}
                 className={`relative size-16 shrink-0 snap-center overflow-hidden rounded-xl border-2 bg-white transition-colors ${
                   i === index && !override ? "border-coral-500" : "border-transparent hover:border-plum-200"
                 }`}
@@ -228,7 +231,7 @@ export default function ProductGallery({
                   setIndex(images.length);
                 }}
                 data-active={isVideo}
-                aria-label="Play product video"
+                aria-label={t("ভিডিও দেখুন", "Play product video")}
                 className={`relative size-16 shrink-0 snap-center overflow-hidden rounded-xl border-2 bg-plum-900 transition-colors ${
                   isVideo ? "border-coral-500" : "border-transparent hover:border-plum-200"
                 }`}
@@ -256,12 +259,13 @@ export default function ProductGallery({
 }
 
 function ThumbRailButton({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
+  const t = useT();
   const Icon = dir === 1 ? ChevronRight : ChevronLeft;
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={dir === 1 ? "Show more thumbnails" : "Show previous thumbnails"}
+      aria-label={dir === 1 ? t("আরও ছবি", "More images") : t("আগের ছবি", "Previous image")}
       className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-plum-600 shadow-[var(--shadow-soft)] ring-1 ring-plum-100 transition-colors hover:bg-plum-600 hover:text-white"
     >
       <Icon className="size-4.5" strokeWidth={2.5} />
@@ -270,11 +274,12 @@ function ThumbRailButton({ dir, onClick }: { dir: 1 | -1; onClick: () => void })
 }
 
 function GalleryArrow({ dir, onClick }: { dir: 1 | -1; onClick: (e: React.MouseEvent) => void }) {
+  const t = useT();
   const Icon = dir === 1 ? ChevronRight : ChevronLeft;
   return (
     <button
       onClick={onClick}
-      aria-label={dir === 1 ? "Next image" : "Previous image"}
+      aria-label={dir === 1 ? t("পরের ছবি", "Next image") : t("আগের ছবি", "Previous image")}
       className={`absolute top-1/2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-plum-600 shadow-md backdrop-blur transition-all hover:bg-plum-600 hover:text-white ${
         dir === 1 ? "right-3" : "left-3"
       } md:opacity-0 md:group-hover:opacity-100`}
@@ -297,6 +302,7 @@ function Lightbox({
   setIndex: (updater: (i: number) => number) => void;
   onClose: () => void;
 }) {
+  const t = useT();
   const [zoom, setZoom] = useState(1);
   const dialogRef = useDialogFocus<HTMLDivElement>(true);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -353,13 +359,13 @@ function Lightbox({
           {index + 1} / {images.length}
         </span>
         <div className="flex gap-2">
-          <button onClick={() => step(-0.5)} disabled={zoom <= MIN_ZOOM} aria-label="Zoom out" className={btn}>
+          <button onClick={() => step(-0.5)} disabled={zoom <= MIN_ZOOM} aria-label="ছোট করুন" className={btn}>
             <Minus className="size-5" strokeWidth={2.5} />
           </button>
           <span className="flex h-10 min-w-14 items-center justify-center rounded-full bg-white/10 text-xs font-extrabold text-white">
             {Math.round(zoom * 100)}%
           </span>
-          <button onClick={() => step(0.5)} disabled={zoom >= MAX_ZOOM} aria-label="Zoom in" className={btn}>
+          <button onClick={() => step(0.5)} disabled={zoom >= MAX_ZOOM} aria-label="বড় করুন" className={btn}>
             <Plus className="size-5" strokeWidth={2.5} />
           </button>
           <button onClick={onClose} aria-label="Close" className={btn}>
@@ -406,7 +412,7 @@ function Lightbox({
 
       {images.length > 1 && (
         <div className="flex items-center justify-center gap-4 p-3">
-          <button onClick={() => go(-1)} aria-label="Previous image" className={btn}>
+          <button onClick={() => go(-1)} aria-label={t("আগের ছবি", "Previous image")} className={btn}>
             <ChevronLeft className="size-5" strokeWidth={2.5} />
           </button>
           <div className="no-scrollbar flex max-w-[60vw] gap-2 overflow-x-auto">
@@ -417,7 +423,7 @@ function Lightbox({
                   setIndex(() => i);
                   reset();
                 }}
-                aria-label={`Image ${i + 1}`}
+                aria-label={t(`ছবি ${i + 1}`, `Image ${i + 1}`)}
                 className={`relative size-12 shrink-0 overflow-hidden rounded-lg border-2 ${
                   i === index ? "border-coral-400" : "border-transparent opacity-60 hover:opacity-100"
                 }`}
@@ -426,7 +432,7 @@ function Lightbox({
               </button>
             ))}
           </div>
-          <button onClick={() => go(1)} aria-label="Next image" className={btn}>
+          <button onClick={() => go(1)} aria-label={t("পরের ছবি", "Next image")} className={btn}>
             <ChevronRight className="size-5" strokeWidth={2.5} />
           </button>
         </div>

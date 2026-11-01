@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useInStock } from "@/context/InStockContext";
+import { T } from "@/lib/i18n";
 
 /** Global "In stock only" filter chip — drops out-of-stock products from listings. */
 export default function InStockToggle({ className = "" }: { className?: string }) {
@@ -24,7 +25,7 @@ export default function InStockToggle({ className = "" }: { className?: string }
       >
         {inStockOnly && <Check className="size-3" strokeWidth={3} />}
       </span>
-      In stock only
+      <T en="In stock only">শুধু স্টকে থাকা পণ্য</T>
     </button>
   );
 }

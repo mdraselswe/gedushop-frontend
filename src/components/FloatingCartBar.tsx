@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/components/Link";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/lib/i18n";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/format";
 import { cartItemsTotal } from "@/lib/cart-total";

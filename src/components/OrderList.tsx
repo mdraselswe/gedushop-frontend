@@ -7,6 +7,8 @@ import { decodeEntities } from "@/lib/decode";
 import { apiFetch, GEDU_API } from "@/lib/api";
 import { addOrder, getOrders, mergeOrders, ORDER_HISTORY_CHANGED, type StoredOrder } from "@/lib/orderHistory";
 import { STATUS_SHORT, formatOrderDate, isCancelled } from "@/lib/orderStatus";
+import { T, useLang, useT } from "@/lib/i18n";
+import { useLabel } from "@/lib/labels";
 
 /** How many rows refresh their status without being asked. */
 const AUTO_REFRESH = 5;
@@ -44,6 +46,9 @@ function toStored(o: LookupOrder, phone: string): StoredOrder {
 }
 
 export default function OrderList() {
+  const label = useLabel();
+  const t = useT();
+  const lang = useLang();
   const [rows, setRows] = useState<StoredOrder[]>([]);
   /** Live Woo status per order id — absent until the tracker answers for that row. */
   const [live, setLive] = useState<Record<string, string>>({});
@@ -164,8 +169,8 @@ export default function OrderList() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-plum-100 bg-plum-50/50 px-5 py-3">
               <div>
-                <p className="font-heading text-base font-semibold text-plum-700">Order #{o.id}</p>
-                <p className="text-xs font-semibold text-plum-400">Placed {formatOrderDate(o.date)}</p>
+                <p className="font-heading text-base font-semibold text-plum-700">{t("অর্ডার", "Order")} #{o.id}</p>
+                <p className="text-xs font-semibold text-plum-400">{t("অর্ডারের তারিখ:", "Placed")} {formatOrderDate(o.date, lang)}</p>
               </div>
               {status ? (
                 <span
@@ -177,11 +182,11 @@ export default function OrderList() {
                         : "bg-plum-600 text-white"
                   }`}
                 >
-                  {STATUS_SHORT[status] ?? status}
+                  {label(STATUS_SHORT[status] ?? status)}
                 </span>
               ) : (
                 <span className="rounded-full bg-plum-100 px-3 py-1 text-xs font-extrabold text-plum-400">
-                  {checking ? "Checking…" : "Not checked"}
+                  {checking ? t("দেখা হচ্ছে…", "Checking…") : t("দেখা হয়নি", "Not checked")}
                 </span>
               )}
             </div>
@@ -194,7 +199,7 @@ export default function OrderList() {
                   href={`/track?order=${o.id}`}
                   className="rounded-full border border-plum-200 px-5 py-2 text-xs font-extrabold text-plum-600 transition-colors hover:bg-plum-50"
                 >
-                  View details
+                  <T en="View details">বিস্তারিত দেখুন</T>
                 </Link>
               </div>
             </div>
@@ -209,7 +214,7 @@ export default function OrderList() {
           className="flex w-full items-center justify-center gap-2 rounded-2xl border border-plum-200 px-4 py-3 text-sm font-extrabold text-plum-600 transition-colors hover:bg-plum-50 disabled:opacity-60"
         >
           {checking && <Loader2 className="size-4 animate-spin" />}
-          Check status for {remaining} older order{remaining > 1 ? "s" : ""}
+          {t(`আগের ${remaining}টি অর্ডারের অবস্থা দেখুন`, `Check status for ${remaining} older order${remaining > 1 ? "s" : ""}`)}
         </button>
       )}
 
@@ -218,7 +223,7 @@ export default function OrderList() {
           onClick={() => setShowLookup(true)}
           className="w-full py-2 text-center text-sm font-bold text-plum-400 underline underline-offset-4 hover:text-coral-500"
         >
-          Ordered from another phone or device?
+          <T en="Ordered from another phone or device?">অন্য ফোন বা ডিভাইস থেকে অর্ডার করেছেন?</T>
         </button>
       )}
     </div>
@@ -234,6 +239,7 @@ function LookupForm({
   hasRows: boolean;
   onCancel: () => void;
 }) {
+  const t = useT();
   const [phone, setPhone] = useState("");
   const [orderId, setOrderId] = useState("");
   const [loading, setLoading] = useState(false);
@@ -251,16 +257,16 @@ function LookupForm({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "We could not find that order.");
+        setError(data.error || t("এই অর্ডারটি খুঁজে পাইনি।", "We could not find that order."));
         return;
       }
       if (!data.orders?.length) {
-        setError("No orders found for that number.");
+        setError(t("এই নম্বরে কোনো অর্ডার পাইনি।", "No orders found for that number."));
         return;
       }
       onFound(data.orders, phone.trim());
     } catch {
-      setError("Network problem — please try again.");
+      setError(t("নেটওয়ার্কে সমস্যা, আবার চেষ্টা করুন।", "Network problem — please try again."));
     } finally {
       setLoading(false);
     }
@@ -276,9 +282,9 @@ function LookupForm({
           <span className="flex size-14 items-center justify-center rounded-full bg-plum-50">
             <PackageSearch className="size-7 text-plum-400" strokeWidth={2} />
           </span>
-          <p className="mt-3 text-sm font-bold text-plum-700">No orders saved on this device</p>
+          <p className="mt-3 text-sm font-bold text-plum-700">{t("এই ডিভাইসে কোনো অর্ডার সেভ করা নেই", "No orders saved on this device")}</p>
           <p className="mt-1 max-w-xs text-sm leading-relaxed text-plum-500">
-            Enter your mobile number and any one of your order numbers — we&apos;ll pull up the rest.
+            {t("মোবাইল নম্বর আর যেকোনো একটি অর্ডার নম্বর দিন, বাকি অর্ডারগুলো আমরা খুঁজে দেব।", "Enter your mobile number and any one of your order numbers and we'll find the rest.")}
           </p>
         </div>
       )}
@@ -287,7 +293,7 @@ function LookupForm({
         <input
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          placeholder="Mobile number (01XXXXXXXXX)"
+          placeholder={t("মোবাইল নম্বর (01XXXXXXXXX)", "Mobile number (01XXXXXXXXX)")}
           className={inputCls}
           type="tel"
           required
@@ -295,7 +301,7 @@ function LookupForm({
         <input
           value={orderId}
           onChange={(e) => setOrderId(e.target.value)}
-          placeholder="Any one of your order numbers"
+          placeholder={t("আপনার যেকোনো একটি অর্ডার নম্বর", "Any one of your order numbers")}
           className={inputCls}
           inputMode="numeric"
           required
@@ -306,7 +312,7 @@ function LookupForm({
           className="flex items-center justify-center gap-2 rounded-xl bg-coral-500 px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-coral-500/30 transition-colors hover:bg-coral-600 disabled:opacity-60"
         >
           {loading ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" strokeWidth={2.5} />}
-          Find my orders
+          <T en="Find my orders">আমার অর্ডার খুঁজুন</T>
         </button>
         {hasRows && (
           <button
@@ -314,7 +320,7 @@ function LookupForm({
             onClick={onCancel}
             className="py-1 text-center text-sm font-bold text-plum-400 hover:text-coral-500"
           >
-            Cancel
+            <T en="Cancel">বাতিল</T>
           </button>
         )}
       </form>

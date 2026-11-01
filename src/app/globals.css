@@ -41,8 +41,14 @@
   --color-bubble-300: #ffb3cf;
   --color-bubble-500: #f36f9f;
 
-  --font-heading: var(--font-heading-face), "Baloo Da 2", sans-serif;
-  --font-body: var(--font-body-face), "Hind Siliguri", sans-serif;
+  --font-heading: var(--font-latin), var(--font-bangla), sans-serif;
+  --font-body: var(--font-latin), var(--font-bangla), sans-serif;
+
+  /* Bangla turns hard to read below 13px, so the two small steps sit higher than Tailwind's. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.45;
 
   --radius-blob: 2rem;
 
@@ -98,12 +104,12 @@ body {
 
 /* Shared low-cost surfaces used across the storefront redesign. */
 .fancy-surface {
-  border: 2px solid var(--color-plum-100);
+  border: 1px solid var(--color-plum-100);
   background: #fff;
 }
 
 .fancy-surface-strong {
-  border: 2px solid var(--color-plum-100);
+  border: 1px solid var(--color-plum-100);
   background: #fff;
 }
 
@@ -265,29 +271,35 @@ body {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z'/%3E%3C/svg%3E") 0 0 / 20% 100% repeat-x;
 }
 
-/* Cloud edge between surfaces: a row of half circles in --scallop. */
-.scallop-up,
-.scallop-down {
-  height: 12px;
-  background-size: 24px 12px;
-  background-repeat: repeat-x;
+/* Product card hover: a thin rainbow ring that fades in. Masked so only the ring
+   paints, and a pseudo-element so nothing shifts or repaints when it appears. */
+.card-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, var(--color-sky-300), var(--color-mint-300), var(--color-sun-300), var(--color-bubble-300), var(--color-sky-300));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 250ms var(--ease-settle);
 }
-.scallop-up {
-  background-image: radial-gradient(circle at 12px 12px, var(--scallop) 11.5px, transparent 12px);
-}
-.scallop-down {
-  background-image: radial-gradient(circle at 12px 0, var(--scallop) 11.5px, transparent 12px);
+@media (hover: hover) {
+  .card-glow:hover::after {
+    opacity: 1;
+  }
 }
 
-/* Chunky toy button: a solid lip that presses down when tapped. */
+/* Flat button that gives slightly under a press. */
 .toy-press {
-  box-shadow: 0 3px 0 var(--lip, var(--color-coral-700));
-  transition: transform 120ms var(--ease-settle), box-shadow 120ms var(--ease-settle), background-color 150ms;
+  transition: transform 120ms var(--ease-settle), background-color 150ms;
 }
 .toy-press:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 0 0 var(--lip, var(--color-coral-700));
+  transform: scale(0.96);
 }
 
 @keyframes gedu-blink {
@@ -314,7 +326,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .gedu-blink {
-    transform-origin: 60px 54px;
+    transform-origin: 60px 59px;
     animation: gedu-blink 5s infinite;
   }
   .gedu-wave {

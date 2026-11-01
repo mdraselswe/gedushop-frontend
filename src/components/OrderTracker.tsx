@@ -8,6 +8,8 @@ import { decodeEntities } from "@/lib/decode";
 import { apiFetch, GEDU_API } from "@/lib/api";
 import { addOrder, getOrders } from "@/lib/orderHistory";
 import { STATUS_LABEL, STATUS_STEP, STEPS, formatOrderDate as formatDate } from "@/lib/orderStatus";
+import { T, useT } from "@/lib/i18n";
+import { useLabel } from "@/lib/labels";
 
 interface TrackedItem {
   name: string;
@@ -29,6 +31,8 @@ interface TrackResult {
 }
 
 function OrderTrackerInner() {
+  const label = useLabel();
+  const t = useT();
   const params = useSearchParams();
   // Both are handed straight through from a link built with data the caller
   // already knows for certain — the checkout success page, or "View details"
@@ -54,7 +58,7 @@ function OrderTrackerInner() {
         }),
       });
       const data = await res.json();
-      if (!res.ok) setError(data.error || "Something went wrong.");
+      if (!res.ok) setError(data.error || t("কিছু একটা সমস্যা হয়েছে।", "Something went wrong."));
       else {
         setResult(data);
         // Tracking an order proves this device owns it, so remember it — a
@@ -73,7 +77,7 @@ function OrderTrackerInner() {
         });
       }
     } catch {
-      setError("Network problem — please try again.");
+      setError(t("নেটওয়ার্কে সমস্যা, আবার চেষ্টা করুন।", "Network problem — please try again."));
     } finally {
       setLoading(false);
     }
@@ -120,7 +124,7 @@ function OrderTrackerInner() {
         <input
           value={orderId}
           onChange={(e) => setOrderId(e.target.value)}
-          placeholder="Order number (e.g. 1923)"
+          placeholder={t("অর্ডার নম্বর (যেমন 1923)", "Order number (e.g. 1923)")}
           className={inputCls}
           inputMode="numeric"
           required
@@ -128,7 +132,7 @@ function OrderTrackerInner() {
         <input
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          placeholder="Mobile number (01XXXXXXXXX)"
+          placeholder={t("মোবাইল নম্বর (01XXXXXXXXX)", "Mobile number (01XXXXXXXXX)")}
           className={inputCls}
           type="tel"
           required
@@ -139,7 +143,7 @@ function OrderTrackerInner() {
           className="flex items-center justify-center gap-2 rounded-xl bg-coral-500 px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-coral-500/30 transition-colors hover:bg-coral-600 disabled:opacity-60"
         >
           {loading ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" strokeWidth={2.5} />}
-          Track
+          <T en="Track">খুঁজুন</T>
         </button>
       </form>
 
@@ -154,15 +158,15 @@ function OrderTrackerInner() {
         <div className="fancy-surface-strong overflow-hidden rounded-3xl">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-plum-100 bg-plum-50/50 px-5 py-3">
             <div>
-              <p className="font-heading text-base font-semibold text-plum-700">Order #{result.id}</p>
-              <p className="text-xs font-semibold text-plum-400">Placed {formatDate(result.dateCreated)}</p>
+              <p className="font-heading text-base font-semibold text-plum-700">{t("অর্ডার", "Order")} #{result.id}</p>
+              <p className="text-xs font-semibold text-plum-400">{t("অর্ডারের তারিখ:", "Placed")} {formatDate(result.dateCreated)}</p>
             </div>
             <span
               className={`rounded-full px-3 py-1 text-xs font-extrabold ${
                 result.isCancelled ? "bg-coral-100 text-coral-700" : "bg-plum-600 text-white"
               }`}
             >
-              {STATUS_LABEL[result.status] ?? result.status}
+              {label(STATUS_LABEL[result.status] ?? result.status)}
             </span>
           </div>
 
@@ -170,15 +174,15 @@ function OrderTrackerInner() {
             {result.isCancelled ? (
               <div className="flex items-center gap-2.5 rounded-xl bg-coral-50 px-4 py-3 text-sm font-semibold text-coral-700">
                 <CircleAlert className="size-5 shrink-0" strokeWidth={2.25} />
-                This order was {result.status}. Contact us if you think this is a mistake.
+                {t(`এই অর্ডারটি এখন "${label(result.status)}" অবস্থায় আছে। ভুল মনে হলে আমাদের জানান।`, `This order was ${result.status}. Contact us if you think this is a mistake.`)}
               </div>
             ) : (
               <ol className="flex items-center">
-                {STEPS.map((label, i) => {
+                {STEPS.map((step_, i) => {
                   const done = i <= step;
                   const isLast = i === STEPS.length - 1;
                   return (
-                    <li key={label} className={`flex items-center ${isLast ? "" : "flex-1"}`}>
+                    <li key={step_} className={`flex items-center ${isLast ? "" : "flex-1"}`}>
                       <div className="flex flex-col items-center gap-1.5">
                         <span
                           className={`flex size-9 items-center justify-center rounded-full transition-colors ${
@@ -193,9 +197,9 @@ function OrderTrackerInner() {
                             <span className="text-sm font-extrabold">{i + 1}</span>
                           )}
                         </span>
-                        <span className={`w-20 text-center text-[11px] font-bold leading-tight ${done ? "text-plum-700" : "text-plum-400"}`}>
-                          {label}
-                        </span>
+                        <span className={`w-20 text-center text-xs font-bold leading-tight ${done ? "text-plum-700" : "text-plum-400"}`}>
+                          {label(step_)}
+</span>
                       </div>
                       {!isLast && <span className={`mx-1 h-1 flex-1 rounded-full ${i < step ? "bg-plum-600" : "bg-plum-100"}`} />}
                     </li>
@@ -218,7 +222,7 @@ function OrderTrackerInner() {
               ))}
             </ul>
             <div className="mt-3 flex justify-between border-t border-plum-100 pt-3 text-sm text-plum-500">
-              <span>Delivery</span>
+              <span>{t("ডেলিভারি", "Delivery")}</span>
               <span className="tabular-nums">
                 {Number(result.shipping) > 0 ? (
                   <>
@@ -226,7 +230,7 @@ function OrderTrackerInner() {
                     {Number(result.shipping).toLocaleString("en-IN")}
                   </>
                 ) : (
-                  <span className="font-bold text-emerald-700">FREE</span>
+                  <span className="font-bold text-emerald-700">{t("ফ্রি", "FREE")}</span>
                 )}
               </span>
             </div>
@@ -242,7 +246,7 @@ function OrderTrackerInner() {
               href="/my-orders"
               className="mt-4 flex justify-center rounded-xl bg-plum-50 px-4 py-2.5 text-sm font-extrabold text-plum-600 transition-colors hover:bg-plum-100"
             >
-              See all my orders
+              <T en="See all my orders">আমার সব অর্ডার দেখুন</T>
             </Link>
           </div>
         </div>

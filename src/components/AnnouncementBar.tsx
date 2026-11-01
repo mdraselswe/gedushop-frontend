@@ -4,6 +4,7 @@ import Link from "@/components/Link";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { apiFetch, GEDU_API } from "@/lib/api";
+import { useT } from "@/lib/i18n";
 
 interface Announcement {
   enabled: boolean;
@@ -20,17 +21,18 @@ const DISMISS_KEY = "gedu_ann_dismissed";
  * per-message and per-tab: closing hides it across reloads in the current tab,
  * while a separately opened tab gets its own fresh dismissal state.
  */
-export default function AnnouncementBar() {
-  const [ann, setAnn] = useState<Announcement | null>(null);
+export default function AnnouncementBar({ initial = null }: { initial?: Announcement | null }) {
+  const t = useT();
+  const [ann, setAnn] = useState<Announcement | null>(initial);
 
   useEffect(() => {
     let cancelled = false;
     apiFetch(`${GEDU_API}/announcement`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data: Announcement | null) => {
-        if (cancelled || !data?.enabled) return;
-        if (sessionStorage.getItem(DISMISS_KEY) === data.id) return; // already dismissed in this tab
-        setAnn(data);
+        if (cancelled || !data) return; // A failed check keeps what the page already shows.
+        if (data?.enabled && sessionStorage.getItem(DISMISS_KEY) === data.id) setAnn(null); // already dismissed in this tab
+        else setAnn(data);
       })
       .catch(() => {});
     return () => {
@@ -72,7 +74,7 @@ export default function AnnouncementBar() {
         )}
         <button
           onClick={dismiss}
-          aria-label="Dismiss announcement"
+          aria-label={t("বন্ধ করুন", "Dismiss announcement")}
           className="shrink-0 rounded-full p-1 text-white/90 transition-colors hover:bg-white/20 hover:text-white"
         >
           <X className="size-4" strokeWidth={2.5} />

@@ -1,16 +1,19 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
+
 const PAGE = "gedushop"; // facebook.com/gedushop → m.me/gedushop
 
 /** Floating Messenger button — team is most active on Messenger. Bottom-left so it
  *  never collides with the cart dock / scroll-to-top on the right. */
 export default function MessengerButton() {
+  const t = useT();
   return (
     <a
       href={`https://m.me/${PAGE}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with us on Messenger"
+      aria-label={t("মেসেঞ্জারে কথা বলুন", "Chat with us on Messenger")}
       className="site-chrome fixed bottom-[calc(var(--bottom-nav-height,3.75rem)+1rem+env(safe-area-inset-bottom))] right-4 z-40 flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-[#00B2FF] to-[#006AFF] text-white shadow-lg shadow-[#006AFF]/40 transition-transform hover:scale-105 active:scale-95 md:bottom-6 md:right-6 md:size-14"
     >
       <svg viewBox="0 0 24 24" fill="currentColor" className="size-7 md:size-8" aria-hidden>

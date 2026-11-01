@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_Da_2, Hind_Siliguri } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
@@ -21,26 +21,34 @@ import CartDockButton from "@/components/CartDockButton";
 import CartDrawerLoader from "@/components/CartDrawerLoader";
 import PageShell from "@/components/PageShell";
 import Sidebar from "@/components/Sidebar";
-import { getCategories } from "@/lib/wp";
+import { LangProvider } from "@/lib/i18n";
+import RouteTransition from "@/components/RouteTransition";
+import { getAnnouncement, getCategories } from "@/lib/wp";
 import { HOME_OG_IMAGE, HOME_OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
 
-// Both families draw Bangla and Latin from one design, so a line mixing বাংলা and
-// English reads as one voice. Not preloaded: unicode-range fetches only the
-// glyph sets a page uses, and text paints in the fallback rather than waiting.
-const heading = Baloo_Da_2({
-  variable: "--font-heading-face",
-  subsets: ["latin", "bengali"],
-  weight: ["500", "600", "700"],
-  preload: false,
-  display: "swap",
+// Noto Sans Bengali is the most legible Bangla face at small sizes; Nunito is a
+// friendly, equally clear Latin. Each file covers one script, so the browser
+// fetches only what a page shows. Both trimmed to the weights the site uses (see
+// src/fonts), and variable: every weight shares one file.
+// "block" with a preload: text waits a moment for the real face rather than painting
+// in a system font and jumping, and no fallback face ever stays on screen.
+const NotoSansBengali = localFont({
+  src: "../fonts/noto-sans-bengali-400-700.woff2",
+  weight: "400 700",
+  variable: "--font-bangla",
+  preload: true,
+  display: "block",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1" }],
 });
-
-const body = Hind_Siliguri({
-  variable: "--font-body-face",
-  subsets: ["latin", "bengali"],
-  weight: ["400", "500", "700"],
-  preload: false,
-  display: "swap",
+const Nunito = localFont({
+  src: "../fonts/nunito-400-800.woff2",
+  weight: "400 800",
+  variable: "--font-latin",
+  preload: true,
+  display: "block",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD" }],
 });
 
 export const metadata: Metadata = {
@@ -103,9 +111,10 @@ export default async function RootLayout({
   // Unguarded: this feeds the nav on every page, so swallowing a failure ships
   // the whole site with an empty menu and no warning.
   const categories = await getCategories();
+  const announcement = await getAnnouncement();
 
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable} h-full antialiased`}>
+    <html lang="bn" suppressHydrationWarning className={`${Nunito.variable} ${NotoSansBengali.variable} h-full antialiased`}>
       <head>
         {/* Product images live here, and the first card's image is the page's LCP. */}
         <link rel="preconnect" href="https://wp.gedushop.com" />
@@ -122,18 +131,20 @@ export default async function RootLayout({
         <SiteJsonLd />
         <Analytics />
         <MetaPixel />
+        <LangProvider>
         <ToastProvider>
         <StoreSettingsProvider>
         <WishlistProvider>
         <InStockProvider>
         <CartProvider>
           <PageShell>
-            <AnnouncementBar />
+            <AnnouncementBar initial={announcement} />
             <RoutePopup />
             <Header />
             <div className="mx-auto flex w-full max-w-[120rem] flex-1">
               <Sidebar categories={categories} />
-              <main className="min-w-0 flex-1 overflow-x-clip pb-8">{children}</main>
+              {/* At least a screen tall, so a short page filling in never drags the footer up and down. */}
+              <main className="min-h-svh min-w-0 flex-1 overflow-x-clip pb-8"><RouteTransition>{children}</RouteTransition></main>
             </div>
             <Footer categories={categories} />
           </PageShell>
@@ -148,6 +159,7 @@ export default async function RootLayout({
         </WishlistProvider>
         </StoreSettingsProvider>
         </ToastProvider>
+        </LangProvider>
       </body>
     </html>
   );

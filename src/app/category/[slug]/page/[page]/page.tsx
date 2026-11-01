@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/localePath";
+import JsonLd from "@/components/JsonLd";
+import { categoryLabel } from "@/lib/categoryLabels";
 import { createElement } from "react";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -6,8 +9,8 @@ import ProductBrowser from "@/components/ProductBrowser";
 import { categoryIcon } from "@/lib/categoryIcons";
 import { getCategories, getCategoryBySlug, getProductsPaged } from "@/lib/wp";
 import { productCardPayloads } from "@/lib/productCardPayload";
-import { serializeJsonLd } from "@/lib/jsonLd";
-import GeduBaby from "@/components/GeduBaby";
+import GeduPicture from "@/components/GeduPicture";
+import { T } from "@/lib/i18n";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gedushop.com";
 const PER_PAGE = 24;
@@ -35,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${category.name} in Bangladesh — Page ${page}`,
     description: `Browse page ${page} of ${category.name.toLowerCase()} available online from GeduShop with cash on delivery across Bangladesh.`,
-    alternates: { canonical: `/category/${category.slug}/page/${page}/` },
+    alternates: alternatesFor(`/category/${category.slug}/page/${page}/`),
     ...(category.slug === "uncategorized" ? { robots: { index: false, follow: true } } : {}),
   };
 }
@@ -50,6 +53,7 @@ export default async function PagedCategoryPage({ params }: Props) {
   const { products, total, totalPages } = await getProductsPaged({
     category: String(category.id),
     perPage: PER_PAGE,
+    orderby: "popularity",
     page,
   });
   if (page > totalPages || products.length === 0) notFound();
@@ -71,23 +75,23 @@ export default async function PagedCategoryPage({ params }: Props) {
 
   return (
     <div className="space-y-4 px-4 pb-4 pt-4">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }} />
+      <JsonLd data={breadcrumbLd} />
       <Breadcrumbs items={[
-        { label: "Home", href: "/" },
-        { label: "Shop", href: "/shop/" },
-        { label: category.name, href: `/category/${category.slug}/` },
-        { label: `Page ${page}` },
+        { label: <T en="Home">হোম</T>, href: "/" },
+        { label: <T en="Shop">শপ</T>, href: "/shop/" },
+        { label: <T en={category.name}>{categoryLabel(category)}</T>, href: `/category/${category.slug}/` },
+        { label: <T en={`Page ${page}`}>পেজ {page}</T> },
       ]} />
       <div className="page-banner bg-mint-100 flex items-center gap-4 p-5 md:p-7">
-        <GeduBaby mood="happy" className="page-banner-gedu" />
+        <GeduPicture mood="happy" className="page-banner-gedu" />
         <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white md:size-16">
           {categoryIconElement}
         </span>
         <div className="relative min-w-0">
           <h1 className="font-heading text-2xl font-bold leading-tight md:text-3xl">
-            {category.name} — Page {page}
+            <T en={`${category.name}, page ${page}`}>{`${categoryLabel(category)}, পৃষ্ঠা ${page}`}</T>
           </h1>
-          <p className="mt-1 text-sm text-plum-700">More {category.name.toLowerCase()} available from GeduShop</p>
+          <p className="mt-1 text-sm text-plum-700"><T en={`More ${category.name.toLowerCase()} from GeduShop`}>{`GeduShop-এর আরও ${categoryLabel(category)}`}</T></p>
         </div>
       </div>
       <ProductBrowser

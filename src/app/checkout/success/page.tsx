@@ -3,12 +3,13 @@
 import Link from "@/components/Link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, type ComponentType, useEffect, useRef, useState } from "react";
-import GeduBaby from "@/components/GeduBaby";
+import GeduPicture from "@/components/GeduPicture";
 import { ArrowRight, Clock3, Home, MapPin, PackageCheck, Phone, ReceiptText, Sparkles, Truck } from "lucide-react";
 import { fbSetUserData, fbTrack } from "@/lib/pixel";
 import { gaEvent } from "@/lib/ga";
 import { addOrder, hasOrder } from "@/lib/orderHistory";
 import OrderConfetti from "@/components/OrderConfetti";
+import { T, useT } from "@/lib/i18n";
 
 interface OrderSnapshot {
   id: number | string;
@@ -65,6 +66,7 @@ function markTracked(order: string) {
 }
 
 function SuccessInner() {
+  const t = useT();
   const params = useSearchParams();
   const order = params.get("order");
   const value = params.get("value");
@@ -169,15 +171,15 @@ function SuccessInner() {
         <div className="relative bg-mint-100 px-5 pb-6 pt-8 text-center sm:px-8 sm:pt-10">
           <div className="absolute left-5 top-5 flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-xs font-extrabold text-emerald-700 shadow-sm ring-1 ring-emerald-100">
             <Sparkles className="size-3.5" strokeWidth={2.5} />
-            Success
+            <T en="Success">অর্ডার হয়েছে</T>
           </div>
-          <GeduBaby mood="wave" className="mx-auto size-32" />
-          <h1 className="mt-3 font-heading text-3xl font-bold text-plum-900 sm:text-4xl">Order confirmed!</h1>
-          <p lang="bn" className="mt-1 font-heading text-xl font-semibold text-plum-800">ধন্যবাদ! অর্ডারটি আমরা পেয়েছি</p>
+          <GeduPicture mood="wave" className="mx-auto size-32" />
+          <h1 className="mt-3 font-heading text-3xl font-bold text-plum-900 sm:text-4xl"><T en="Order confirmed!">অর্ডার হয়ে গেছে!</T></h1>
+          <p className="mt-1 font-heading text-xl font-semibold text-plum-800"><T en="Thank you! We have your order.">ধন্যবাদ! আপনার অর্ডারটি আমরা পেয়েছি।</T></p>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-plum-500 sm:text-base">
             {isBkash
-              ? "We received your order and will verify your bKash payment, then call you to confirm delivery."
-              : "We'll call you shortly to confirm delivery. Keep the cash ready and pay only when your order arrives."}
+              ? t("বিকাশের টাকা মিলিয়ে দেখে আমরা আপনাকে কল করে ডেলিভারি কনফার্ম করব।", "We received your order and will verify your bKash payment, then call you to confirm delivery.")
+              : t("আমরা শিগগিরই কল করে ডেলিভারি কনফার্ম করব। পণ্য হাতে পেয়ে তারপর দাম দেবেন।", "We'll call you shortly to confirm delivery. Keep the cash ready and pay only when your order arrives.")}
           </p>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
@@ -198,16 +200,16 @@ function SuccessInner() {
           <div className="p-5 sm:p-6">
             <h2 className="flex items-center gap-2 font-heading text-lg font-semibold text-plum-800">
               <Truck className="size-5 text-coral-500" strokeWidth={2.25} />
-              What happens next
+              <T en="What happens next">এরপর কী হবে</T>
             </h2>
             <div className="mt-4 space-y-3">
-              <Step icon={Phone} title="Confirmation call" copy="Our team will call you soon to confirm the order and delivery address." />
+              <Step icon={Phone} title={t("কনফার্মেশন কল", "Confirmation call")} copy={t("অর্ডার আর ঠিকানা মিলিয়ে নিতে আমরা আপনাকে কল করব।", "Our team will call you soon to confirm the order and delivery address.")} />
               <Step
                 icon={PackageCheck}
-                title={isBkash ? "Payment check" : "Order packing"}
-                copy={isBkash ? "Your bKash payment will be verified before dispatch." : "Your items will be packed after phone confirmation."}
+                title={isBkash ? t("টাকা যাচাই", "Payment check") : t("প্যাকিং", "Order packing")}
+                copy={isBkash ? t("পাঠানোর আগে বিকাশের টাকা মিলিয়ে দেখা হবে।", "Your bKash payment will be verified before dispatch.") : t("ফোনে কনফার্ম হলে আপনার পণ্য প্যাক করা হবে।", "Your items will be packed after phone confirmation.")}
               />
-              <Step icon={Home} title="Doorstep delivery" copy="Receive the parcel at home. For COD orders, pay after it arrives." />
+              <Step icon={Home} title={t("বাসায় ডেলিভারি", "Doorstep delivery")} copy={t("পার্সেল বাসায় পৌঁছাবে। ক্যাশ অন ডেলিভারিতে হাতে পেয়ে দাম দেবেন।", "Receive the parcel at home. For COD orders, pay after it arrives.")} />
             </div>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -215,7 +217,7 @@ function SuccessInner() {
                 href="/"
                 className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-coral-500 px-5 py-3 text-sm font-extrabold text-white shadow-[var(--shadow-coral)] transition-colors duration-300 hover:bg-coral-600 active:scale-[0.98]"
               >
-                Continue Shopping
+                <T en="Continue Shopping">আরও কেনাকাটা করুন</T>
                 <ArrowRight className="size-4" strokeWidth={2.5} />
               </Link>
               {order && (
@@ -224,7 +226,7 @@ function SuccessInner() {
                   className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-plum-200 bg-white px-5 py-3 text-sm font-extrabold text-plum-700 transition-colors duration-300 hover:bg-plum-50"
                 >
                   <Clock3 className="size-4" strokeWidth={2.5} />
-                  Track Order
+                  <T en="Track Order">অর্ডার ট্র্যাক করুন</T>
                 </Link>
               )}
             </div>
@@ -233,7 +235,7 @@ function SuccessInner() {
           <div className="border-t border-plum-100 bg-plum-50/45 p-5 sm:p-6 md:border-l md:border-t-0">
             <h2 className="flex items-center gap-2 font-heading text-lg font-semibold text-plum-800">
               <ReceiptText className="size-5 text-coral-500" strokeWidth={2.25} />
-              Order details
+              <T en="Order details">অর্ডারের বিস্তারিত</T>
             </h2>
 
             {snap ? (
@@ -250,13 +252,13 @@ function SuccessInner() {
                 </ul>
 
                 <div className="mt-4 space-y-1.5 text-sm text-plum-500">
-                  <Row label="Subtotal" value={snap.subtotal} />
-                  {snap.discount && <Row label="Discount" value={`-${snap.discount}`} accent="text-emerald-700" />}
-                  <Row label="Delivery" value={snap.delivery} />
-                  {snap.fee && <Row label="bKash charge" value={snap.fee} />}
+                  <Row label={t("পণ্যের দাম", "Subtotal")} value={snap.subtotal} />
+                  {snap.discount && <Row label={t("ছাড়", "Discount")} value={`-${snap.discount}`} accent="text-emerald-700" />}
+                  <Row label={t("ডেলিভারি", "Delivery")} value={snap.delivery} />
+                  {snap.fee && <Row label={t("বিকাশ চার্জ", "bKash charge")} value={snap.fee} />}
                 </div>
                 <div className="mt-3 flex justify-between rounded-2xl bg-white px-4 py-3 text-base font-extrabold text-plum-900 shadow-sm ring-1 ring-plum-100">
-                  <span>Total</span>
+                  <span>{t("মোট", "Total")}</span>
                   <span className="tabular-nums">{snap.total}</span>
                 </div>
 
@@ -279,7 +281,7 @@ function SuccessInner() {
               </>
             ) : (
               <div className="mt-4 rounded-2xl bg-white p-4 text-sm leading-relaxed text-plum-500 ring-1 ring-plum-100">
-                Your order has been placed successfully. You can keep this page open or track your order with the order number above.
+                <T en="Your order has been placed successfully. You can keep this page open or track your order with the order number above.">আপনার অর্ডারটি হয়ে গেছে। ওপরের অর্ডার নম্বর দিয়ে যেকোনো সময় অর্ডারের খোঁজ নিতে পারবেন।</T>
               </div>
             )}
           </div>
@@ -289,7 +291,7 @@ function SuccessInner() {
   );
 }
 
-function Row({ label, value, accent }: { label: string; value: string; accent?: string }) {
+function Row({ label, value, accent }: { label: React.ReactNode; value: string; accent?: string }) {
   return (
     <div className={`flex justify-between ${accent ?? ""}`}>
       <span>{label}</span>

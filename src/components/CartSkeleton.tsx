@@ -1,6 +1,6 @@
 export default function CartSkeleton() {
   return (
-    <div className="mt-4 space-y-3" aria-label="Loading cart">
+    <div className="mt-4 space-y-3" aria-label="কার্ট আসছে">
       <div className="h-[4.75rem] animate-pulse rounded-2xl bg-emerald-50 ring-1 ring-emerald-100" />
       {[0, 1].map((index) => (
         <div key={index} className="fancy-surface flex h-[5.75rem] items-center gap-3 rounded-2xl p-3">

@@ -1,27 +1,23 @@
 "use client";
 
 import Link from "@/components/Link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { usePathname } from "@/lib/i18n";
 import { Suspense } from "react";
+import { useT } from "@/lib/i18n";
 
 const LINKS = [
-  { href: "/shop", label: "Shop", tint: "hover:bg-sky-100" },
-  { href: "/combos", label: "Combos", tint: "hover:bg-mint-100" },
-  { href: "/my-orders", label: "My Orders", tint: "hover:bg-sun-100" },
-  { href: "/play", label: "খেলাঘর", tint: "hover:bg-bubble-100" },
-  { href: "/about", label: "About", tint: "hover:bg-bubble-100" },
-  { href: "/contact", label: "Contact", tint: "hover:bg-sky-100" },
+  { href: "/shop", label: "শপ", en: "Shop" },
+  { href: "/combos", label: "কম্বো", en: "Combos" },
+  { href: "/my-orders", label: "আমার অর্ডার", en: "My Orders" },
+  { href: "/play", label: "খেলাঘর", en: "Play" },
+  { href: "/about", label: "আমাদের কথা", en: "About" },
+  { href: "/contact", label: "যোগাযোগ", en: "Contact" },
 ] as const;
 
-function HeaderNavInner() {
+function NavLinks({ shopFiltered }: { shopFiltered: boolean }) {
+  const t = useT();
   const pathname = usePathname().replace(/\/+$/, "") || "/";
-  const params = useSearchParams();
-
-  // "Shop" highlights only on the plain shop listing. When a category / sale /
-  // sort / search is active, the sidebar shows the selection instead — so the
-  // header tab shouldn't also light up.
-  const shopFiltered =
-    params.has("category") || params.has("sale") || params.has("sort") || params.has("search");
 
   function isActive(href: string) {
     if (href === "/shop") return pathname === "/shop" && !shopFiltered;
@@ -29,28 +25,38 @@ function HeaderNavInner() {
   }
 
   return (
-    <nav className="ml-auto hidden items-center gap-1 text-sm font-bold md:flex">
-      {LINKS.map(({ href, label, tint }) => {
+    <nav className="ml-auto hidden shrink-0 items-center gap-0.5 text-sm font-medium md:flex lg:ml-2">
+      {LINKS.map(({ href, label, en }) => {
         const active = isActive(href);
         return (
           <Link
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`rounded-xl px-3 py-2 text-plum-700 transition-colors ${active ? "bg-sun-300 text-plum-900" : tint}`}
+            className={`whitespace-nowrap rounded-lg px-3 py-2 transition-colors ${active ? "bg-plum-50 font-semibold text-plum-900" : "text-plum-700 hover:bg-plum-50"}`}
           >
-            {label}
-          </Link>
+            {t(label, en)}
+</Link>
         );
       })}
     </nav>
   );
 }
 
+function FilteredNavLinks() {
+  const params = useSearchParams();
+  // "Shop" highlights only on the plain shop listing. When a category / sale /
+  // sort / search is active, the sidebar shows the selection instead — so the
+  // header tab shouldn't also light up.
+  return <NavLinks shopFiltered={params.has("category") || params.has("sale") || params.has("sort") || params.has("search")} />;
+}
+
+// The fallback is the real menu: search params do not exist at build time, and an
+// empty fallback here would leave the static HTML with no menu at all.
 export default function HeaderNav() {
   return (
-    <Suspense fallback={<div className="ml-auto hidden md:block" />}>
-      <HeaderNavInner />
+    <Suspense fallback={<NavLinks shopFiltered={false} />}>
+      <FilteredNavLinks />
     </Suspense>
   );
 }

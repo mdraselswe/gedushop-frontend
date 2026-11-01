@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/localePath";
+import JsonLd from "@/components/JsonLd";
 import { createElement } from "react";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductBrowser from "@/components/ProductBrowser";
+import { categoryLabel } from "@/lib/categoryLabels";
 import CategorySeoContent from "@/components/CategorySeoContent";
 import { categoryIcon } from "@/lib/categoryIcons";
 import { decodeEntities } from "@/lib/decode";
 import { getCategories, getCategoryBySlug, getProductsPaged } from "@/lib/wp";
 import { productCardPayloads } from "@/lib/productCardPayload";
 import { HOME_OG_IMAGE, SITE_URL } from "@/lib/seo";
-import { serializeJsonLd } from "@/lib/jsonLd";
-import GeduBaby from "@/components/GeduBaby";
+import GeduPicture from "@/components/GeduPicture";
+import { T } from "@/lib/i18n";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -117,7 +120,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords,
-    alternates: { canonical: `/category/${category.slug}/` },
+    alternates: alternatesFor(`/category/${category.slug}/`),
     openGraph: { title, description, type: "website", images: [HOME_OG_IMAGE] },
     ...(category.slug === "uncategorized" ? { robots: { index: false, follow: true } } : {}),
   };
@@ -138,6 +141,8 @@ export default async function CategoryPage({ params }: Props) {
   const { products, total } = await getProductsPaged({
     category: String(category.id),
     perPage: 24,
+    // The order the browser refreshes with, so cards do not swap places after load.
+    orderby: "popularity",
   });
   const categoryIconElement = createElement(categoryIcon(category.slug), {
     className: "size-7 md:size-8",
@@ -157,21 +162,21 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <div className="space-y-4 px-3 sm:px-4 lg:px-3 pb-4 pt-3 sm:pt-4 lg:pt-3">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }} />
+      <JsonLd data={breadcrumbLd} />
       <Breadcrumbs
-        items={[{ label: "Home", href: "/" }, { label: "Shop", href: "/shop" }, { label: category.name }]}
+        items={[{ label: <T en="Home">হোম</T>, href: "/" }, { label: <T en="Shop">শপ</T>, href: "/shop" }, { label: <T en={category.name}>{categoryLabel(category)}</T> }]}
       />
       <div className="page-banner bg-mint-100 flex items-center gap-4 p-5 md:p-7">
-        <GeduBaby mood="happy" className="page-banner-gedu" />
+        <GeduPicture mood="happy" className="page-banner-gedu" />
         <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white md:size-16">
           {categoryIconElement}
         </span>
         <div className="relative min-w-0">
           <h1 className="font-heading text-2xl font-bold leading-tight md:text-3xl">
-            {category.name}
+            <T en={category.name}>{categoryLabel(category)}</T>
           </h1>
           <p className="mt-1 text-sm text-plum-700">
-            {categoryDescription || "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"}
+            {categoryDescription || <T en="Cash on delivery all over Bangladesh">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</T>}
           </p>
         </div>
       </div>

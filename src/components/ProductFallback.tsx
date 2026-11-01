@@ -12,6 +12,7 @@ import Highlights from "@/components/Highlights";
 import { apiFetch, STORE_API } from "@/lib/api";
 import { discountPercent } from "@/lib/format";
 import type { StoreProduct } from "@/lib/types";
+import { T } from "@/lib/i18n";
 
 /**
  * A product page for a product this build has never heard of.
@@ -33,7 +34,7 @@ export default function ProductFallback({ onMiss }: { onMiss: () => void }) {
   const [product, setProduct] = useState<StoreProduct | null>(null);
 
   useEffect(() => {
-    const match = window.location.pathname.match(/^\/product\/([^/]+)\/?$/);
+    const match = window.location.pathname.match(/^(?:\/en)?\/product\/([^/]+)\/?$/);
     if (!match) {
       onMiss();
       return;
@@ -67,8 +68,8 @@ export default function ProductFallback({ onMiss }: { onMiss: () => void }) {
     <div className="mx-auto max-w-5xl px-4 pt-4">
       <Breadcrumbs
         items={[
-          { label: "Home", href: "/" },
-          { label: "Shop", href: "/shop" },
+          { label: <T en="Home">হোম</T>, href: "/" },
+          { label: <T en="Shop">শপ</T>, href: "/shop" },
           { label: product.name },
         ]}
       />
@@ -101,7 +102,7 @@ export default function ProductFallback({ onMiss }: { onMiss: () => void }) {
       {product.description && (
         <section className="mt-8 rounded-3xl bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-plum-100/50">
           <h2 className="font-heading text-lg font-bold text-plum-800">
-            Details
+            <T en="Details">বিস্তারিত</T>
           </h2>
           <div
             className="prose prose-sm mt-3 max-w-none text-plum-600"
@@ -113,7 +114,7 @@ export default function ProductFallback({ onMiss }: { onMiss: () => void }) {
       <p className="mt-8 text-center text-xs text-plum-400">
         Just added to the shop.{" "}
         <Link href="/shop" className="underline">
-          Browse everything else
+          <T en="Browse everything else">অন্য সব পণ্য দেখুন</T>
         </Link>
       </p>
     </div>

@@ -2,21 +2,24 @@
 
 import { useState } from "react";
 import { Eraser, Printer } from "lucide-react";
+import { playEffect } from "@/lib/sound";
+import { useT } from "@/lib/i18n";
 
 const COLORS = [
-  { name: "লাল", value: "#e4574c" },
-  { name: "কমলা", value: "#f59e42" },
-  { name: "হলুদ", value: "#ffd84d" },
-  { name: "সবুজ", value: "#6fcf8e" },
-  { name: "আকাশি", value: "#7cc4f5" },
-  { name: "গোলাপি", value: "#f7a1c4" },
-  { name: "বেগুনি", value: "#9b7fd4" },
-  { name: "বাদামি", value: "#a9744f" },
+  { name: "লাল", en: "Red", value: "#e4574c" },
+  { name: "কমলা", en: "Orange", value: "#f59e42" },
+  { name: "হলুদ", en: "Yellow", value: "#ffd84d" },
+  { name: "সবুজ", en: "Green", value: "#6fcf8e" },
+  { name: "আকাশি", en: "Sky blue", value: "#7cc4f5" },
+  { name: "গোলাপি", en: "Pink", value: "#f7a1c4" },
+  { name: "বেগুনি", en: "Purple", value: "#9b7fd4" },
+  { name: "বাদামি", en: "Brown", value: "#a9744f" },
 ];
 
 const PICTURES = [
   {
     name: "বেলুন",
+    en: "Balloons",
     parts: [
       "M100 30c-30 0-50 24-50 52 0 30 28 54 50 60 22-6 50-30 50-60 0-28-20-52-50-52z",
       "M92 142h16l-8 12z",
@@ -29,6 +32,7 @@ const PICTURES = [
   },
   {
     name: "মাছ",
+    en: "Fish",
     parts: [
       "M90 150c40-70 150-80 210 0-60 80-170 70-210 0z",
       "M95 150L25 95l15 55-15 55z",
@@ -41,6 +45,7 @@ const PICTURES = [
   },
   {
     name: "ফুল",
+    en: "Flower",
     parts: [
       "M200 40a42 42 0 1 0 .1 0z",
       "M270 92a42 42 0 1 0 .1 0z",
@@ -55,6 +60,7 @@ const PICTURES = [
   },
   {
     name: "বাড়ি",
+    en: "House",
     parts: [
       "M90 140h220v130H90z",
       "M70 145L200 40l130 105z",
@@ -73,6 +79,7 @@ export default function ColoringGame() {
   const [color, setColor] = useState(COLORS[0].value);
   const [fills, setFills] = useState<Record<string, string>>({});
   const current = PICTURES[picture];
+  const t = useT();
 
   return (
     <div className="space-y-4">
@@ -80,16 +87,19 @@ export default function ColoringGame() {
         {PICTURES.map((p, i) => (
           <button
             key={p.name}
-            onClick={() => setPicture(i)}
+            onClick={() => {
+              playEffect("tap");
+              setPicture(i);
+            }}
             aria-pressed={i === picture}
             className={`rounded-full px-4 py-2 font-bold ${i === picture ? "bg-plum-800 text-white" : "bg-white text-plum-800 ring-2 ring-plum-100"}`}
           >
-            {p.name}
+            {t(p.name, p.en)}
           </button>
         ))}
       </div>
 
-      <svg viewBox="0 0 400 300" role="img" aria-label={`${current.name} এর ছবি`} className="block w-full rounded-3xl border-2 border-plum-100 bg-white">
+      <svg viewBox="0 0 400 300" role="img" aria-label={t(`${current.name}ের ছবি`, `Picture of ${current.en}`)} className="block w-full rounded-3xl border-2 border-plum-100 bg-white">
         {current.parts.map((d, i) => {
           const key = `${picture}-${i}`;
           return (
@@ -102,7 +112,10 @@ export default function ColoringGame() {
               strokeWidth="3"
               strokeLinejoin="round"
               className="cursor-pointer"
-              onClick={() => setFills((f) => ({ ...f, [key]: color }))}
+              onClick={() => {
+                playEffect("paint");
+                setFills((f) => ({ ...f, [key]: color }));
+              }}
             />
           );
         })}
@@ -112,8 +125,11 @@ export default function ColoringGame() {
         {COLORS.map((c) => (
           <button
             key={c.value}
-            onClick={() => setColor(c.value)}
-            aria-label={c.name}
+            onClick={() => {
+              playEffect("tap");
+              setColor(c.value);
+            }}
+            aria-label={t(c.name, c.en)}
             aria-pressed={c.value === color}
             className={`size-11 rounded-full ring-offset-2 ${c.value === color ? "ring-4 ring-plum-800" : "ring-2 ring-plum-100"}`}
             style={{ backgroundColor: c.value }}
@@ -122,11 +138,11 @@ export default function ColoringGame() {
       </div>
 
       <div className="no-print flex flex-wrap gap-3">
-        <button onClick={() => setFills({})} className="toy-press flex items-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-plum-800 [--lip:var(--color-plum-200)]">
-          <Eraser className="size-5" /> মুছে ফেলি
+        <button onClick={() => setFills({})} className="toy-press flex items-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-plum-800">
+          <Eraser className="size-5" /> {t("মুছে ফেলি", "Clear")}
         </button>
-        <button onClick={() => window.print()} className="toy-press flex items-center gap-2 rounded-full bg-mint-300 px-5 py-3 font-bold text-plum-900 [--lip:var(--color-plum-400)]">
-          <Printer className="size-5" /> প্রিন্ট করি
+        <button onClick={() => window.print()} className="toy-press flex items-center gap-2 rounded-full bg-mint-300 px-5 py-3 font-bold text-plum-900">
+          <Printer className="size-5" /> {t("প্রিন্ট করি", "Print")}
         </button>
       </div>
     </div>

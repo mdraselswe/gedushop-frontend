@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "@/components/Link";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/lib/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { Gift, X } from "lucide-react";
 import { apiFetch, GEDU_API } from "@/lib/api";
 import { useDialogFocus } from "@/lib/useDialogFocus";
+import { T, useT } from "@/lib/i18n";
 
 interface RoutePopupConfig {
   id: string;
@@ -73,6 +74,7 @@ function markDismissed(popup: RoutePopupConfig) {
  * so the shop owner can turn a popup on/off without rebuilding the static site.
  */
 export default function RoutePopup() {
+  const t = useT();
   const pathname = usePathname();
   const [popups, setPopups] = useState<RoutePopupConfig[]>([]);
   const [closedPopup, setClosedPopup] = useState<{ id: string; pathname: string } | null>(null);
@@ -171,7 +173,7 @@ export default function RoutePopup() {
           <button
             type="button"
             onClick={closePopup}
-            aria-label="Close popup"
+            aria-label={t("বন্ধ করুন", "Close popup")}
             className="absolute right-3 top-3 z-10 rounded-full bg-white/18 p-2 text-white shadow-sm ring-1 ring-white/20 transition-colors hover:bg-white/28"
           >
             <X className="size-5" strokeWidth={2.5} />
@@ -195,7 +197,7 @@ export default function RoutePopup() {
               onClick={closePopup}
               className="rounded-full px-5 py-3 text-sm font-extrabold text-plum-500 transition-colors hover:bg-plum-50"
             >
-              Close
+              <T en="Close">বন্ধ করুন</T>
             </button>
             {ctaUrl && ctaLabel ? (
               external ? (

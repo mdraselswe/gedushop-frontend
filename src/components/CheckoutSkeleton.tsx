@@ -1,6 +1,6 @@
 export default function CheckoutSkeleton() {
   return (
-    <div className="mt-4 grid gap-5 pb-8 md:grid-cols-[1fr_360px] lg:grid-cols-[1fr_420px]" aria-label="Loading checkout">
+    <div className="mt-4 grid gap-5 pb-8 md:grid-cols-[1fr_360px] lg:grid-cols-[1fr_420px]" aria-label="অর্ডার ফর্ম আসছে">
       <div className="space-y-3">
         {[0, 1, 2, 3].map((index) => <div key={index} className="h-12 animate-pulse rounded-xl border border-plum-100 bg-white" />)}
         <div className="grid gap-3 sm:grid-cols-2">

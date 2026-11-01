@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { Check, Share2 } from "lucide-react";
+import { useT } from "@/lib/i18n";
 
 export default function ShareButton({ title, slug }: { title: string; slug?: string }) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
 
   async function share() {
@@ -35,7 +37,7 @@ export default function ShareButton({ title, slug }: { title: string; slug?: str
   return (
     <button
       onClick={share}
-      aria-label="Share this product"
+      aria-label={t("পণ্যটি শেয়ার করুন", "Share this product")}
       className="flex size-10 items-center justify-center rounded-full bg-white text-plum-600 shadow-[var(--shadow-soft)] ring-1 ring-plum-100/60 transition-colors hover:text-coral-500"
     >
       {copied ? <Check className="size-4.5 text-emerald-700" strokeWidth={2.5} /> : <Share2 className="size-4.5" strokeWidth={2.25} />}

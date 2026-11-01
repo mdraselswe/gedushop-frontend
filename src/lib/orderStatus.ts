@@ -42,8 +42,8 @@ export function isCancelled(status: string): boolean {
   return CANCELLED_STATUSES.includes(status);
 }
 
-export function formatOrderDate(iso: string): string {
+export function formatOrderDate(iso: string, lang: "bn" | "en" = "bn"): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return d.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
 }

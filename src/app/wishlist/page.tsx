@@ -8,6 +8,7 @@ import ProductGridSkeleton from "@/components/ProductGridSkeleton";
 import { useWishlist } from "@/context/WishlistContext";
 import type { StoreProduct } from "@/lib/types";
 import { apiFetch, STORE_API } from "@/lib/api";
+import { T } from "@/lib/i18n";
 
 export default function WishlistPage() {
   const { ids } = useWishlist();
@@ -45,7 +46,7 @@ export default function WishlistPage() {
 
   return (
     <div className="px-4 pt-4">
-      <h1 className="font-heading text-2xl font-bold text-plum-800">My Wishlist</h1>
+      <h1 className="font-heading text-2xl font-bold text-plum-800"><T en="My Wishlist">আমার পছন্দের তালিকা</T></h1>
 
       {loading ? (
         <div className="mt-4">
@@ -56,9 +57,9 @@ export default function WishlistPage() {
           <span className="flex size-20 items-center justify-center rounded-full bg-plum-50">
             <Heart className="size-9 text-plum-400" strokeWidth={1.75} />
           </span>
-          <p className="font-semibold text-plum-500">Your wishlist is empty</p>
+          <p className="font-semibold text-plum-500"><T en="Your wishlist is empty">পছন্দের তালিকা এখনো খালি</T></p>
           <Link href="/shop" className="rounded-full bg-coral-500 px-6 py-2.5 text-sm font-bold text-white hover:bg-coral-600">
-            Browse Products
+            <T en="Browse Products">পণ্য দেখুন</T>
           </Link>
         </div>
       ) : (

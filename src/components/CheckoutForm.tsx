@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "@/components/Link";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { Banknote, Loader2 } from "lucide-react";
-import GeduBaby from "./GeduBaby";
+import GeduPicture from "./GeduPicture";
 import { useCart } from "@/context/CartContext";
 import { decodeEntities } from "@/lib/decode";
 import { formatPrice } from "@/lib/format";
@@ -17,6 +17,7 @@ import { apiFetch, GEDU_API, STORE_API } from "@/lib/api";
 import { formatTaka, useStoreSettings } from "@/context/StoreSettingsContext";
 import CouponField from "./CouponField";
 import CheckoutSkeleton from "./CheckoutSkeleton";
+import { T, useT } from "@/lib/i18n";
 
 const TOKEN_KEY = "gedu-cart-token";
 
@@ -61,6 +62,7 @@ function FieldError({ name, message }: { name: FieldName; message?: string }) {
 }
 
 export default function CheckoutForm() {
+  const t = useT();
   const storeSettings = useStoreSettings();
   const { cart, loading, updateShipping, shippingLoading } = useCart();
   const router = useRouter();
@@ -225,32 +227,32 @@ export default function CheckoutForm() {
     // order without it. Guarded here rather than trusting the input’s
     // `required` attribute, for the same reason the phone below is.
     if (!form.name.trim()) {
-      nextErrors.name = "Please enter your name.";
+      nextErrors.name = t("আপনার নাম লিখুন।", "Please enter your name.");
     }
     if (!/^01[3-9]\d{8}$/.test(form.phone.trim())) {
-      nextErrors.phone = "Enter an 11-digit Bangladeshi mobile number, e.g. 01712345678.";
+      nextErrors.phone = t("১১ সংখ্যার মোবাইল নম্বর লিখুন, যেমন 01712345678।", "Enter an 11-digit Bangladeshi mobile number, e.g. 01712345678.");
     }
     if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      nextErrors.email = "Please enter a valid email address or leave it blank.";
+      nextErrors.email = t("ইমেইল ঠিকমতো লিখুন, অথবা ঘরটি খালি রাখুন।", "Please enter a valid email address or leave it blank.");
     }
-    if (!form.address.trim()) nextErrors.address = "Please enter the full delivery address.";
-    if (!form.district) nextErrors.district = "Please select the delivery district.";
+    if (!form.address.trim()) nextErrors.address = t("ডেলিভারির পুরো ঠিকানা লিখুন।", "Please enter the full delivery address.");
+    if (!form.district) nextErrors.district = t("ডেলিভারির জেলা বেছে নিন।", "Please select the delivery district.");
     // The area is what decides Dhaka's delivery charge, so an order cannot go
     // without one. The select is `required` too — this is the guard that does
     // not depend on the browser honouring it.
     if (form.district === DHAKA_CODE && !DHAKA_AREAS.includes(form.area)) {
-      nextErrors.area = "Please select your area / thana.";
+      nextErrors.area = t("আপনার এলাকা বা থানা বেছে নিন।", "Please select your area / thana.");
     }
     if (!agreed) {
-      nextErrors.terms = "Please accept the Terms & Conditions to place your order.";
+      nextErrors.terms = t("অর্ডার করতে শর্তাবলিতে সম্মতি দিন।", "Please accept the Terms & Conditions to place your order.");
     }
     if (method === "bkash" && !trxId.trim()) {
-      nextErrors.trxId = "Enter the bKash Transaction ID after sending the payment.";
+      nextErrors.trxId = t("টাকা পাঠানোর পর বিকাশের Transaction ID লিখুন।", "Enter the bKash Transaction ID after sending the payment.");
     }
     const firstInvalid = (Object.keys(nextErrors) as FieldName[])[0];
     if (firstInvalid) {
       setFieldErrors(nextErrors);
-      setError("Please check the highlighted field and try again.");
+      setError(t("চিহ্নিত ঘরটি ঠিক করে আবার চেষ্টা করুন।", "Please check the highlighted field and try again."));
       focusField(firstInvalid);
       return;
     }
@@ -305,7 +307,7 @@ export default function CheckoutForm() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.message?.replace(/<[^>]+>/g, "") || "Order failed. Please try again.");
+        setError(data.message?.replace(/<[^>]+>/g, "") || t("অর্ডার হয়নি, আবার চেষ্টা করুন।", "Order failed. Please try again."));
         return;
       }
       localStorage.removeItem(TOKEN_KEY); // cart is consumed by the order
@@ -370,7 +372,7 @@ export default function CheckoutForm() {
       const value = (grandTotal / 10 ** minor).toFixed(2);
       router.push(`/checkout/success?order=${data.order_id}&value=${value}`);
     } catch {
-      setError("Network problem — please try again.");
+      setError(t("নেটওয়ার্কে সমস্যা, আবার চেষ্টা করুন।", "Network problem — please try again."));
     } finally {
       setSubmitting(false);
     }
@@ -381,10 +383,10 @@ export default function CheckoutForm() {
   if (!cart || cart.items.length === 0) {
     return (
       <div className="mt-10 flex flex-col items-center gap-3 text-center">
-        <GeduBaby mood="sad" className="size-28" />
-        <p className="font-semibold text-plum-500">Your cart is empty — add something first</p>
+        <GeduPicture mood="wave" className="size-28" />
+        <p className="font-semibold text-plum-500">{t("কার্ট খালি, আগে কিছু কার্টে রাখুন", "Your cart is empty — add something first")}</p>
         <Link href="/" className="rounded-full bg-coral-500 px-6 py-2.5 text-sm font-bold text-white hover:bg-coral-600">
-          Start Shopping
+          <T en="Start Shopping">কেনাকাটা শুরু করুন</T>
         </Link>
       </div>
     );
@@ -417,28 +419,28 @@ export default function CheckoutForm() {
   const grandTotal = Number(totalDisplay) + bkashFee;
 
   function renderDelivery() {
-    if (!form.district) return <span className="text-plum-400">Select district</span>;
-    if (isDhaka && !form.area) return <span className="text-plum-400">Select area</span>;
+    if (!form.district) return <span className="text-plum-400">{t("জেলা বেছে নিন", "Select district")}</span>;
+    if (isDhaka && !form.area) return <span className="text-plum-400">{t("এলাকা বেছে নিন", "Select area")}</span>;
     if (shippingLoading) return <Loader2 className="size-4 animate-spin text-plum-400" />;
-    if (shippingIsFree) return <span className="font-bold text-emerald-700">FREE</span>;
+    if (shippingIsFree) return <span className="font-bold text-emerald-700">{t("ফ্রি", "FREE")}</span>;
     return <span>{formatPrice(shipping ?? "0", cart!.totals)}</span>;
   }
 
   return (
     <form noValidate onSubmit={submit} className="mt-4 grid gap-5 pb-8 md:grid-cols-[1fr_360px] lg:grid-cols-[1fr_420px]">
       <div className="space-y-3">
-        <input id="checkout-name" required value={form.name} onChange={set("name")} placeholder="Full name *" className={inputCls} autoComplete="name" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? "checkout-name-error" : undefined} />
+        <input id="checkout-name" required value={form.name} onChange={set("name")} placeholder={t("পুরো নাম *", "Full name *")} className={inputCls} autoComplete="name" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? "checkout-name-error" : undefined} />
         <FieldError name="name" message={fieldErrors.name} />
         <input
           id="checkout-phone"
           required
           value={form.phone}
           onChange={set("phone")}
-          placeholder="Mobile number (01XXXXXXXXX) *"
+          placeholder={t("মোবাইল নম্বর (01XXXXXXXXX) *", "Mobile number (01XXXXXXXXX) *")}
           className={inputCls}
           type="tel"
           pattern="01[3-9][0-9]{8}"
-          title="11-digit Bangladeshi mobile number, e.g. 01712345678"
+          title={t("১১ সংখ্যার মোবাইল নম্বর, যেমন 01712345678", "11-digit Bangladeshi mobile number, e.g. 01712345678")}
           autoComplete="tel"
           aria-invalid={Boolean(fieldErrors.phone)}
           aria-describedby={fieldErrors.phone ? "checkout-phone-error" : undefined}
@@ -453,14 +455,14 @@ export default function CheckoutForm() {
         <p className="-mt-1 px-1 text-xs text-plum-400">
           If you don&apos;t finish your order, we may call this number to help.
         </p>
-        <input id="checkout-email" value={form.email} onChange={set("email")} placeholder="Email (optional)" className={inputCls} type="email" autoComplete="email" aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? "checkout-email-error" : undefined} />
+        <input id="checkout-email" value={form.email} onChange={set("email")} placeholder={t("ইমেইল (না দিলেও চলবে)", "Email (optional)")} className={inputCls} type="email" autoComplete="email" aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? "checkout-email-error" : undefined} />
         <FieldError name="email" message={fieldErrors.email} />
         <textarea
           id="checkout-address"
           required
           value={form.address}
           onChange={set("address")}
-          placeholder="Full delivery address (house, road, area) *"
+          placeholder={t("পুরো ঠিকানা (বাসা, রোড, এলাকা) *", "Full delivery address (house, road, area) *")}
           rows={2}
           className={inputCls}
           autoComplete="street-address"
@@ -479,7 +481,7 @@ export default function CheckoutForm() {
             aria-describedby={fieldErrors.district ? "checkout-district-error" : undefined}
           >
             <option value="" disabled>
-              Select district *
+              <T en="Select district *">জেলা বেছে নিন *</T>
             </option>
             {DISTRICTS.map((d) => (
               <option key={d.code} value={d.code} className="text-plum-800">
@@ -498,7 +500,7 @@ export default function CheckoutForm() {
               aria-describedby={fieldErrors.area ? "checkout-area-error" : undefined}
             >
               <option value="" disabled>
-                Select area / thana *
+                <T en="Select area / thana *">এলাকা / থানা বেছে নিন *</T>
               </option>
               {DHAKA_AREAS.map((a) => (
                 <option key={a} value={a} className="text-plum-800">
@@ -507,16 +509,16 @@ export default function CheckoutForm() {
               ))}
             </select>
           ) : (
-            <input value={form.area} onChange={set("area")} placeholder="Area / Thana (optional)" className={inputCls} autoComplete="address-level3" />
+            <input value={form.area} onChange={set("area")} placeholder={t("এলাকা / থানা (না দিলেও চলবে)", "Area / Thana (optional)")} className={inputCls} autoComplete="address-level3" />
           )}
         </div>
         <FieldError name="district" message={fieldErrors.district} />
         <FieldError name="area" message={fieldErrors.area} />
-        <textarea value={form.note} onChange={set("note")} placeholder="Order note (optional)" rows={2} className={inputCls} />
+        <textarea value={form.note} onChange={set("note")} placeholder={t("অর্ডার নিয়ে কিছু বলার থাকলে লিখুন", "Order note (optional)")} rows={2} className={inputCls} />
 
         {/* Payment method */}
         <div className="fancy-surface-strong rounded-3xl p-4">
-          <h3 className="mb-2.5 text-sm font-bold text-plum-700">Payment method</h3>
+          <h3 className="mb-2.5 text-sm font-bold text-plum-700">{t("কীভাবে দাম দেবেন", "Payment method")}</h3>
           <div className="space-y-2">
             <label
               className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3 transition-colors ${
@@ -527,7 +529,7 @@ export default function CheckoutForm() {
               <span className="flex w-6 shrink-0 justify-center">
                 <Banknote className="size-5 text-emerald-700" strokeWidth={2} />
               </span>
-              <span className="text-sm font-bold text-plum-800">Cash on Delivery</span>
+              <span className="text-sm font-bold text-plum-800">{t("ক্যাশ অন ডেলিভারি", "Cash on Delivery")}</span>
             </label>
             {bkashCfg.enabled && (
               <label
@@ -549,12 +551,12 @@ export default function CheckoutForm() {
           {method === "bkash" && bkashCfg.enabled && (
             <div className="mt-3 space-y-2.5 rounded-xl bg-plum-50/60 p-3.5 text-sm text-plum-700">
               <p>
-                <span className="font-extrabold">Send Money</span> of{" "}
-                <span className="font-extrabold text-plum-900">{formatPrice(String(grandTotal), cart.totals)}</span> to our bKash number:
+                {t("আমাদের বিকাশ নম্বরে", "")}{" "}<span className="font-extrabold">{t("সেন্ড মানি", "Send Money")}</span> {t("করুন:", "of")}{" "}
+                <span className="font-extrabold text-plum-900">{formatPrice(String(grandTotal), cart.totals)}</span> {t("", "to our bKash number:")}
               </p>
               <p className="text-lg font-extrabold tracking-wide text-plum-900">{bkashCfg.number}</p>
               <p className="text-xs text-plum-500">
-                Open bKash → Send Money → enter the number → send the exact amount → then put the Transaction ID below.
+                {t("বিকাশ অ্যাপ খুলে সেন্ড মানিতে যান, এই নম্বরে ঠিক এই পরিমাণ টাকা পাঠান, তারপর নিচে Transaction ID লিখুন।", "Open bKash → Send Money → enter the number → send the exact amount → then put the Transaction ID below.")}
               </p>
               <input
                 id="checkout-trxId"
@@ -564,7 +566,7 @@ export default function CheckoutForm() {
                   setTrxId(e.target.value);
                   setFieldErrors((current) => ({ ...current, trxId: undefined }));
                 }}
-                placeholder="bKash Transaction ID *"
+                placeholder={t("বিকাশ Transaction ID *", "bKash Transaction ID *")}
                 className={inputCls}
                 aria-invalid={Boolean(fieldErrors.trxId)}
                 aria-describedby={fieldErrors.trxId ? "checkout-trxId-error" : undefined}
@@ -573,7 +575,7 @@ export default function CheckoutForm() {
               <input
                 value={sender}
                 onChange={(e) => setSender(e.target.value)}
-                placeholder="Your bKash number (optional)"
+                placeholder={t("আপনার বিকাশ নম্বর (না দিলেও চলবে)", "Your bKash number (optional)")}
                 type="tel"
                 className={inputCls}
               />
@@ -583,7 +585,7 @@ export default function CheckoutForm() {
       </div>
 
       <div className="fancy-surface-strong h-fit rounded-3xl p-5 md:sticky md:top-20">
-        <h2 className="font-heading text-base font-bold text-plum-800">Order Summary</h2>
+        <h2 className="font-heading text-base font-bold text-plum-800">{t("অর্ডারের হিসাব", "Order Summary")}</h2>
         <ul className="mt-4 space-y-3">
           {cart.items.map((item) => (
             <li key={item.key} className="flex items-center gap-3">
@@ -600,7 +602,7 @@ export default function CheckoutForm() {
                     />
                   )}
                 </div>
-                <span className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-plum-600 text-[11px] font-extrabold text-white ring-2 ring-white">
+                <span className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-plum-600 text-xs font-extrabold text-white ring-2 ring-white">
                   {item.quantity}
                 </span>
               </div>
@@ -627,18 +629,18 @@ export default function CheckoutForm() {
           ))}
         </ul>
         <div className="mt-2 flex justify-between border-t border-plum-100 pt-2 text-sm text-plum-500">
-          <span>Subtotal</span>
+          <span>{t("পণ্যের দাম", "Subtotal")}</span>
           <span>{formatPrice(cart.totals.total_items, cart.totals)}</span>
         </div>
         {Number(cart.totals.total_discount) > 0 && (
           <div className="mt-1 flex justify-between text-sm font-semibold text-emerald-700">
-            <span>Discount</span>
+            <span>{t("ছাড়", "Discount")}</span>
             <span>−{formatPrice(cart.totals.total_discount, cart.totals)}</span>
           </div>
         )}
         <CouponField />
         <div className="mt-3 flex items-center justify-between text-sm text-plum-500">
-          <span>Delivery</span>
+          <span>{t("ডেলিভারি", "Delivery")}</span>
           {renderDelivery()}
         </div>
         {bkashFee > 0 && (
@@ -648,17 +650,17 @@ export default function CheckoutForm() {
           </div>
         )}
         <div className="mt-2 flex justify-between border-t border-plum-100 pt-3 text-lg font-extrabold text-plum-800">
-          <span>Total</span>
+          <span>{t("মোট", "Total")}</span>
           <span className="tabular-nums">{formatPrice(String(grandTotal), cart.totals)}</span>
         </div>
         <p className="mt-3 flex items-center gap-2 rounded-xl bg-coral-50 px-3 py-2 text-xs font-bold text-coral-700">
           <Banknote className="size-4 shrink-0" strokeWidth={2.25} />
           {method === "bkash"
-            ? "bKash Send Money now, then place your order"
-            : "Cash on Delivery — pay when your order arrives"}
+            ? t("এখন বিকাশে টাকা পাঠিয়ে অর্ডার করুন", "bKash Send Money now, then place your order")
+            : t("পণ্য হাতে পেয়ে দাম দিন", "Cash on Delivery — pay when your order arrives")}
         </p>
-        <p className="mt-2 text-center text-[11px] font-semibold text-plum-400">
-          Free delivery on orders of {formatTaka(storeSettings.freeDeliveryMinimum)} or more
+        <p className="mt-2 text-center text-xs font-semibold text-plum-400">
+          {t(`${formatTaka(storeSettings.freeDeliveryMinimum)} বা তার বেশি অর্ডারে ডেলিভারি ফ্রি`, `Free delivery on orders of ${formatTaka(storeSettings.freeDeliveryMinimum)} or more`)}
         </p>
         <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-xs font-semibold text-plum-500">
           <input
@@ -674,7 +676,7 @@ export default function CheckoutForm() {
             aria-describedby={fieldErrors.terms ? "checkout-terms-error" : undefined}
           />
           <span>
-            I agree to the{" "}
+            {t("আমি ", "I agree to the ")}
             {/* New tab on purpose: reading the terms must not throw away a
                 half-filled checkout form. */}
             <Link
@@ -683,8 +685,9 @@ export default function CheckoutForm() {
               rel="noopener noreferrer"
               className="font-bold text-coral-600 underline underline-offset-2 hover:text-coral-700"
             >
-              Terms &amp; Conditions
+              {t("শর্তাবলি", "Terms & Conditions")}
             </Link>
+            {t(" মেনে অর্ডার করছি", "")}
           </span>
         </label>
         <FieldError name="terms" message={fieldErrors.terms} />
@@ -694,7 +697,7 @@ export default function CheckoutForm() {
           disabled={submitting || shippingLoading}
           className="mt-4 w-full rounded-full bg-coral-500 py-3.5 text-sm font-extrabold text-white shadow-[var(--shadow-coral)] transition-all hover:bg-coral-600 active:scale-[0.98] disabled:opacity-60"
         >
-          {submitting ? "Placing order…" : "Place Order"}
+          {submitting ? t("অর্ডার হচ্ছে…", "Placing order…") : t("অর্ডার করুন", "Place Order")}
         </button>
       </div>
     </form>

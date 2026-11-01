@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/localePath";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/contact";
-import GeduBaby from "@/components/GeduBaby";
+import GeduPicture from "@/components/GeduPicture";
+import { T } from "@/lib/i18n";
 
 // lucide dropped brand icons — inline the Facebook mark.
 function Facebook({ className, strokeWidth }: { className?: string; strokeWidth?: number }) {
@@ -13,9 +15,9 @@ function Facebook({ className, strokeWidth }: { className?: string; strokeWidth?
 }
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with GeduShop — call, WhatsApp, email or message us on Facebook.",
-  alternates: { canonical: "/contact/" },
+  title: "Contact — যোগাযোগ",
+  description: "GeduShop-এর সাথে কথা বলুন: কল, হোয়াটসঅ্যাপ, ইমেইল বা ফেসবুকে মেসেজ। Call, WhatsApp, email or Facebook.",
+  alternates: alternatesFor("/contact/"),
 };
 
 const EMAIL = "gedu.shop@gmail.com";
@@ -24,31 +26,31 @@ const FACEBOOK = "https://facebook.com/gedushop";
 const CHANNELS = [
   {
     Icon: Phone,
-    label: "Call us",
+    label: <T en="Call us">কল করুন</T>,
     value: PHONE_DISPLAY,
     href: `tel:${PHONE}`,
-    note: "Tap to call",
+    note: <T en="Tap to call">চাপ দিলেই কল হবে</T>,
   },
   {
     Icon: MessageCircle,
     label: "WhatsApp",
     value: PHONE_DISPLAY,
     href: `https://wa.me/${WHATSAPP}`,
-    note: "Chat with us",
+    note: <T en="Chat with us">হোয়াটসঅ্যাপে কথা বলুন</T>,
   },
   {
     Icon: Mail,
-    label: "Email",
+    label: <T en="Email">ইমেইল</T>,
     value: EMAIL,
     href: `mailto:${EMAIL}`,
-    note: "Email support",
+    note: <T en="Email support">ইমেইলে লিখুন</T>,
   },
   {
     Icon: Facebook,
     label: "Facebook",
     value: "facebook.com/gedushop",
     href: FACEBOOK,
-    note: "Message our page",
+    note: <T en="Message our page">পেজে মেসেজ দিন</T>,
   },
 ];
 
@@ -56,9 +58,9 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 pt-4">
       <section className="page-banner bg-sky-100 p-6 sm:p-8">
-        <GeduBaby mood="wave" className="page-banner-gedu" />
-        <h1 className="relative mt-1 font-heading text-3xl font-bold md:text-4xl">Contact Us</h1>
-        <p className="relative mt-2 max-w-xl text-sm leading-relaxed text-plum-700">Questions about an order or product? Reach us any of these ways — we&apos;re happy to help.</p>
+        <GeduPicture mood="wave" className="page-banner-gedu" />
+        <h1 className="relative mt-1 font-heading text-3xl font-bold md:text-4xl"><T en="Contact Us">যোগাযোগ করুন</T></h1>
+        <p className="relative mt-2 max-w-xl text-sm leading-relaxed text-plum-700"><T en="Questions about an order or product? Reach us any of these ways — we&apos;re happy to help.">অর্ডার বা পণ্য নিয়ে কিছু জানার থাকলে যেকোনো উপায়ে আমাদের জানান।</T></p>
       </section>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -66,7 +68,7 @@ export default function ContactPage() {
           const external = href.startsWith("http");
           return (
             <a
-              key={label}
+              key={href}
               href={href}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
@@ -90,16 +92,16 @@ export default function ContactPage() {
           <MapPin className="size-5" strokeWidth={2.25} />
         </span>
         <span>
-          <span className="block font-extrabold text-plum-700">Nationwide delivery</span>
+          <span className="block font-extrabold text-plum-700"><T en="Nationwide delivery">সারা দেশে ডেলিভারি</T></span>
           <span className="block text-sm font-semibold text-plum-400">
-            We deliver all over Bangladesh — cash on delivery.
+            <T en="We deliver all over Bangladesh — cash on delivery.">সারা বাংলাদেশে ডেলিভারি দিই, হাতে পেয়ে দাম দিন।</T>
           </span>
         </span>
       </div>
 
       <div className="mt-3 rounded-2xl bg-plum-50/60 p-4 text-sm leading-relaxed text-plum-600 ring-1 ring-plum-100/60">
-        <p className="font-extrabold text-plum-800">For faster order support</p>
-        <p className="mt-1">Send your order number, the phone used at checkout and a short description. For a return claim, include the evidence listed in the Return &amp; Refund Policy. Please do not send passwords, PINs or one-time codes.</p>
+        <p className="font-extrabold text-plum-800"><T en="For faster order support">দ্রুত সাহায্য পেতে</T></p>
+        <p className="mt-1"><T en="Send your order number, the phone used at checkout and a short description. For a return claim, include the evidence listed in the Return &amp; Refund Policy. Please do not send passwords, PINs or one-time codes.">অর্ডার নম্বর, অর্ডারের সময় দেওয়া মোবাইল নম্বর আর সমস্যাটা ছোট করে লিখে পাঠান। রিটার্ন চাইলে রিটার্ন পলিসিতে লেখা প্রমাণগুলোও দিন। পাসওয়ার্ড, পিন বা ওটিপি কখনো পাঠাবেন না।</T></p>
       </div>
     </div>
   );

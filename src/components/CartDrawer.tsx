@@ -11,7 +11,8 @@ import { useDialogFocus } from "@/lib/useDialogFocus";
 import { CartIcon, CloseIcon, MinusIcon, PlusIcon, TrashIcon } from "./Icons";
 import FreeShippingBar from "./FreeShippingBar";
 import CouponField from "./CouponField";
-import GeduBaby from "./GeduBaby";
+import GeduPicture from "./GeduPicture";
+import { T, useT } from "@/lib/i18n";
 
 function productSlug(permalink?: string): string | null {
   if (!permalink) return null;
@@ -25,6 +26,7 @@ function productSlug(permalink?: string): string | null {
 
 /** Right-side cart drawer (Chaldal-style). Slides in on add-to-cart, lg+ only. */
 export default function CartDrawer() {
+  const t = useT();
   const { cart, drawerOpen, setDrawerOpen, setQuantity, removeItem, pendingIds } = useCart();
   const dialogRef = useDialogFocus<HTMLDivElement>(drawerOpen);
   const count = cart?.items_count ?? 0;
@@ -44,7 +46,7 @@ export default function CartDrawer() {
         drawerOpen && entered ? "translate-x-0" : "translate-x-full"
       }`}
       role="dialog"
-      aria-label="Shopping cart"
+      aria-label={t("কার্ট", "Shopping cart")}
       aria-hidden={!drawerOpen}
     >
       <div className="flex items-center justify-between border-b border-plum-100 bg-plum-600 px-4 py-3 text-white">
@@ -54,7 +56,7 @@ export default function CartDrawer() {
         </span>
         <button
           onClick={() => setDrawerOpen(false)}
-          aria-label="Close cart"
+          aria-label={t("কার্ট বন্ধ করুন", "Close cart")}
           className="rounded-full p-1.5 transition-colors hover:bg-plum-700"
         >
           <CloseIcon className="size-5" strokeWidth={2.5} />
@@ -64,8 +66,8 @@ export default function CartDrawer() {
       <div className="flex-1 overflow-y-auto">
         {!cart || cart.items.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-            <GeduBaby mood="sad" className="size-24" />
-            <p className="text-sm font-semibold text-plum-400">Cart is empty</p>
+            <GeduPicture mood="wave" className="size-24" />
+            <p className="text-sm font-semibold text-plum-400">{t("কার্ট খালি", "Cart is empty")}</p>
           </div>
         ) : (
           <ul className="divide-y divide-plum-50">
@@ -102,12 +104,12 @@ export default function CartDrawer() {
                       {decodeEntities(item.name)}
                     </Link>
                     {item.variation && item.variation.length > 0 && (
-                      <p className="mt-0.5 text-[11px] font-semibold text-plum-400">
+                      <p className="mt-0.5 text-xs font-semibold text-plum-400">
                         {item.variation.map((v) => `${v.attribute}: ${v.value}`).join(" · ")}
                       </p>
                     )}
                     {item.extensions?.gedushop?.combo && (
-                      <p className="mt-0.5 text-[11px] font-semibold text-plum-400">
+                      <p className="mt-0.5 text-xs font-semibold text-plum-400">
                         {item.extensions.gedushop.combo.includes.join(" · ")}
                       </p>
                     )}
@@ -116,12 +118,12 @@ export default function CartDrawer() {
                         {formatPrice(item.totals.line_subtotal, item.totals)}
                       </span>
                       {Number(item.prices.regular_price) > Number(item.prices.price) && (
-                        <span className="text-[11px] font-semibold text-plum-400 line-through tabular-nums">
+                        <span className="text-xs font-semibold text-plum-400 line-through tabular-nums">
                           {formatPrice(String(Number(item.prices.regular_price) * item.quantity), item.prices)}
                         </span>
                       )}
                       {item.quantity > 1 && (
-                        <span className="inline-flex items-center rounded-full bg-coral-50 px-1.5 py-0.5 text-[10px] font-extrabold text-coral-600 ring-1 ring-coral-200/70 tabular-nums">
+                        <span className="inline-flex items-center rounded-full bg-coral-50 px-1.5 py-0.5 text-xs font-extrabold text-coral-600 ring-1 ring-coral-200/70 tabular-nums">
                           {formatPrice(item.prices.price, item.prices)} × {item.quantity}
                         </span>
                       )}
@@ -131,7 +133,7 @@ export default function CartDrawer() {
                     <button
                       onClick={() => removeItem(item.key)}
                       disabled={busy}
-                      aria-label="Remove item"
+                      aria-label={t("পণ্যটি সরান", "Remove item")}
                       className="text-plum-400 transition-colors hover:text-coral-500 disabled:opacity-50"
                     >
                       <TrashIcon className="size-3.5" />
@@ -140,7 +142,7 @@ export default function CartDrawer() {
                       <button
                         onClick={() => setQuantity(item.key, item.quantity - 1)}
                         disabled={busy}
-                        aria-label="Decrease quantity"
+                        aria-label={t("একটি কমান", "Decrease quantity")}
                         className="flex size-6 items-center justify-center text-plum-600 disabled:opacity-50"
                       >
                         <MinusIcon className="size-3" />
@@ -151,7 +153,7 @@ export default function CartDrawer() {
                       <button
                         onClick={() => setQuantity(item.key, item.quantity + 1)}
                         disabled={busy}
-                        aria-label="Increase quantity"
+                        aria-label={t("একটি বাড়ান", "Increase quantity")}
                         className="flex size-6 items-center justify-center text-plum-600 disabled:opacity-50"
                       >
                         <PlusIcon className="size-3" />
@@ -178,7 +180,7 @@ export default function CartDrawer() {
             onClick={() => setDrawerOpen(false)}
             className="flex items-center justify-between rounded-full bg-coral-500 px-5 py-3 text-sm font-extrabold text-white shadow-md shadow-coral-500/30 transition-colors hover:bg-coral-600"
           >
-            <span>Checkout</span>
+            <span>{t("অর্ডার করুন", "Checkout")}</span>
             <span className="rounded-full bg-white/20 px-3 py-0.5">
               {formatPrice(cartItemsTotal(cart.totals), cart.totals)}
             </span>
@@ -188,7 +190,7 @@ export default function CartDrawer() {
             onClick={() => setDrawerOpen(false)}
             className="mt-2 block text-center text-xs font-bold text-plum-400 hover:text-plum-600"
           >
-            View full cart
+            <T en="View full cart">পুরো কার্ট দেখুন</T>
           </Link>
         </div>
       )}

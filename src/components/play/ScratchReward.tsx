@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { apiFetch, GEDU_API } from "@/lib/api";
-import GeduBaby from "@/components/GeduBaby";
+import GeduPicture from "@/components/GeduPicture";
+import { useT } from "@/lib/i18n";
 
 const STORAGE_KEY = "gedu_reward_code";
 
@@ -20,6 +21,7 @@ function storedCode(): string | null {
  * Without the rewards plugin the status call fails and the card stays hidden.
  */
 export default function ScratchReward() {
+  const t = useT();
   const [enabled, setEnabled] = useState(false);
   const [code, setCode] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -64,10 +66,10 @@ export default function ScratchReward() {
         } catch {}
         setCode(data.code);
       } else {
-        setError(res.status === 429 ? "আজকের কার্ড নেওয়া হয়ে গেছে। কাল আবার এসো!" : "এখন কার্ডটি খোলা যাচ্ছে না। একটু পরে চেষ্টা করুন।");
+        setError(res.status === 429 ? t("আজকের কার্ড নেওয়া হয়ে গেছে। কাল আবার আসুন!", "Today's card is taken. Come back tomorrow!") : t("এখন কার্ডটি খোলা যাচ্ছে না। একটু পরে চেষ্টা করুন।", "The card can't open right now. Try again soon."));
       }
     } catch {
-      setError("এখন কার্ডটি খোলা যাচ্ছে না। একটু পরে চেষ্টা করুন।");
+      setError(t("এখন কার্ডটি খোলা যাচ্ছে না। একটু পরে চেষ্টা করুন।", "The card can't open right now. Try again soon."));
     } finally {
       setBusy(false);
     }
@@ -88,16 +90,16 @@ export default function ScratchReward() {
   if (!enabled) return null;
 
   return (
-    <section lang="bn" className="flex flex-col items-center gap-3 rounded-blob bg-bubble-100 p-5 text-center sm:flex-row sm:text-left">
-      <GeduBaby mood="wow" className="size-24 shrink-0" />
+    <section className="flex flex-col items-center gap-3 rounded-blob bg-bubble-100 p-5 text-center sm:flex-row sm:text-left">
+      <GeduPicture mood="wow" className="size-24 shrink-0" />
       <div className="min-w-0 flex-1 space-y-2">
-        <h2 className="font-heading text-2xl font-bold text-plum-900">গেদুর উপহার কার্ড</h2>
+        <h2 className="font-heading text-2xl font-bold text-plum-900">{t("গেদুর উপহার কার্ড", "Gedu's gift card")}</h2>
         {!code && (
           <>
-            <p className="text-plum-700">কার্ড ঘষে দেখুন, ভেতরে ডিসকাউন্ট কুপন আছে।</p>
+            <p className="text-plum-700">{t("কার্ড ঘষে দেখুন, ভেতরে ছাড়ের কুপন আছে।", "Scratch the card to find a discount coupon.")}</p>
             <button onClick={claim} disabled={busy} className="toy-press rounded-full bg-coral-500 px-6 py-3 font-bold text-white hover:bg-coral-600 disabled:opacity-60">
-              কার্ড নিন
-            </button>
+              {t("কার্ড নিন", "Get a card")}
+</button>
           </>
         )}
         {error && <p role="alert" className="font-bold text-coral-700">{error}</p>}
@@ -118,11 +120,11 @@ export default function ScratchReward() {
               )}
             </div>
             {revealed ? (
-              <p className="text-plum-700">চেকআউটের সময় এই কোডটি কুপনের ঘরে লিখুন।</p>
+              <p className="text-plum-700">{t("অর্ডারের সময় এই কোডটি কুপনের ঘরে লিখুন।", "Enter this code in the coupon box when you order.")}</p>
             ) : (
               <button onClick={() => setRevealed(true)} className="font-bold text-plum-800 underline">
-                ঘষতে না চাইলে এখানে চাপুন
-              </button>
+                {t("ঘষতে না চাইলে এখানে চাপুন", "Tap here instead of scratching")}
+</button>
             )}
           </>
         )}

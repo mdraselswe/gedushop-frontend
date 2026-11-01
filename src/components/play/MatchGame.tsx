@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { playEffect, speak } from "@/lib/sound";
+import { useT } from "@/lib/i18n";
 import PlayWin from "./PlayWin";
 
 const PAIRS = [
@@ -31,6 +33,7 @@ export default function MatchGame() {
   const [cards, setCards] = useState<Card[]>([]);
   const [open, setOpen] = useState<number[]>([]);
   const [found, setFound] = useState<number[]>([]);
+  const t = useT();
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => setCards(deal()));
@@ -51,7 +54,7 @@ export default function MatchGame() {
   if (found.length === PAIRS.length) {
     return (
       <PlayWin
-        message="বাহ! সব মিলে গেছে!"
+        message={t("বাহ! সব মিলে গেছে!", "Well done! All matched!")}
         onAgain={() => {
           setFound([]);
           setCards(deal());
@@ -69,14 +72,22 @@ export default function MatchGame() {
             key={card.id}
             data-card={card.id}
             disabled={shown || open.length === 2}
-            onClick={() => setOpen((o) => [...o, i])}
-            aria-label={shown ? card.face : "বন্ধ কার্ড"}
+            onClick={() => {
+              // Judged here, inside the tap: browsers refuse sound started later from a timer.
+              const first = open.length === 1 ? cards[open[0]] : null;
+              if (first && first.pair === card.pair) playEffect("right");
+              else if (first) playEffect("wrong");
+              else playEffect("tap");
+              if (card.isWord || !first) speak(`word-${card.pair}`);
+              setOpen((o) => [...o, i]);
+            }}
+            aria-label={shown ? card.face : t("উল্টানো কার্ড", "Face-down card")}
             className={`flex aspect-square items-center justify-center rounded-2xl font-heading font-bold transition-colors ${
               found.includes(card.pair)
                 ? "bg-mint-100 text-plum-900"
                 : shown
                   ? "pop-in bg-white text-plum-900 ring-2 ring-plum-200"
-                  : "toy-press bg-sky-300 text-transparent [--lip:var(--color-sky-500)]"
+                  : "toy-press bg-sky-300 text-transparent"
             } ${card.isWord ? "text-3xl" : "text-5xl"}`}
           >
             {shown ? card.face : "?"}

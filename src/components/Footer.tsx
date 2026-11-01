@@ -2,10 +2,12 @@ import Image from "next/image";
 import { Suspense } from "react";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { StoreCategory } from "@/lib/types";
+import { categoryLabel } from "@/lib/categoryLabels";
 import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/contact";
 import CookieSettingsButton from "./CookieSettingsButton";
-import GeduBaby from "./GeduBaby";
+import GeduPicture from "./GeduPicture";
 import FooterTopLink, { FooterNavigationReset } from "./FooterTopLink";
+import { T } from "@/lib/i18n";
 
 const EMAIL = "gedu.shop@gmail.com";
 
@@ -19,7 +21,6 @@ export default function Footer({ categories }: { categories: StoreCategory[] }) 
 
   return (
     <footer className="site-chrome section-offscreen relative mt-14 text-white">
-      <div aria-hidden className="scallop-up [--scallop:var(--color-plum-900)]" />
       <div className="relative overflow-hidden bg-plum-900 pb-28 md:pb-10">
       <Suspense fallback={null}>
         <FooterNavigationReset />
@@ -39,40 +40,39 @@ export default function Footer({ categories }: { categories: StoreCategory[] }) 
           <FooterTopLink href="/" aria-label="GeduShop home" className="inline-flex rounded-2xl bg-white px-3 py-2">
             <Image src="/logo-light.webp" alt="GeduShop" width={277} height={200} className="h-10 w-auto" />
           </FooterTopLink>
-          {/* Asleep on the moon: the page ends at bedtime. */}
+          {/* Sitting on the moon: the page ends at night. */}
           <span aria-hidden className="relative block size-24 rounded-full bg-sun-300 shadow-[0_0_40px_rgba(255,217,102,0.35)]">
-            <GeduBaby mood="sleep" className="absolute -top-3 left-2 size-20" />
+            <GeduPicture mood="happy" className="absolute -top-3 left-2 size-20" />
           </span>
           </div>
           <p className="mt-4 max-w-[32ch] text-sm leading-relaxed text-white/80">
-            Baby items, toys and kids essentials — safe, fun and fairly priced. Cash on delivery all over
-            Bangladesh.
+            <T en="Baby items, toys and kids essentials, safe and fairly priced. Cash on delivery all over Bangladesh.">বাচ্চাদের খেলনা, পোশাক আর দরকারি সবকিছু, ন্যায্য দামে। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।</T>
           </p>
         </div>
 
         {/* Shop */}
         <div>
-          <h3 className="font-heading text-base font-semibold text-sun-300">Shop</h3>
+          <h3 className="font-heading text-base font-semibold text-sun-300"><T en="Shop">শপ</T></h3>
           <ul className="mt-3 space-y-2 text-sm text-white/80">
-            <li><FooterTopLink href="/shop" className="transition-colors hover:text-sun-300">All products</FooterTopLink></li>
-            <li><FooterTopLink href="/shop?sale=1" className="transition-colors hover:text-sun-300">Flash sales</FooterTopLink></li>
-            <li><FooterTopLink href="/shop?sort=date" className="transition-colors hover:text-sun-300">New arrivals</FooterTopLink></li>
-            <li><FooterTopLink href="/my-orders" className="transition-colors hover:text-sun-300">My orders</FooterTopLink></li>
-            <li><FooterTopLink href="/track" className="transition-colors hover:text-sun-300">Track order</FooterTopLink></li>
-            <li><FooterTopLink href="/play" className="transition-colors hover:text-sun-300">খেলাঘর</FooterTopLink></li>
-            <li><FooterTopLink href="/gift-finder" className="transition-colors hover:text-sun-300">উপহার খুঁজুন</FooterTopLink></li>
-            <li><FooterTopLink href="/faq" className="transition-colors hover:text-sun-300">FAQ &amp; Help</FooterTopLink></li>
+            <li><FooterTopLink href="/shop" className="transition-colors hover:text-sun-300"><T en="All products">সব পণ্য</T></FooterTopLink></li>
+            <li><FooterTopLink href="/shop?sale=1" className="transition-colors hover:text-sun-300"><T en="Flash sales">ফ্ল্যাশ সেল</T></FooterTopLink></li>
+            <li><FooterTopLink href="/shop?sort=date" className="transition-colors hover:text-sun-300"><T en="New arrivals">নতুন পণ্য</T></FooterTopLink></li>
+            <li><FooterTopLink href="/my-orders" className="transition-colors hover:text-sun-300"><T en="My orders">আমার অর্ডার</T></FooterTopLink></li>
+            <li><FooterTopLink href="/track" className="transition-colors hover:text-sun-300"><T en="Track order">অর্ডার ট্র্যাক করুন</T></FooterTopLink></li>
+            <li><FooterTopLink href="/play" className="transition-colors hover:text-sun-300"><T en="Play">খেলাঘর</T></FooterTopLink></li>
+            <li><FooterTopLink href="/gift-finder" className="transition-colors hover:text-sun-300"><T en="Gift finder">উপহার খুঁজুন</T></FooterTopLink></li>
+            <li><FooterTopLink href="/faq" className="transition-colors hover:text-sun-300"><T en="FAQ &amp; help">সাধারণ প্রশ্ন ও সাহায্য</T></FooterTopLink></li>
           </ul>
         </div>
 
         {/* Categories */}
         <div>
-          <h3 className="font-heading text-base font-semibold text-sun-300">Categories</h3>
+          <h3 className="font-heading text-base font-semibold text-sun-300"><T en="Categories">ক্যাটাগরি</T></h3>
           <ul className="mt-3 space-y-2 text-sm text-white/80">
             {topCategories.map((c) => (
               <li key={c.id}>
                 <FooterTopLink href={`/category/${c.slug}`} className="transition-colors hover:text-sun-300">
-                  {c.name}
+                  <T en={c.name}>{categoryLabel(c)}</T>
                 </FooterTopLink>
               </li>
             ))}
@@ -81,7 +81,7 @@ export default function Footer({ categories }: { categories: StoreCategory[] }) 
 
         {/* Contact + company */}
         <div>
-          <h3 className="font-heading text-base font-semibold text-sun-300">Get in touch</h3>
+          <h3 className="font-heading text-base font-semibold text-sun-300"><T en="Get in touch"><T en="Contact">যোগাযোগ</T></T></h3>
           <ul className="mt-3 space-y-2 text-sm text-white/80">
             <li>
               <a href={`tel:${PHONE}`} className="flex items-center gap-2 hover:text-sun-300">
@@ -99,7 +99,7 @@ export default function Footer({ categories }: { categories: StoreCategory[] }) 
               </a>
             </li>
             <li className="flex items-center gap-2">
-              <MapPin className="size-4 text-sun-300" strokeWidth={2.25} /> Bangladesh — nationwide
+              <MapPin className="size-4 text-sun-300" strokeWidth={2.25} /> <T en="All over Bangladesh">সারা বাংলাদেশে</T>
             </li>
           </ul>
         </div>
@@ -107,15 +107,15 @@ export default function Footer({ categories }: { categories: StoreCategory[] }) 
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[120rem] flex-col items-center justify-between gap-3 px-4 pt-5 pb-[calc(8rem+env(safe-area-inset-bottom))] text-xs text-white/70 sm:flex-row md:pb-5 md:pr-24 lg:pl-8">
-          <p>© {new Date().getFullYear()} GeduShop. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} GeduShop<T en=". All rights reserved.">। সর্বস্বত্ব সংরক্ষিত।</T></p>
           <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 [&_button]:hover:text-sun-300">
-            <FooterTopLink href="/privacy" className="hover:text-sun-300">Privacy</FooterTopLink>
-            <FooterTopLink href="/terms" className="hover:text-sun-300">Terms</FooterTopLink>
-            <FooterTopLink href="/return-policy" className="hover:text-sun-300">Returns</FooterTopLink>
-            <FooterTopLink href="/delivery" className="hover:text-sun-300">Delivery</FooterTopLink>
+            <FooterTopLink href="/privacy" className="hover:text-sun-300"><T en="Privacy">প্রাইভেসি</T></FooterTopLink>
+            <FooterTopLink href="/terms" className="hover:text-sun-300"><T en="Terms">শর্তাবলি</T></FooterTopLink>
+            <FooterTopLink href="/return-policy" className="hover:text-sun-300"><T en="Returns">রিটার্ন</T></FooterTopLink>
+            <FooterTopLink href="/delivery" className="hover:text-sun-300"><T en="Delivery">ডেলিভারি</T></FooterTopLink>
             <CookieSettingsButton />
-            <FooterTopLink href="/about" className="hover:text-sun-300">About</FooterTopLink>
-            <FooterTopLink href="/contact" className="hover:text-sun-300">Contact</FooterTopLink>
+            <FooterTopLink href="/about" className="hover:text-sun-300"><T en="About">আমাদের কথা</T></FooterTopLink>
+            <FooterTopLink href="/contact" className="hover:text-sun-300"><T en="Contact">যোগাযোগ</T></FooterTopLink>
           </nav>
         </div>
       </div>

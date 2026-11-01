@@ -5,6 +5,7 @@ import { ImageOff, PackageCheck, Truck } from "lucide-react";
 import type { StoreProduct } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { useLiveProduct } from "@/lib/liveProduct";
+import { T } from "@/lib/i18n";
 
 /**
  * What is actually in a combo, on the combo's own page.
@@ -94,20 +95,20 @@ export default function ComboContents({ product: initial }: { product: StoreProd
 
       <div className="mt-4 space-y-1.5 border-t border-plum-100 pt-3.5 text-sm">
         <div className="flex items-center justify-between">
-          <span className="font-bold text-plum-400">Bought separately</span>
+          <span className="font-bold text-plum-400"><T en="Bought separately">আলাদা কিনলে</T></span>
           <span className="font-bold text-plum-400 line-through tabular-nums">
             {formatPrice(String(combo.components_total), prices)}
           </span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="font-bold text-plum-700">Combo price</span>
+          <span className="font-bold text-plum-700"><T en="Combo price">কম্বোতে দাম</T></span>
           <span className="text-lg font-extrabold text-plum-800 tabular-nums">
             {formatPrice(prices.price, prices)}
           </span>
         </div>
         {saving > 0 && (
           <p className="flex items-center justify-between rounded-2xl bg-emerald-50 px-3 py-2 text-sm font-extrabold text-emerald-700">
-            <span>You save</span>
+            <span><T en="You save">আপনার সাশ্রয়</T></span>
             <span className="tabular-nums">
               {formatPrice(String(saving), prices)}
               {percent > 0 && ` (${percent}%)`}
@@ -117,7 +118,7 @@ export default function ComboContents({ product: initial }: { product: StoreProd
         {combo.free_shipping && (
           <p className="flex items-center gap-1.5 pt-1 text-sm font-extrabold text-emerald-700">
             <Truck className="size-4 shrink-0" strokeWidth={2.25} />
-            FREE delivery with this combo
+            <T en="FREE delivery with this combo">এই কম্বোতে ডেলিভারি ফ্রি</T>
           </p>
         )}
       </div>

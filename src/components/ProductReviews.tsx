@@ -6,9 +6,10 @@ import type { StoreReview } from "@/lib/types";
 import { decodeEntities, plainTextFromHtml } from "@/lib/decode";
 import { apiFetch, GEDU_API } from "@/lib/api";
 import Stars from "./Stars";
+import { T, useLang, useT } from "@/lib/i18n";
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+function formatDate(iso: string, lang: "bn" | "en") {
+  return new Date(iso).toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
 const MAX_PHOTOS = 3;
@@ -44,6 +45,8 @@ export default function ProductReviews({
   averageRating: number;
   reviewCount: number;
 }) {
+  const t = useT();
+  const lang = useLang();
   const [reviews, setReviews] = useState<StoreReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -77,7 +80,7 @@ export default function ProductReviews({
       const urls = await Promise.all(picked.map(fileToDataUrl));
       setPhotos((p) => [...p, ...urls]);
     } catch {
-      setError("Couldn't read one of the photos — try a different image.");
+      setError(t("একটি ছবি পড়া যায়নি, অন্য ছবি দিন।", "Couldn't read one of the photos — try a different image."));
     }
   }
 
@@ -85,7 +88,7 @@ export default function ProductReviews({
     e.preventDefault();
     setError(null);
     if (rating < 1 || !name.trim() || !text.trim()) {
-      setError("Please add your name, a rating and a short review.");
+      setError(t("আপনার নাম, রেটিং আর ছোট একটা রিভিউ লিখুন।", "Please add your name, a rating and a short review."));
       return;
     }
     setSubmitting(true);
@@ -97,12 +100,12 @@ export default function ProductReviews({
       });
       if (!res.ok) {
         const d = await res.json();
-        setError(d.error || "Could not submit. Try again.");
+        setError(d.error || t("পাঠানো যায়নি, আবার চেষ্টা করুন।", "Could not submit. Try again."));
         return;
       }
       setDone(true);
     } catch {
-      setError("Network problem — please try again.");
+      setError(t("নেটওয়ার্কে সমস্যা, আবার চেষ্টা করুন।", "Network problem — please try again."));
     } finally {
       setSubmitting(false);
     }
@@ -115,7 +118,7 @@ export default function ProductReviews({
     <section className="mt-8 rounded-3xl bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-plum-100/50">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-heading text-lg font-semibold text-plum-700">Reviews</h2>
+          <h2 className="font-heading text-lg font-semibold text-plum-700">{t("রিভিউ", "Reviews")}</h2>
           {reviewCount > 0 ? (
             <div className="mt-1 flex items-center gap-2">
               <Stars value={averageRating} className="size-4" />
@@ -123,7 +126,7 @@ export default function ProductReviews({
               <span className="text-xs font-semibold text-plum-400">({reviewCount})</span>
             </div>
           ) : (
-            <p className="mt-1 text-sm text-plum-400">No reviews yet — be the first!</p>
+            <p className="mt-1 text-sm text-plum-400">{t("এখনো কোনো রিভিউ নেই। আপনিই প্রথম লিখুন!", "No reviews yet — be the first!")}</p>
           )}
         </div>
         {!showForm && !done && (
@@ -131,14 +134,14 @@ export default function ProductReviews({
             onClick={() => setShowForm(true)}
             className="rounded-full bg-plum-600 px-5 py-2 text-sm font-extrabold text-white hover:bg-plum-700"
           >
-            Write a review
+            <T en="Write a review">রিভিউ লিখুন</T>
           </button>
         )}
       </div>
 
       {done && (
         <p className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
-          Thanks! Your review was submitted and will show after approval.
+          <T en="Thanks! Your review was submitted and will show after approval.">ধন্যবাদ! রিভিউটি পেয়েছি, যাচাইয়ের পর এখানে দেখা যাবে।</T>
         </p>
       )}
 
@@ -162,21 +165,21 @@ export default function ProductReviews({
             ))}
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name *" className={inputCls} />
-            <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email (optional)" type="email" className={inputCls} />
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("আপনার নাম *", "Your name *")} className={inputCls} />
+            <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t("ইমেইল (না দিলেও চলবে)", "Email (optional)")} type="email" className={inputCls} />
           </div>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Share your experience *" rows={3} className={inputCls} />
+          <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder={t("পণ্যটি কেমন লাগল লিখুন *", "Share your experience *")} rows={3} className={inputCls} />
 
           {/* Photos (optional, up to 3) */}
           <div className="flex flex-wrap items-center gap-2">
             {photos.map((p, i) => (
               <span key={i} className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p} alt={`Photo ${i + 1}`} className="size-16 rounded-xl object-cover ring-1 ring-plum-100" />
+                <img src={p} alt={t(`ছবি ${i + 1}`, `Photo ${i + 1}`)} className="size-16 rounded-xl object-cover ring-1 ring-plum-100" />
                 <button
                   type="button"
                   onClick={() => setPhotos((ps) => ps.filter((_, j) => j !== i))}
-                  aria-label="Remove photo"
+                  aria-label={t("ছবি সরান", "Remove photo")}
                   className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-plum-700 text-white ring-2 ring-white"
                 >
                   <X className="size-3" strokeWidth={3} />
@@ -186,7 +189,7 @@ export default function ProductReviews({
             {photos.length < MAX_PHOTOS && (
               <label className="flex size-16 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl border-2 border-dashed border-plum-200 text-plum-400 transition-colors hover:border-coral-300 hover:text-coral-500">
                 <Camera className="size-5" strokeWidth={2} />
-                <span className="text-[10px] font-bold">Photo</span>
+                <span className="text-xs font-bold">{t("ছবি", "Photo")}</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -209,14 +212,14 @@ export default function ProductReviews({
               className="flex items-center gap-2 rounded-full bg-coral-500 px-6 py-2.5 text-sm font-extrabold text-white hover:bg-coral-600 disabled:opacity-60"
             >
               {submitting && <Loader2 className="size-4 animate-spin" />}
-              Submit review
+              <T en="Submit review">রিভিউ পাঠান</T>
             </button>
             <button
               type="button"
               onClick={() => setShowForm(false)}
               className="rounded-full border border-plum-200 px-5 py-2.5 text-sm font-bold text-plum-500 hover:bg-plum-50"
             >
-              Cancel
+              <T en="Cancel">বাতিল</T>
             </button>
           </div>
         </form>
@@ -228,15 +231,15 @@ export default function ProductReviews({
             <Loader2 className="size-5 animate-spin text-plum-400" />
           </div>
         ) : reviews.length === 0 ? (
-          <p className="text-sm text-plum-400">No reviews to show yet.</p>
+          <p className="text-sm text-plum-400">{t("এখনো দেখানোর মতো কোনো রিভিউ নেই।", "No reviews to show yet.")}</p>
         ) : (
           reviews.map((r) => (
             <div key={r.id} className="border-b border-plum-50 pb-4 last:border-0">
               <div className="flex items-center gap-2">
                 <Stars value={r.rating} className="size-3.5" />
                 <span className="text-sm font-bold text-plum-700">{decodeEntities(r.reviewer)}</span>
-                {r.verified && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">Verified</span>}
-                <span className="ml-auto text-xs text-plum-400">{formatDate(r.date_created)}</span>
+                {r.verified && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">{t("যাচাইকৃত", "Verified")}</span>}
+                <span className="ml-auto text-xs text-plum-400">{formatDate(r.date_created, lang)}</span>
               </div>
               <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-plum-600">
                 {plainTextFromHtml(r.review)}
@@ -248,7 +251,7 @@ export default function ProductReviews({
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={p.thumb}
-                        alt={`Review photo ${i + 1}`}
+                        alt={t(`রিভিউর ছবি ${i + 1}`, `Review photo ${i + 1}`)}
                         loading="lazy"
                         className="size-16 rounded-xl object-cover ring-1 ring-plum-100 transition-transform hover:scale-105"
                       />

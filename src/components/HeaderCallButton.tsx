@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react";
 import { PHONE, PHONE_DISPLAY } from "@/lib/contact";
+import { T } from "@/lib/i18n";
 
 /**
  * Call-to-order, in the header.
@@ -20,17 +21,15 @@ export default function HeaderCallButton() {
   return (
     <a
       href={`tel:${PHONE}`}
-      aria-label={`Call to order: ${PHONE_DISPLAY}`}
-      className="flex size-10 shrink-0 items-center justify-center rounded-full text-coral-500 transition-colors hover:bg-coral-50 md:size-auto md:gap-2.5 md:rounded-2xl md:border md:border-coral-100 md:bg-coral-50 md:px-3 md:py-1.5 md:hover:border-coral-200 md:hover:bg-coral-100"
+      className="flex size-10 shrink-0 items-center justify-center rounded-full text-coral-500 transition-colors hover:bg-coral-50 xl:size-auto xl:gap-2 xl:rounded-xl xl:px-2.5 xl:py-1"
     >
-      <Phone className="size-5 md:size-4" strokeWidth={2.25} />
+      <span className="sr-only"><T en={`Call to order: ${PHONE_DISPLAY}`}>{`অর্ডার করতে কল করুন: ${PHONE_DISPLAY}`}</T></span>
+      <Phone className="size-5" strokeWidth={2.25} />
       {/* Hidden rather than absent on mobile: one element, so the number can
           never say two different things on two screen sizes. */}
-      <span className="hidden text-left leading-tight md:block">
-        <span className="block text-[11px] font-medium text-coral-700">
-          Call to order
-        </span>
-        <span className="block text-sm font-extrabold tabular-nums text-plum-700">
+      <span className="hidden text-left leading-tight xl:block">
+        <span className="block text-xs font-medium text-plum-500"><T en="Call to order">অর্ডার করতে কল করুন</T></span>
+        <span className="block text-sm font-semibold tabular-nums text-plum-700">
           {PHONE_DISPLAY}
         </span>
       </span>

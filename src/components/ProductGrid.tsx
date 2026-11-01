@@ -3,9 +3,10 @@
 import type { StoreProduct } from "@/lib/types";
 import { useCart } from "@/context/CartContext";
 import { useInStock } from "@/context/InStockContext";
-import GeduBaby from "./GeduBaby";
+import GeduPicture from "./GeduPicture";
 import ProductCard from "./ProductCard";
 import Reveal from "./Reveal";
+import { useT } from "@/lib/i18n";
 
 export default function ProductGrid({
   products,
@@ -19,6 +20,7 @@ export default function ProductGrid({
   /** How many leading cards are above the fold; set when the grid leads its page. */
   priorityCount?: number;
 }) {
+  const t = useT();
   const { inStockOnly } = useInStock();
   const { drawerOpen } = useCart();
   const shown =
@@ -29,8 +31,8 @@ export default function ProductGrid({
   if (shown.length === 0) {
     return (
       <div className="flex flex-col items-center gap-2 rounded-3xl border-2 border-plum-100 bg-white p-10 text-center text-sm font-semibold text-plum-500">
-        <GeduBaby mood="sad" className="size-24" />
-        {inStockOnly ? "No in-stock products here" : "No products found"}
+        <GeduPicture mood="wow" className="size-24" />
+        {inStockOnly ? t("এখানে স্টকে থাকা কোনো পণ্য নেই", "No in-stock products here") : t("কোনো পণ্য পাওয়া যায়নি", "No products found")}
       </div>
     );
   }

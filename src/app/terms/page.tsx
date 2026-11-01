@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/localePath";
 import LegalPage from "@/components/LegalPage";
+import { T } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Terms for ordering, pricing, delivery, returns and using the GeduShop website.",
-  alternates: { canonical: "/terms/" },
+  title: "Terms of Service — শর্তাবলি",
+  description: "GeduShop-এ অর্ডার, দাম, ডেলিভারি, রিটার্ন আর ওয়েবসাইট ব্যবহারের শর্ত। Terms for ordering, pricing, delivery and returns.",
+  alternates: alternatesFor("/terms/"),
 };
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service">
+    <LegalPage title={<T en="Terms of Service">শর্তাবলি</T>}>
+      <T
+        en={
+          <>
       <p className="text-xs font-semibold text-plum-400">Last updated: 26 September 2026</p>
       <p>By ordering from GeduShop you agree to the terms below.</p>
 
@@ -81,6 +86,55 @@ export default function TermsPage() {
         <h2>Contact</h2>
         <p>For questions, complaints or a copy of the terms applying to an order, reach us at gedu.shop@gmail.com. We may update these terms for future orders; the date above shows the latest version.</p>
       </div>
+    </>
+        }
+      >
+        <>
+          <p className="text-xs font-semibold text-plum-400">সর্বশেষ আপডেট: ২৬ সেপ্টেম্বর ২০২৬</p>
+          <p>GeduShop থেকে অর্ডার করলে আপনি নিচের শর্তগুলোতে সম্মত হচ্ছেন।</p>
+          <div>
+            <h2>অর্ডার</h2>
+            <ul>
+              <li>অর্ডার করা মানে কেনার প্রস্তাব দেওয়া, পাঠানোর আগে আমরা ফোনে কনফার্ম করি</li>
+              <li>পণ্য স্টকে না থাকলে বা তথ্য যাচাই করা না গেলে আমরা অর্ডার বাতিল করতে পারি</li>
+              <li>অর্ডারের সময় যে পেমেন্ট উপায় দেখানো হয়, সেই অর্ডারে সেগুলোই চলবে</li>
+              <li>সঠিক ফোন নম্বর আর ঠিকানা দেওয়া আপনার দায়িত্ব</li>
+            </ul>
+          </div>
+          <div>
+            <h2>দাম দেওয়া</h2>
+            <p>ক্যাশ অন ডেলিভারি আছে, আর চালু থাকলে বিকাশেও দেওয়া যায়। বিকাশের অর্ডার Transaction ID আর টাকা যাচাই হওয়ার পরই নেওয়া হয়। অর্ডারের সময় দেখানো নম্বর ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।</p>
+          </div>
+          <div>
+            <h2>ডেলিভারি ও ডেলিভারি না নিলে</h2>
+            <p>ডেলিভারির সময় আনুমানিক, কুরিয়ার, আবহাওয়া, ছুটি বা ঠিকানার কারণে বদলাতে পারে। অর্ডার করার আগেই ডেলিভারি চার্জ দেখানো হয়। বারবার কনফার্ম করা অর্ডার না নিলে পরের অর্ডারে একই পেমেন্ট সুবিধা নাও দেওয়া হতে পারে।</p>
+          </div>
+          <div>
+            <h2>দাম</h2>
+            <p>সব দাম বাংলাদেশি টাকায়, প্রযোজ্য চার্জসহ। ডেলিভারি চার্জ অর্ডারের সময় দেখানো হয়। আমরা দাম আর পণ্যের তথ্য ঠিক রাখার চেষ্টা করি, তবে মাঝে মাঝে ভুল হতে পারে।</p>
+          </div>
+          <div>
+            <h2>অর্ডার বাতিল</h2>
+            <p>পাঠানোর আগে হোয়াটসঅ্যাপে বা ফোনে জানালে অর্ডার বাতিল করা যায়। কুরিয়ারে চলে গেলে হয়তো আর সম্ভব হবে না।</p>
+          </div>
+          <div>
+            <h2>রিটার্ন ও টাকা ফেরত</h2>
+            <p>কোন ক্ষেত্রে রিটার্ন হবে, কী প্রমাণ লাগবে, ফেরত পাঠানো আর টাকা ফেরতের নিয়ম আমাদের রিটার্ন পলিসিতে আছে। সেটিও এই শর্তাবলির অংশ।</p>
+          </div>
+          <div>
+            <h2>পণ্যের তথ্য ও অফার</h2>
+            <p>স্ক্রিনভেদে রং একটু আলাদা লাগতে পারে, আর প্রস্তুতকারক প্যাকেট বদলাতে পারে। ব্যবহারের আগে বয়স, উপাদান আর নিয়ম দেখে নিন। কুপন, ফ্রি ডেলিভারি আর অফারের দামে শর্ত, স্টক বা সময়সীমা থাকতে পারে, এগুলো টাকায় বদলানো যায় না।</p>
+          </div>
+          <div>
+            <h2>ওয়েবসাইট ব্যবহার</h2>
+            <p>সাইটের ক্ষতি করা, অপব্যবহার করা বা ভুল তথ্য দেওয়া যাবে না। আইন যতটুকু অনুমতি দেয়, ততটুকু পর্যন্ত পরোক্ষ ক্ষতি বা আমাদের নিয়ন্ত্রণের বাইরের দেরির জন্য GeduShop দায়ী নয়। আইন ক্রেতাকে যে অধিকার দেয়, এখানকার কিছুই তা কেড়ে নেয় না।</p>
+          </div>
+          <div>
+            <h2>যোগাযোগ</h2>
+            <p>প্রশ্ন, অভিযোগ বা আপনার অর্ডারে প্রযোজ্য শর্তের কপির জন্য gedu.shop@gmail.com-এ লিখুন। পরের অর্ডারের জন্য এই শর্ত বদলাতে পারে, ওপরের তারিখ দেখে বুঝবেন কোনটি সর্বশেষ।</p>
+          </div>
+        </>
+      </T>
     </LegalPage>
   );
 }

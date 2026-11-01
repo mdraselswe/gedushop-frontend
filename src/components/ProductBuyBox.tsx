@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/i18n";
 import { Loader2, Minus, Plus, ShoppingCart, Zap } from "lucide-react";
 import { apiFetch, STORE_API } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
@@ -11,6 +11,7 @@ import { discountPercent, formatPrice } from "@/lib/format";
 import { addRecent } from "@/lib/recentlyViewed";
 import RestockNotify from "./RestockNotify";
 import type { StoreProduct } from "@/lib/types";
+import { T, useT } from "@/lib/i18n";
 
 /**
  * Price + quantity + Add-to-cart / Buy-now as a live client island. Paints with
@@ -18,6 +19,7 @@ import type { StoreProduct } from "@/lib/types";
  * (e.g. after other customers order) — no rebuild needed.
  */
 export default function ProductBuyBox({ product: initial }: { product: StoreProduct }) {
+  const t = useT();
   const [product, setProduct] = useState(initial);
   const [qty, setQty] = useState(1);
   const [buying, setBuying] = useState(false);
@@ -191,7 +193,7 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
               {formatPrice(shownPrices.regular_price, shownPrices)}
             </span>
             {discount && (
-              <span className="-rotate-3 rounded-lg bg-sun-300 px-2 py-0.5 font-heading text-sm font-bold text-plum-900 shadow-[0_2px_0_var(--color-sun-500)]">
+              <span className="-rotate-3 rounded-lg bg-sun-300 px-2 py-0.5 font-heading text-sm font-bold text-plum-900">
                 -{discount}%
               </span>
             )}
@@ -202,11 +204,11 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
       <p className={`mt-2 text-sm font-bold ${available ? "text-emerald-700" : "text-coral-600"}`}>
         {isVariable && needsSelection
           ? available
-            ? "Select an option to see availability"
-            : "Out of stock"
+            ? t("স্টক দেখতে একটি অপশন বেছে নিন", "Select an option to see availability")
+            : t("স্টকে নেই", "Out of stock")
           : available
-            ? "In stock — ready to ship"
-            : "Out of stock"}
+            ? t("স্টকে আছে, পাঠাতে প্রস্তুত", "In stock — ready to ship")
+            : t("স্টকে নেই", "Out of stock")}
       </p>
 
       {/* Out of stock → capture the demand instead of losing the customer */}
@@ -271,12 +273,12 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
 
           {/* Quantity */}
           <div className="flex items-center gap-3">
-            <span className="text-sm font-bold text-plum-500">Quantity</span>
+            <span className="text-sm font-bold text-plum-500">{t("পরিমাণ", "Quantity")}</span>
             <div className="flex items-center rounded-full ring-1 ring-plum-200">
               <button
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
                 disabled={qty <= 1}
-                aria-label="Decrease quantity"
+                aria-label={t("একটি কমান", "Decrease quantity")}
                 className="flex size-10 items-center justify-center rounded-full text-plum-600 transition-colors hover:text-coral-500 disabled:opacity-40"
               >
                 <Minus className="size-4" strokeWidth={2.5} />
@@ -284,7 +286,7 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
               <span className="min-w-8 text-center text-base font-extrabold text-plum-800 tabular-nums">{qty}</span>
               <button
                 onClick={() => setQty((q) => q + 1)}
-                aria-label="Increase quantity"
+                aria-label={t("একটি বাড়ান", "Increase quantity")}
                 className="flex size-10 items-center justify-center rounded-full text-plum-600 transition-colors hover:text-coral-500"
               >
                 <Plus className="size-4" strokeWidth={2.5} />
@@ -297,10 +299,10 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
             <button
               onClick={() => addItem(product.id, qty, variation)}
               disabled={busy || needsSelection || !available}
-              className="toy-press flex flex-1 items-center justify-center gap-2 rounded-full bg-sky-100 py-3 text-sm font-bold text-plum-900 [--lip:var(--color-sky-300)] hover:bg-sky-300 disabled:opacity-60"
+              className="toy-press flex flex-1 items-center justify-center gap-2 rounded-full bg-sky-100 py-3 text-sm font-bold text-plum-900 hover:bg-sky-300 disabled:opacity-60"
             >
               <ShoppingCart className="size-4.5" strokeWidth={2.25} />
-              {needsSelection ? "Select options" : !available ? "Out of stock" : "Add to Cart"}
+              {needsSelection ? t("অপশন বেছে নিন", "Select options") : !available ? t("স্টকে নেই", "Out of stock") : t("কার্টে রাখুন", "Add to Cart")}
             </button>
             <button
               onClick={buyNow}
@@ -308,7 +310,7 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
               className="toy-press flex flex-1 items-center justify-center gap-2 rounded-full bg-coral-500 py-3 text-sm font-bold text-white hover:bg-coral-600 disabled:opacity-60"
             >
               {buying ? <Loader2 className="size-4.5 animate-spin" /> : <Zap className="size-4.5" strokeWidth={2.25} />}
-              Buy Now
+              <T en="Buy Now">এখনই কিনুন</T>
             </button>
           </div>
         </div>

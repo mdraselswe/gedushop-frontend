@@ -5,6 +5,7 @@ import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/format";
 import type { StoreProduct } from "@/lib/types";
+import { T } from "@/lib/i18n";
 
 /**
  * Mobile-only sticky add-to-cart bar. Slides up once the main buy box scrolls
@@ -49,7 +50,7 @@ export default function StickyBuyBar({ product }: { product: StoreProduct }) {
           className="ml-auto flex shrink-0 items-center gap-2 rounded-full bg-coral-500 px-6 py-2.5 text-sm font-extrabold text-white shadow-[var(--shadow-coral)] transition-transform active:scale-95 disabled:opacity-60"
         >
           <ShoppingCart className="size-4.5" strokeWidth={2.25} />
-          Add to Cart
+          <T en="Add to Cart">কার্টে রাখুন</T>
         </button>
       </div>
     </div>

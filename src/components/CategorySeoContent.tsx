@@ -1,82 +1,121 @@
-const content: Record<string, { heading: string; paragraphs: string[] }> = {
+import { T } from "@/lib/i18n";
+
+type Section = { heading: string; text: string[]; enHeading: string; en: string[] };
+
+const content: Record<string, Section> = {
   toys: {
-    heading: "বাচ্চাদের খেলনা নির্বাচন ও অনলাইন শপিং (Kids Toys in Bangladesh)",
-    paragraphs: [
-      "বাংলাদেশে ছোট বাবুদের খেলনা (babuder khelna) বা বাচ্চাদের খেলনা (Kids & Baby toys) কেনার ক্ষেত্রে শিশুদের বয়স, মেটেরিয়াল ও নিরাপত্তা সবচেয়ে গুরুত্বপূর্ণ। GeduShop-এ রয়েছে নবজাতক থেকে শুরু করে বড় বাচ্চাদের উপযোগী অ্যাক্টিভিটি টয়, মিউজিক্যাল টয়, ডল, কার ও শিক্ষামূলক খেলনা।",
-      "আমাদের প্রতিটি খেলনা শতভাগ নন-টক্সিক, মসৃণ ফিনিশিং ও শিশুবান্ধব উপাদানে তৈরি। পণ্যের বিস্তারিত বিবরণ ও দাম দেখে নিশ্চিন্তে ঘরে বসেই অর্ডার করুন এবং সারা বাংলাদেশে ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন।",
+    heading: "বাচ্চাদের খেলনা কেনার আগে যা দেখবেন",
+    text: [
+      "ছোট বাবুদের খেলনা (babuder khelna) কেনার সময় বয়স, উপাদান আর নিরাপত্তা আগে দেখুন। GeduShop-এ নবজাতক থেকে বড় বাচ্চাদের জন্য নানা রকম খেলনা আছে: মিউজিক্যাল টয়, পুতুল, গাড়ি আর শেখার খেলনা।",
+      "পণ্যের পেজে বিবরণ আর দাম দেখে ঘরে বসেই অর্ডার করুন। সারা বাংলাদেশে ক্যাশ অন ডেলিভারিতে হাতে পেয়ে দাম দিন।",
+    ],
+    enHeading: "Choosing toys for your child",
+    en: [
+      "When buying a toy, check the age, material and safety first. GeduShop has toys for newborns through to older children: musical toys, dolls, cars and learning toys.",
+      "See the details and price on each product page and order from home. Pay on delivery anywhere in Bangladesh.",
     ],
   },
   education: {
-    heading: "বাচ্চাদের শিক্ষামূলক খেলনা ও লার্নিং সামগ্রী (Educational Toys for Kids)",
-    paragraphs: [
-      "শিশুদের বুদ্ধিমত্তা, ভাষা ও মেধার বিকাশে ইন্টারেক্টিভ লার্নিং খেলনা, টকিং বুক, রাইটিং প্র্যাকটিস প্যাড এবং পাজল অত্যন্ত কার্যকর ভূমিকা রাখে। খেলাচ্ছলে শেখার চমৎকার সব আইটেম দিয়ে সাজানো আমাদের কালেকশন।",
-      "প্রতিটি প্রোডাক্ট পেজে আইটেমের ব্যবহারবিধি ও বয়স উপযোগী নির্দেশনা দেওয়া আছে। আপনার সোনামণির প্রাথমিক শিক্ষার ভিত্তি মজবুত করতে নির্ভরযোগ্য শিক্ষামূলক খেলনা বেছে নিন।",
+    heading: "খেলতে খেলতে শেখার জিনিস",
+    text: [
+      "কথা বলা বই, লেখার প্যাড আর পাজল বাচ্চার ভাষা ও বুদ্ধি বাড়াতে কাজে দেয়। খেলতে খেলতে শেখার মতো এমন অনেক কিছু এখানে পাবেন।",
+      "প্রতিটি পণ্যের পেজে ব্যবহারের নিয়ম আর মানানসই বয়স লেখা আছে, দেখে নিয়ে আপনার সোনামণির জন্য বেছে নিন।",
+    ],
+    enHeading: "Learning through play",
+    en: [
+      "Talking books, writing pads and puzzles help build language and thinking. You will find plenty of ways to learn through play here.",
+      "Each product page lists how to use it and the suitable age, so you can choose the right one for your child.",
     ],
   },
   "baby-clothing": {
-    heading: "বাচ্চাদের আরামদায়ক পোশাক ও বেবি ড্রেস (Baby Clothing & Dresses)",
-    paragraphs: [
-      "নবজাতক ও ছোট শিশুদের কোমল ত্বকের জন্য নরম, আরামদায়ক ও ব্রিদেবল সুতি কাপড়ের (Cotton baby cloth) বিকল্প নেই। GeduShop-এর কালেকশনে রয়েছে ট্রেন্ডি বেবি ড্রেস, রম্পার, ক্যাজুয়াল সেট ও পার্টি পোশাক।",
-      "প্রতিটি পোশাকের সাইজ ও ফ্যাব্রিক তথ্য চেক করে সহজেই আপনার শিশুর জন্য পারফেক্ট মাপের পোশাক অর্ডার করুন। ক্যাশ অন ডেলিভারিতে সারা দেশে দ্রুত ডেলিভারি দেওয়া হয়।",
+    heading: "বাবুর আরামের জামাকাপড়",
+    text: [
+      "নবজাতক আর ছোট বাবুর নরম ত্বকে সুতি কাপড়ই সবচেয়ে আরামের। আমাদের কাছে আছে বেবি ড্রেস, রম্পার, প্রতিদিন পরার সেট আর পার্টির পোশাক।",
+      "সাইজ আর কাপড়ের তথ্য দেখে সঠিক মাপটি অর্ডার করুন। সারা দেশে ক্যাশ অন ডেলিভারিতে পৌঁছে দিই।",
+    ],
+    enHeading: "Comfortable clothes for your baby",
+    en: [
+      "Soft cotton is the most comfortable choice for a newborn's delicate skin. We have baby dresses, rompers, everyday sets and party wear.",
+      "Check the size and fabric details, then order the right fit. We deliver nationwide with cash on delivery.",
     ],
   },
   "feeding-nursing": {
-    heading: "শিশুর ফিডিং ও নার্সিং সামগ্রী (Baby Feeding & Nursing Essentials)",
-    paragraphs: [
-      "শিশুর খাবারের সময়কে স্বাস্থ্যকর ও আনন্দদায়ক করতে ফুড-গ্রেড সিলিকন বাটি, সেফটি ফিডিং স্পুন, ওয়াটার কাপ ও ফিডিং বোতল ব্যবহার করুন। এগুলো শতভাগ বিপিএ-মুক্ত এবং শিশুর জন্য নিরাপদ।",
-      "উইনিং স্টেজ বা প্রতিদিনের খাবারের জন্য শিশুর প্রয়োজনীয় ফিডিং সামগ্রী সাশ্রয়ী দামে অর্ডার করুন GeduShop থেকে।",
+    heading: "বাবুকে খাওয়ানোর দরকারি জিনিস",
+    text: [
+      "বাবুর খাওয়ার সময়টা সহজ করতে সিলিকন বাটি, ফিডিং চামচ, পানির কাপ আর ফিডিং বোতল দেখুন। উপাদানের তথ্য পণ্যের পেজে দেওয়া আছে।",
+      "প্রথম খাবার শুরু করার সময় হোক বা প্রতিদিনের খাওয়া, দরকারি জিনিসগুলো সাশ্রয়ী দামে অর্ডার করুন।",
+    ],
+    enHeading: "Feeding essentials for your baby",
+    en: [
+      "Make mealtimes easier with silicone bowls, feeding spoons, water cups and feeding bottles. Material details are on each product page.",
+      "Whether you are starting solids or feeding every day, order what you need at a fair price.",
     ],
   },
   "school-stationery-supplies": {
-    heading: "বাচ্চাদের স্কুল ও স্টেশনারি সামগ্রী (School & Stationery Supplies)",
-    paragraphs: [
-      "শিশুদের পড়াশোনায় আগ্রহ বাড়াতে কিউট কার্টুন স্টেশনারি সেট, জেল পেন, রঙিন খাতা ও স্কুল কিট দারুণ ভূমিকা রাখে। কুমি, মাই মেলোডি ও আকর্ষণীয় থিমের স্টেশনারি গিফট প্যাক এখানে পাওয়া যায়।",
-      "স্কুল, হোমওয়ার্ক বা গিফট দেওয়ার জন্য সেরা মানের স্টেশনারি সামগ্রী কিনুন সেরা মূল্যে।",
+    heading: "স্কুল আর পড়ার জিনিস",
+    text: [
+      "কার্টুনের স্টেশনারি সেট, জেল পেন, রঙিন খাতা আর স্কুলের জিনিস পেলে বাচ্চার পড়ায় আগ্রহ বাড়ে। কুমি, মাই মেলোডির মতো থিমের গিফট প্যাকও পাবেন।",
+      "স্কুল, বাড়ির কাজ বা উপহারের জন্য পছন্দের স্টেশনারি বেছে নিন।",
+    ],
+    enHeading: "School and study supplies",
+    en: [
+      "Cartoon stationery sets, gel pens, colourful notebooks and school kits make studying more fun. You will also find themed gift packs.",
+      "Pick your favourites for school, homework or as a gift.",
     ],
   },
   "nursery-bedding": {
-    heading: "বেবি নার্সারি ও বেডিং সামগ্রী (Nursery & Sleep Essentials)",
-    paragraphs: [
-      "শিশুর নিশ্চিন্ত ও আরামদায়ক ঘুমের জন্য নরম বেডিং, মশারি ও নার্সারি এক্সেসরিজ অত্যন্ত জরুরি। প্রোডাক্ট পেজে মেটেরিয়াল ও মাপ দেখে আপনার শিশুর জন্য উপযুক্ত বেডিং সামগ্রী বেছে নিন।",
-      "সবসময় নিরাপদ ঘুমের নিয়মাবলি অনুসরণ করুন এবং প্রস্তুতকারকের নির্দেশিকা অনুযায়ী শিশুর স্লিপিং সামগ্রী ব্যবহার করুন।",
+    heading: "বাবুর আরামের ঘুমের জন্য",
+    text: [
+      "ভালো ঘুমের জন্য নরম বিছানা, মশারি আর নার্সারির জিনিস দরকার। পণ্যের পেজে উপাদান আর মাপ দেখে বেছে নিন।",
+      "নিরাপদ ঘুমের নিয়ম মেনে চলুন, আর প্রস্তুতকারকের নির্দেশনা অনুযায়ী ব্যবহার করুন।",
+    ],
+    enHeading: "For comfortable baby sleep",
+    en: [
+      "Good sleep needs soft bedding, mosquito nets and nursery items. Check the material and size on each product page.",
+      "Always follow safe sleep guidance and use each item as the manufacturer instructs.",
     ],
   },
   "health-safety": {
-    heading: "শিশুর স্বাস্থ্য ও সুরক্ষা সামগ্রী (Baby Health & Safety Products)",
-    paragraphs: [
-      "ছোট বাচ্চাদের দৈনন্দিন যত্ন ও সুরক্ষায় প্রয়োজনীয় গ্রুমিং ও হেলথ কেয়ার কিট দেখুন। প্রতিটি প্রোডাক্ট ব্যবহারের নিয়ম ও উপাদান ভালোভাবে দেখে অর্ডার করুন।",
-      "এসব সামগ্রী নিয়মিত পরিচর্যার জন্য উপযোগী; কোনো স্বাস্থ্যগত জটিলতায় চিকিৎসকের পরামর্শ গ্রহণ করুন।",
+    heading: "বাবুর স্বাস্থ্য আর সুরক্ষা",
+    text: [
+      "প্রতিদিনের যত্ন আর সুরক্ষার জন্য গ্রুমিং ও হেলথ কেয়ার কিট দেখুন। ব্যবহারের নিয়ম আর উপাদান ভালো করে দেখে অর্ডার করুন।",
+      "এগুলো নিয়মিত যত্নের জন্য। বাবুর শরীর খারাপ হলে অবশ্যই ডাক্তারের পরামর্শ নিন।",
+    ],
+    enHeading: "Baby health and safety",
+    en: [
+      "See grooming and health care kits for everyday care and safety. Read the instructions and materials before ordering.",
+      "These are for routine care. If your baby is unwell, please see a doctor.",
     ],
   },
   "skincare-bath": {
-    heading: "শিশুর গোসল ও বাথ এক্সেসরিজ (Baby Bath & Care Accessories)",
-    paragraphs: [
-      "শিশুর গোসলকে আরও সহজ ও আনন্দময় করতে রিন্সার কাপ, বাথ টয় ও নরম বাথ এক্সেসরিজ ব্যবহার করুন। কোমল ত্বকের সুরক্ষায় নিরাপদ উপাদান যাচাই করে অর্ডার করুন।",
-    ],
+    heading: "বাবুর গোসলের জিনিস",
+    text: ["গোসলের সময়টা সহজ আর মজার করতে রিন্সার কাপ, বাথ টয় আর নরম বাথ এক্সেসরিজ দেখুন। বাবুর ত্বকের কথা ভেবে উপাদান দেখে অর্ডার করুন।"],
+    enHeading: "Baby bath essentials",
+    en: ["Make bath time easier and more fun with rinse cups, bath toys and soft accessories. Check the materials with your baby's skin in mind."],
   },
   "strollers-carriers": {
-    heading: "বেবি স্ট্রলার ও ক্যারিয়ার (Baby Strollers & Carriers)",
-    paragraphs: [
-      "ভ্রমণ ও দৈনন্দিন চলাফেরায় শিশুর নিরাপত্তা ও আরাম নিশ্চিত করতে উপযুক্ত স্ট্রলার ও বেবি ক্যারিয়ার বেছে নিন। ওজন ধারণক্ষমতা ও সেফটি বেল্ট সংক্রান্ত তথ্য প্রতিটি পেজে দেওয়া আছে।",
-    ],
+    heading: "বেবি স্ট্রলার ও ক্যারিয়ার",
+    text: ["বাইরে যাওয়ার সময় বাবুর আরাম আর নিরাপত্তার জন্য মানানসই স্ট্রলার বা ক্যারিয়ার বেছে নিন। কত ওজন নিতে পারে আর সেফটি বেল্টের তথ্য প্রতিটি পেজে আছে।"],
+    enHeading: "Baby strollers and carriers",
+    en: ["Choose a stroller or carrier that keeps your baby comfortable and safe when you go out. Weight limits and safety belt details are on each page."],
   },
   party: {
-    heading: "বাচ্চাদের বার্থডে ও পার্টি সাপ্লাই (Kids Party & Birthday Supplies)",
-    paragraphs: [
-      "শিশুর জন্মদিন বা পারিবারিক উৎসব সাজিয়ে তুলতে আকর্ষণীয় থিম ডেকোরেশন ও পার্টি এক্সেসরিজ সংগ্রহ করুন। আয়োজনের আগেই অর্ডার করে ডেলিভারি নিশ্চিত করুন।",
-    ],
+    heading: "জন্মদিন আর পার্টির জিনিস",
+    text: ["বাবুর জন্মদিন বা পারিবারিক অনুষ্ঠান সাজাতে থিম ডেকোরেশন আর পার্টির জিনিস দেখুন। অনুষ্ঠানের কয়েক দিন আগেই অর্ডার করে রাখুন, যাতে সময়মতো হাতে পান।"],
+    enHeading: "Birthday and party supplies",
+    en: ["Decorate a birthday or family event with themed decorations and party items. Order a few days ahead so everything arrives on time."],
   },
   "gift-box": {
-    heading: "বাচ্চাদের গিফট বক্স ও উপহার সামগ্রী (Baby & Kids Gift Box)",
-    paragraphs: [
-      "জন্মদিন, নবজাতকের আগমন বা যেকোনো আনন্দের মুহূর্তে শিশুদের জন্য স্পেশাল রেডি-টু-গিফট বান্ডেল ও গিফট বক্স বেছে নিন। আকর্ষণীয় প্যাকেজিং ও প্রয়োজনীয় আইটেমের কম্বিনেশন।",
-    ],
+    heading: "বাচ্চাদের গিফট বক্স",
+    text: ["জন্মদিন, নতুন বাবুর আগমন বা যেকোনো খুশির দিনে দেওয়ার মতো গিফট বক্স বেছে নিন। সুন্দর প্যাকেটে দরকারি জিনিস একসাথে পাবেন।"],
+    enHeading: "Gift boxes for kids",
+    en: ["Choose a gift box for a birthday, a new arrival or any happy occasion, with useful items together in a lovely package."],
   },
   "combo-offers": {
-    heading: "বাচ্চাদের খেলনা ও বেবি আইটেম কম্বো অফার (Special Combo Offers)",
-    paragraphs: [
-      "একসাথে একাধিক প্রয়োজনীয় প্রোডাক্ট কিনুন সাশ্রয়ী কম্বো মূল্যে। খেলনা, স্টেশনারি ও ফিডিং সামগ্রীর সেরা কম্বো অফারগুলো দেখে নিন এবং বাড়তি সাশ্রয় উপভোগ করুন।",
-    ],
+    heading: "কম্বো অফার: একসাথে কিনলে দাম কম",
+    text: ["দরকারি কয়েকটি পণ্য একসাথে কিনলে দাম কম পড়ে। খেলনা, স্টেশনারি আর খাওয়ানোর জিনিসের কম্বোগুলো দেখে নিন।"],
+    enHeading: "Combo offers: pay less together",
+    en: ["Buying several useful items together costs less. See the combos of toys, stationery and feeding items."],
   },
 };
 
@@ -86,9 +125,9 @@ export default function CategorySeoContent({ slug }: { slug: string }) {
 
   return (
     <section className="fancy-surface rounded-2xl p-5 md:p-6">
-      <h2 className="font-heading text-lg font-bold text-plum-800">{section.heading}</h2>
+      <h2 className="font-heading text-lg font-bold text-plum-800"><T en={section.enHeading}>{section.heading}</T></h2>
       <div className="mt-2 space-y-2 text-sm leading-relaxed text-plum-600">
-        {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {section.text.map((paragraph, i) => <p key={paragraph}><T en={section.en[i]}>{paragraph}</T></p>)}
       </div>
     </section>
   );

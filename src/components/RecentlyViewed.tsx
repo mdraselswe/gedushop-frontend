@@ -5,12 +5,15 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
 import { getRecent, type RecentItem } from "@/lib/recentlyViewed";
 import { decodeEntities } from "@/lib/decode";
+import { useT } from "@/lib/i18n";
 
 const arrowBtn =
   "flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-plum-600 shadow-[var(--shadow-soft)] ring-1 ring-plum-100/50 transition-colors hover:bg-plum-50 disabled:pointer-events-none disabled:opacity-30";
 
 /** Horizontal "Recently viewed" strip, read from localStorage. Hidden if empty. */
-export default function RecentlyViewed({ excludeSlug, title = "Recently viewed" }: { excludeSlug?: string; title?: string }) {
+export default function RecentlyViewed({ excludeSlug, title: titleProp }: { excludeSlug?: string; title?: string }) {
+  const t = useT();
+  const title = titleProp ?? t("সম্প্রতি দেখেছেন", "Recently viewed");
   const [items, setItems] = useState<RecentItem[]>([]);
   const scrollerRef = useRef<HTMLDivElement>(null);
   // Touch scrolls fine on its own — these are for the desktop mouse, which
@@ -54,10 +57,10 @@ export default function RecentlyViewed({ excludeSlug, title = "Recently viewed" 
         <h2 className="font-heading text-lg font-bold text-plum-800">{title}</h2>
         {(canScrollLeft || canScrollRight) && (
           <div className="hidden items-center gap-2 md:flex">
-            <button type="button" onClick={() => scrollByCards(-1)} disabled={!canScrollLeft} aria-label="Scroll left" className={arrowBtn}>
+            <button type="button" onClick={() => scrollByCards(-1)} disabled={!canScrollLeft} aria-label={t("বাঁয়ে সরান", "Scroll left")} className={arrowBtn}>
               <ChevronLeft className="size-4" strokeWidth={2.5} />
             </button>
-            <button type="button" onClick={() => scrollByCards(1)} disabled={!canScrollRight} aria-label="Scroll right" className={arrowBtn}>
+            <button type="button" onClick={() => scrollByCards(1)} disabled={!canScrollRight} aria-label={t("ডানে সরান", "Scroll right")} className={arrowBtn}>
               <ChevronRight className="size-4" strokeWidth={2.5} />
             </button>
           </div>

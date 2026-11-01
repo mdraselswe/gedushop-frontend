@@ -12,6 +12,8 @@ import { fetchProductCollection } from "@/lib/productSearch";
 import { useInStock } from "@/context/InStockContext";
 import type { StoreCategory, StoreProduct } from "@/lib/types";
 import { useDialogFocus } from "@/lib/useDialogFocus";
+import { T, useT } from "@/lib/i18n";
+import { useLabel } from "@/lib/labels";
 
 const PER_PAGE = 24;
 const MINOR = 100; // BDT minor unit (2) → Store API price filters are in the smallest unit
@@ -72,6 +74,8 @@ export default function ProductBrowser({
   perPage = PER_PAGE,
   gridOnly = false,
 }: Props) {
+  const label = useLabel();
+  const t = useT();
   const { inStockOnly, setInStockOnly } = useInStock();
 
   const [sort, setSort] = useState<SortKey>(defaultSort);
@@ -223,7 +227,13 @@ export default function ProductBrowser({
       .then(({ list, pages, count }) => {
         if (currentReqId !== reqIdRef.current) return;
         setLoadFailed(false);
-        setProducts(list);
+        // A quiet refresh updates prices and stock without reshuffling cards someone is
+        // already looking at; anything new joins the end, so the grid does not jump.
+        setProducts((shown) => {
+          if (!quiet) return list;
+          const place = new Map(shown.map((p, i) => [p.id, i]));
+          return [...list].sort((x, y) => (place.get(x.id) ?? shown.length) - (place.get(y.id) ?? shown.length));
+        });
         setTotalPages(pages);
         setTotal(count);
       })
@@ -298,23 +308,23 @@ export default function ProductBrowser({
           className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-plum-700 shadow-sm ring-1 ring-plum-100 transition-[box-shadow,color,border-color] duration-200 hover:shadow-[var(--shadow-soft)] hover:ring-coral-300 hover:text-plum-900"
         >
           <SlidersHorizontal className="size-4" strokeWidth={2.25} />
-          Filters
+          <T en="Filters">ফিল্টার</T>
           {activeCount > 0 && (
-            <span className="flex size-5 items-center justify-center rounded-full bg-coral-500 text-[11px] font-extrabold text-white">
+            <span className="flex size-5 items-center justify-center rounded-full bg-coral-500 text-xs font-extrabold text-white">
               {activeCount}
             </span>
           )}
         </button>
 
         <div className="flex items-center gap-2">
-          {!loading && <span className="hidden text-xs font-bold text-plum-400 sm:inline">{total} products</span>}
+          {!loading && <span className="hidden text-xs font-bold text-plum-400 sm:inline">{t(`${total}টি পণ্য`, `${total} products`)}</span>}
           <div className="relative">
             <button
               onClick={() => setSortOpen((o) => !o)}
               className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-plum-700 shadow-sm ring-1 ring-plum-100 transition-[box-shadow,color,border-color] duration-200 hover:shadow-[var(--shadow-soft)] hover:ring-coral-300 hover:text-plum-900"
             >
               <ArrowDownUp className="size-4" strokeWidth={2.25} />
-              <span className="hidden sm:inline">Sort:</span> {sortLabel}
+              <span className="hidden sm:inline">{t("সাজান:", "Sort:")}</span> {label(sortLabel)}
               <ChevronDown className={`size-4 transition-transform ${sortOpen ? "rotate-180" : ""}`} strokeWidth={2.5} />
             </button>
             {sortOpen && (
@@ -333,8 +343,8 @@ export default function ProductBrowser({
                         sort === s.key ? "text-coral-600" : "text-plum-700"
                       }`}
                     >
-                      {s.label}
-                      {sort === s.key && <Check className="size-4" strokeWidth={3} />}
+                      {label(s.label)}
+{sort === s.key && <Check className="size-4" strokeWidth={3} />}
                     </button>
                   ))}
                 </div>
@@ -356,13 +366,13 @@ export default function ProductBrowser({
               onRemove={() => { setMinPrice(""); setMaxPrice(""); resetPage(); }}
             />
           )}
-          {onSale && <Chip label="Deals & Offers" onRemove={() => { setOnSale(false); resetPage(); }} />}
-          {inStockOnly && <Chip label="In stock" onRemove={() => { setInStockOnly(false); resetPage(); }} />}
-          {freeShipping && <Chip label="Free delivery" onRemove={() => { setFreeShipping(false); resetPage(); }} />}
-          {minRating && <Chip label={`${minRating}★ & above`} onRemove={() => { setMinRating(""); resetPage(); }} />}
-          {age && <Chip label={`Age: ${ageOptions[age] ?? age}`} onRemove={() => { setAge(""); resetPage(); }} />}
+          {onSale && <Chip label={t("অফার ও ছাড়", "Deals & Offers")} onRemove={() => { setOnSale(false); resetPage(); }} />}
+          {inStockOnly && <Chip label={t("স্টকে আছে", "In stock")} onRemove={() => { setInStockOnly(false); resetPage(); }} />}
+          {freeShipping && <Chip label={t("ফ্রি ডেলিভারি", "Free delivery")} onRemove={() => { setFreeShipping(false); resetPage(); }} />}
+          {minRating && <Chip label={t(`${minRating}★ বা তার বেশি`, `${minRating}★ & above`)} onRemove={() => { setMinRating(""); resetPage(); }} />}
+          {age && <Chip label={t(`বয়স: ${ageOptions[age] ?? age}`, `Age: ${ageOptions[age] ?? age}`)} onRemove={() => { setAge(""); resetPage(); }} />}
           <button onClick={clearAll} className="text-xs font-bold text-plum-400 underline hover:text-coral-500">
-            Clear all
+            <T en="Clear all">সব মুছুন</T>
           </button>
         </div>
       )}
@@ -375,15 +385,15 @@ export default function ProductBrowser({
         >
           <span>
             {products.length > 0
-              ? "Products could not be refreshed. Showing the last available results."
-              : "Products are temporarily unavailable. Please try again."}
+              ? t("পণ্যের তালিকা নতুন করে আনা গেল না। আগের ফলাফল দেখানো হচ্ছে।", "Products could not be refreshed. Showing the last available results.")
+              : t("এই মুহূর্তে পণ্য দেখানো যাচ্ছে না। আবার চেষ্টা করুন।", "Products are temporarily unavailable. Please try again.")}
           </span>
           <button
             type="button"
             onClick={() => fetchProducts(false)}
             className="w-fit rounded-full bg-amber-900 px-4 py-2 text-xs font-extrabold text-white hover:bg-amber-800"
           >
-            Try again
+            <T en="Try again">আবার চেষ্টা করুন</T>
           </button>
         </div>
       )}
@@ -391,7 +401,7 @@ export default function ProductBrowser({
         <ProductGridSkeleton count={perPage} />
       ) : loadFailed && products.length === 0 ? null : (
         <>
-          <h2 className="sr-only">Products</h2>
+          <h2 className="sr-only">{t("পণ্য", "Products")}</h2>
           <ProductGrid products={products} respectStockFilter={false} priorityCount={priorityCount} />
           {totalPages > 1 && !gridOnly && (
             <ClientPager
@@ -420,12 +430,12 @@ export default function ProductBrowser({
 
       {/* Filter panel: bottom sheet on mobile, right drawer on sm+ */}
       {filterOpen && (
-        <div ref={filterDialogRef} tabIndex={-1} className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Filters">
+        <div ref={filterDialogRef} tabIndex={-1} className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label={t("ফিল্টার", "Filters")}>
           <div className="absolute inset-0 bg-plum-900/40 backdrop-blur-sm" onClick={() => setFilterOpen(false)} />
           <div className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:inset-y-0 sm:right-0 sm:left-auto sm:max-h-none sm:w-[24rem] sm:rounded-none">
             <div className="sticky top-0 flex items-center justify-between border-b border-plum-100 bg-white px-5 py-4">
-              <h2 className="font-heading text-lg font-bold text-plum-800">Filters</h2>
-              <button onClick={() => setFilterOpen(false)} aria-label="Close" className="rounded-full p-1.5 text-plum-500 hover:bg-plum-50">
+              <h2 className="font-heading text-lg font-bold text-plum-800"><T en="Filters">ফিল্টার</T></h2>
+              <button onClick={() => setFilterOpen(false)} aria-label={t("বন্ধ করুন", "Close")} className="rounded-full p-1.5 text-plum-500 hover:bg-plum-50">
                 <X className="size-5" strokeWidth={2.5} />
               </button>
             </div>
@@ -433,9 +443,9 @@ export default function ProductBrowser({
             <div className="space-y-6 px-5 py-5">
               {/* Category (shop only) */}
               {!categoryId && catList.length > 0 && (
-                <Section title="Category">
+                <Section title={t("ক্যাটাগরি", "Category")}>
                   <div className="flex flex-wrap gap-2">
-                    <PillToggle active={!cat} onClick={() => { setCat(""); resetPage(); }}>All</PillToggle>
+                    <PillToggle active={!cat} onClick={() => { setCat(""); resetPage(); }}><T en="All">সব</T></PillToggle>
                     {catList.map((c) => (
                       <PillToggle key={c.id} active={cat === String(c.id)} onClick={() => { setCat(String(c.id)); resetPage(); }}>
                         {c.name}
@@ -446,33 +456,34 @@ export default function ProductBrowser({
               )}
 
               {/* Price */}
-              <Section title="Price">
+              <Section title={t("দাম", "Price")}>
                 <div className="flex flex-wrap gap-2">
                   {PRICE_PRESETS.map((p) => {
                     const active = minPrice === p.min && maxPrice === p.max;
                     return (
-                      <PillToggle key={p.label} active={active} onClick={() => { setMinPrice(p.min); setMaxPrice(p.max); resetPage(); }}>
-                        {p.label}
-                      </PillToggle>
+                      <PillToggle key={label(p.label)}
+active={active} onClick={() => { setMinPrice(p.min); setMaxPrice(p.max); resetPage(); }}>
+                        {label(p.label)}
+</PillToggle>
                     );
                   })}
                 </div>
                 <div className="mt-3 flex items-center gap-2">
                   <input
-                    type="number" inputMode="numeric" min={0} placeholder="Min ৳"
+                    type="number" inputMode="numeric" min={0} placeholder={t("সর্বনিম্ন ৳", "Min ৳")}
                     value={minPrice} onChange={(e) => { setMinPrice(e.target.value); resetPage(); }}
                     className="w-full rounded-xl border border-plum-100 px-3 py-2 text-sm font-semibold text-plum-700 outline-none"
                   />
                   <span className="text-plum-400">–</span>
                   <input
-                    type="number" inputMode="numeric" min={0} placeholder="Max ৳"
+                    type="number" inputMode="numeric" min={0} placeholder={t("সর্বোচ্চ ৳", "Max ৳")}
                     value={maxPrice} onChange={(e) => { setMaxPrice(e.target.value); resetPage(); }}
                     className="w-full rounded-xl border border-plum-100 px-3 py-2 text-sm font-semibold text-plum-700 outline-none"
                   />
                 </div>
               </Section>
 
-              <Section title="Customer rating">
+              <Section title={t("ক্রেতাদের রেটিং", "Customer rating")}>
                 <div className="flex flex-wrap gap-2">
                   {["4", "3"].map((rating) => (
                     <PillToggle key={rating} active={minRating === rating} onClick={() => { setMinRating(minRating === rating ? "" : rating); resetPage(); }}>
@@ -483,7 +494,7 @@ export default function ProductBrowser({
               </Section>
 
               {Object.keys(ageOptions).length > 0 && (
-                <Section title="Recommended age">
+                <Section title={t("বয়স", "Recommended age")}>
                   <div className="flex flex-wrap gap-2">
                     {Object.entries(ageOptions).map(([key, label]) => (
                       <PillToggle key={key} active={age === key} onClick={() => { setAge(age === key ? "" : key); resetPage(); }}>
@@ -495,18 +506,18 @@ export default function ProductBrowser({
               )}
 
               {/* Availability / offers */}
-              <Section title="Availability">
+              <Section title={t("স্টক ও অফার", "Availability")}>
                 <div className="flex flex-col gap-2">
-                  <CheckRow label="In stock only" checked={inStockOnly} onChange={(v) => { setInStockOnly(v); resetPage(); }} />
-                  <CheckRow label="Deals & Offers" checked={onSale} onChange={(v) => { setOnSale(v); resetPage(); }} />
-                  <CheckRow label="Free delivery included" checked={freeShipping} onChange={(v) => { setFreeShipping(v); resetPage(); }} />
+                  <CheckRow label={t("শুধু স্টকে থাকা পণ্য", "In stock only")} checked={inStockOnly} onChange={(v) => { setInStockOnly(v); resetPage(); }} />
+                  <CheckRow label={t("অফার ও ছাড়", "Deals & Offers")} checked={onSale} onChange={(v) => { setOnSale(v); resetPage(); }} />
+                  <CheckRow label={t("ফ্রি ডেলিভারি আছে", "Free delivery included")} checked={freeShipping} onChange={(v) => { setFreeShipping(v); resetPage(); }} />
                 </div>
               </Section>
             </div>
 
             <div className="sticky bottom-0 flex gap-3 border-t border-plum-100 bg-white px-5 py-4">
               <button onClick={clearAll} className="flex-1 rounded-full py-3 text-sm font-extrabold text-plum-600 ring-1 ring-plum-200 hover:bg-plum-50">
-                Clear all
+                <T en="Clear all">সব মুছুন</T>
               </button>
               <button onClick={() => setFilterOpen(false)} className="flex-1 rounded-full bg-coral-500 py-3 text-sm font-extrabold text-white shadow-[var(--shadow-coral)] hover:bg-coral-600">
                 Show {total} results
@@ -520,10 +531,11 @@ export default function ProductBrowser({
 }
 
 function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
+  const t = useT();
   return (
     <span className="flex items-center gap-1.5 rounded-full bg-coral-50 px-3 py-1.5 text-xs font-bold text-coral-600">
       {label}
-      <button onClick={onRemove} aria-label={`Remove ${label}`} className="rounded-full hover:bg-coral-100">
+      <button onClick={onRemove} aria-label={t(`${label} সরান`, `Remove ${label}`)} className="rounded-full hover:bg-coral-100">
         <X className="size-3.5" strokeWidth={2.5} />
       </button>
     </span>
@@ -575,6 +587,7 @@ function ClientPager({
   onGo: (p: number) => void;
   basePath?: string;
 }) {
+  const t = useT();
   const go = (p: number) => {
     onGo(p);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -583,34 +596,34 @@ function ClientPager({
 
   if (basePath) {
     return (
-      <nav className="mt-6 flex items-center justify-center gap-1.5" aria-label="Product pages">
+      <nav className="mt-6 flex items-center justify-center gap-1.5" aria-label={t("পণ্যের পেজ", "Product pages")}>
         {page > 1 ? (
           <Link href={hrefFor(page - 1)} className="rounded-full px-3 py-2 text-sm font-bold text-plum-600 ring-1 ring-plum-200">
-            Prev
+            <T en="Prev">আগের</T>
           </Link>
         ) : (
-          <span aria-disabled="true" className="rounded-full px-3 py-2 text-sm font-bold text-plum-400 ring-1 ring-plum-100">Prev</span>
+          <span aria-disabled="true" className="rounded-full px-3 py-2 text-sm font-bold text-plum-400 ring-1 ring-plum-100"><T en="Prev">আগের</T></span>
         )}
         <span className="px-3 text-sm font-bold text-plum-500">{page} / {totalPages}</span>
         {page < totalPages ? (
           <Link href={hrefFor(page + 1)} className="rounded-full px-3 py-2 text-sm font-bold text-plum-600 ring-1 ring-plum-200">
-            Next
+            <T en="Next">পরের</T>
           </Link>
         ) : (
-          <span aria-disabled="true" className="rounded-full px-3 py-2 text-sm font-bold text-plum-400 ring-1 ring-plum-100">Next</span>
+          <span aria-disabled="true" className="rounded-full px-3 py-2 text-sm font-bold text-plum-400 ring-1 ring-plum-100"><T en="Next">পরের</T></span>
         )}
       </nav>
     );
   }
 
   return (
-    <nav className="mt-6 flex items-center justify-center gap-1.5" aria-label="Filtered product pages">
+    <nav className="mt-6 flex items-center justify-center gap-1.5" aria-label={t("পণ্যের পেজ", "Filtered product pages")}>
       <button
         onClick={() => go(page - 1)}
         disabled={page <= 1}
         className="rounded-full px-3 py-2 text-sm font-bold text-plum-600 ring-1 ring-plum-200 disabled:opacity-40"
       >
-        Prev
+        <T en="Prev">আগের</T>
       </button>
       <span className="px-3 text-sm font-bold text-plum-500">
         {page} / {totalPages}
@@ -620,7 +633,7 @@ function ClientPager({
         disabled={page >= totalPages}
         className="rounded-full px-3 py-2 text-sm font-bold text-plum-600 ring-1 ring-plum-200 disabled:opacity-40"
       >
-        Next
+        <T en="Next">পরের</T>
       </button>
     </nav>
   );

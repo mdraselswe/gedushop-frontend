@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/localePath";
 import { notFound } from "next/navigation";
 import ProductBrowser from "@/components/ProductBrowser";
 import { getAllProducts, getCategories, getProductsPaged } from "@/lib/wp";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Shop Baby Products & Kids Toys — Page ${page}`,
     description: `Browse page ${page} of baby products, kids toys and family essentials available from GeduShop with cash on delivery across Bangladesh.`,
-    alternates: { canonical: `/shop/page/${page}/` },
+    alternates: alternatesFor(`/shop/page/${page}/`),
   };
 }
 

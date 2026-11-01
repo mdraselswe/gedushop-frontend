@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Sparkles, Truck } from "lucide-react";
 import type { CartItem, CartTotals } from "@/lib/types";
 import { useStoreSettings } from "@/context/StoreSettingsContext";
+import { useT } from "@/lib/i18n";
 
 const CONFETTI = [
   { x: -54, y: -30, delay: 0, color: "#E96D65" },
@@ -33,6 +34,7 @@ export default function FreeShippingBar({
   totals: CartTotals;
   items?: CartItem[];
 }) {
+  const t = useT();
   const { freeDeliveryMinimum: freeThreshold } = useStoreSettings();
   const hasFreeItem = items.some((i) => i.extensions?.gedushop?.free_shipping);
   const minor = totals.currency_minor_unit ?? 2;
@@ -84,20 +86,20 @@ export default function FreeShippingBar({
         <span className="min-w-0 flex-1">
           <span className={`flex items-center gap-1.5 text-xs font-extrabold ${achieved ? "text-emerald-800" : "text-plum-700"}`}>
             {achieved ? (
-              <><Sparkles className="size-3.5" /> Free delivery unlocked</>
+              <><Sparkles className="size-3.5" /> {t("ডেলিভারি ফ্রি হয়ে গেছে", "Free delivery unlocked")}</>
             ) : (
-              <><span className="text-coral-600">৳{Math.ceil(remaining)} away</span> from FREE delivery</>
+              t(<>আর <span className="text-coral-600">৳{Math.ceil(remaining)}</span> হলেই ডেলিভারি ফ্রি</>, <><span className="text-coral-600">৳{Math.ceil(remaining)} away</span> from FREE delivery</>)
             )}
           </span>
-          <span className={`mt-0.5 block text-[11px] font-semibold leading-relaxed ${achieved ? "text-emerald-700" : "text-plum-400"}`}>
+          <span className={`mt-0.5 block text-xs font-semibold leading-relaxed ${achieved ? "text-emerald-700" : "text-plum-400"}`}>
             {achieved
               ? hasFreeItem
-                ? "An eligible item includes delivery with this order."
-                : "Your cart reached the free-delivery goal."
-              : "Add one more favourite to unlock delivery savings."}
+                ? t("এই অর্ডারের একটি পণ্যে ডেলিভারি ফ্রি।", "An eligible item includes delivery with this order.")
+                : t("আপনার কার্ট ফ্রি ডেলিভারির সীমা পেরিয়েছে।", "Your cart reached the free-delivery goal.")
+              : t("আরেকটি পছন্দের পণ্য যোগ করলেই ডেলিভারি চার্জ লাগবে না।", "Add one more favourite to unlock delivery savings.")}
           </span>
         </span>
-        {!achieved && <span className="rounded-full bg-plum-50 px-2 py-1 text-[10px] font-extrabold text-plum-500">{Math.round(pct)}%</span>}
+        {!achieved && <span className="rounded-full bg-plum-50 px-2 py-1 text-xs font-extrabold text-plum-500">{Math.round(pct)}%</span>}
       </div>
 
       {/* Playful Road Track with Driving Delivery Car */}
@@ -161,7 +163,7 @@ export default function FreeShippingBar({
         </div>
 
         {/* Milestone Labels */}
-        <div className="mt-2.5 flex items-center justify-between text-[11px] font-bold">
+        <div className="mt-2.5 flex items-center justify-between text-xs font-bold">
           {achieved ? (
             <span className="w-full text-center font-extrabold text-emerald-700">
               🎉 Free Delivery Unlocked on this order!
@@ -169,10 +171,10 @@ export default function FreeShippingBar({
           ) : (
             <>
               <span className="text-plum-400">
-                Cart: <span className="font-extrabold text-plum-700">৳{Math.round(subtotal)}</span>
+                {t("কার্ট:", "Cart:")} <span className="font-extrabold text-plum-700">৳{Math.round(subtotal)}</span>
               </span>
               <span className="text-plum-500">
-                Goal: <span className="font-extrabold text-coral-600">৳{freeThreshold}</span>
+                {t("লক্ষ্য:", "Goal:")} <span className="font-extrabold text-coral-600">৳{freeThreshold}</span>
               </span>
             </>
           )}

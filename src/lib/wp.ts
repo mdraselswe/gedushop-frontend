@@ -216,6 +216,16 @@ export function comboSaving(p: StoreProduct): number {
  * it costs nothing and can't drift: the badge and what you find inside come
  * from the same data.
  */
+/** The announcement as of the build. A failure only means the bar arrives from the browser instead. */
+export async function getAnnouncement(): Promise<{ enabled: boolean; id?: string; message?: string; link?: string } | null> {
+  try {
+    const res = await fetchRetry(`${WP_URL}/wp-json/gedushop/v1/announcement`, undefined, 2);
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function getCategories(): Promise<StoreCategory[]> {
   const [cats, products] = await Promise.all([
     storeGet<StoreCategory[]>(`/products/categories?per_page=50`),

@@ -1,9 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { playEffect, speak } from "@/lib/sound";
+import { useT } from "@/lib/i18n";
 import PlayWin from "./PlayWin";
 
-const LETTERS = ["অ", "আ", "ই", "ক", "খ", "গ", "ম", "ব"];
+// Index into the recorded letter names in /audio/bn.
+const CLIPS: Record<string, number> = { "অ": 0, "আ": 1, "ই": 2, "ক": 8, "খ": 9, "গ": 10, "ম": 23, "ব": 21 };
+const LETTERS = Object.keys(CLIPS);
 const COLORS = ["#e4574c", "#7cc4f5", "#ffd84d", "#6fcf8e", "#f7a1c4", "#9b7fd4"];
 const GOAL = 5;
 const MAX_IN_AIR = 6;
@@ -19,6 +23,7 @@ export default function BalloonGame() {
   const [score, setScore] = useState(0);
   const nextId = useRef(0);
   const targetRef = useRef(target);
+  const t = useT();
 
   useEffect(() => {
     targetRef.current = target;
@@ -47,16 +52,22 @@ export default function BalloonGame() {
   }, [score]);
 
   const pop = (balloon: Balloon) => {
-    if (balloon.letter !== target) return;
+    if (balloon.letter !== target) {
+      playEffect("wrong");
+      return;
+    }
+    playEffect("pop");
+    const next = pick(LETTERS);
+    if (score + 1 < GOAL) speak(`name-${CLIPS[next]}`);
     setBalloons((list) => list.filter((b) => b.id !== balloon.id));
     setScore((s) => s + 1);
-    setTarget(pick(LETTERS));
+    setTarget(next);
   };
 
   if (score >= GOAL) {
     return (
       <PlayWin
-        message="দারুণ! সব বেলুন ফুটেছে!"
+        message={t("দারুণ! সব বেলুন ফুটে গেছে!", "Great! You popped them all!")}
         onAgain={() => {
           setBalloons([]);
           setScore(0);
@@ -69,7 +80,7 @@ export default function BalloonGame() {
     <div className="space-y-3">
       <div className="flex items-center justify-between rounded-2xl bg-white px-4 py-2 font-heading text-xl font-bold text-plum-900">
         <span>
-          খুঁজে ফোটাও: <span data-target className="text-3xl text-coral-600">{target}</span>
+          {t("এই বর্ণের বেলুন ফোটাও:", "Pop the balloon with:")} <span data-target className="text-3xl text-coral-600">{target}</span>
         </span>
         <span aria-live="polite">{score} / {GOAL}</span>
       </div>
@@ -80,7 +91,7 @@ export default function BalloonGame() {
             data-balloon={b.letter}
             onClick={() => pop(b)}
             onAnimationEnd={() => setBalloons((list) => list.filter((x) => x.id !== b.id))}
-            aria-label={`${b.letter} বেলুন`}
+            aria-label={t(`${b.letter} লেখা বেলুন`, `Balloon with ${b.letter}`)}
             className="balloon absolute flex h-20 w-16 items-center justify-center font-heading text-3xl font-bold text-plum-900"
             style={{ left: `${b.left}%`, "--balloon-top": `${b.top}%`, "--balloon-seconds": `${b.seconds}s`, backgroundColor: b.color } as React.CSSProperties}
           >
