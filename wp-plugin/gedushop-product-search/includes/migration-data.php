@@ -50,6 +50,78 @@ if ( ! function_exists( 'gedu_search_recommended_synonym_lines' ) ) {
 	}
 }
 
+if ( ! function_exists( 'gedu_search_banglish_synonyms' ) ) {
+	/** Spellings shoppers type, each next to the words on the products. Applied on top of the saved list. */
+	function gedu_search_banglish_synonyms() {
+		return implode(
+			"\n",
+			array(
+			'toy, toys, খেলনা, kelna, khalna, khelona, khelnaa',
+			'car, truck, গাড়ি, gadi, gari, garir, ghari',
+			'doll, পুতুল, putul, putol',
+			'ball, বল, bol',
+			'football, soccer, ফুটবল, futbol, phutbol',
+			'book, বই, boi, bai',
+			'copybook, খাতা, khata',
+			'pen, কলম, kolom, kolam, pencil',
+			'color, colorful, রং, রঙিন, rong, rang, rongin',
+			'puzzle, maze, পাজল, ধাঁধা, dhadha, dhada, pazol, pajol',
+			'block, ব্লক, blok, blocks',
+			'magnetic, ম্যাগনেটিক, chumbok, chumbuk, magnet',
+			'teether, টিদার, টিথার, tither, tidar, tithar, dat otha',
+			'rattle, ঝুমঝুমি, jhumjhumi, jhunjhuni, jhum jhumi, jumjumi',
+			'feeder, ফিডার, fider, phider, fidar',
+			'bottle, বোতল, botol, botal',
+			'spoon, চামচ, chamoch, chamuch, chamch',
+			'bowl, বাটি, bati',
+			'plate, প্লেট, plet',
+			'mug, মগ, mog',
+			'brush, toothbrush, ব্রাশ, টুথব্রাশ, burush, dat brush',
+			'bath, গোসল, গোসলের, gosol, gosoler, gosul',
+			'towel, তোয়ালে, toale, towale, tawale',
+			'nest bed, বিছানা, বেড, bichana, bisana',
+			'mosquito net, মশারি, moshari, mosari',
+			'pillow, বালিশ, balish, balis',
+			'chair, চেয়ার, cheyar, ceyar',
+			'hair clip, ক্লিপ, klip, chuler klip',
+			'jewelry, গয়না, goyna, gohona, gaina',
+			'gun, বুলেট, bonduk, bandook, bonduk khelna',
+			'robot, রোবট, robot khelna, robt',
+			'airplane, plane, প্লেন, biman, uruojahaj, plen',
+			'train, ট্রেন, tren, rail gari',
+			'piano, পিয়ানো, piyano, piano khelna',
+			'guitar, গিটার, gitar',
+			'music, musical, মিউজিক্যাল, মিউজিক, gan, gaan, ganer khelna',
+			'candle, মোমবাতি, mombati, momabati',
+			'balloon, বেলুন, belun',
+			'birthday, জন্মদিন, জন্মদিনের, jonmodin, jonmodiner, jomodin',
+			'gift, গিফট, upohar, uphar',
+			'rabbit, bunny, খরগোশ, khorgosh, khargosh',
+			'bird, parrot, পাখির, টিয়াপাখি, pakhi, tiya, tiya pakhi',
+			'fish, fishing, মাছ, mach, machh, mas',
+			'doctor, ডক্টর, daktar, doktor, daktari',
+			'kitchen, কিচেন, ranna, rannaghor',
+			'sand, বালির, স্যান্ড, bali, balu',
+			'keychain, কিচেইন, chabir ring, chabi ring, key ring',
+			'hand fan, হাতপাখা, pakha, hat pakha',
+			'game, গেম, খেলা, khela, gem',
+			'board, বোর্ড, bord, lekhar bord',
+			'sticker, স্টিকার, stiker',
+			'spinning top, লাটিম, latim, latem',
+			'nail trimmer, নেইল, nokh kata, nokh',
+			'nasal, নেজাল, nak porishkar, nak',
+			'earpick, ইয়ারপিক, kan porishkar, kan',
+			'giraffe, জিরাফ, jiraf, jirafe',
+			'dinosaur, ডাইনোসর, dainosor, dinosor',
+			'alphabet, বর্ণমালা, অক্ষরের, bornomala, okkhor',
+			'number, নম্বর, shongkha, nombor',
+			'science, বিজ্ঞান, biggan, bigyan',
+			'baby, kids, বেবি, বাচ্চাদের, babu, bacha, baccha, bachcha, bacchar',
+			)
+		);
+	}
+}
+
 if ( ! function_exists( 'gedu_search_recommended_synonyms' ) ) {
 	function gedu_search_recommended_synonyms() {
 		return implode( "\n", gedu_search_recommended_synonym_lines() );

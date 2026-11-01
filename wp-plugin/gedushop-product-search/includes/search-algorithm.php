@@ -19,7 +19,7 @@ if ( ! function_exists( 'gedu_search_normalize' ) ) {
 				'&' => ' and ',
 			)
 		);
-		$normalized = preg_replace( '/[^\p{L}\p{N}]+/u', ' ', $value );
+		$normalized = preg_replace( '/[^\p{L}\p{M}\p{N}]+/u', ' ', $value );
 		if ( null === $normalized ) {
 			$normalized = preg_replace( '/[^a-z0-9]+/', ' ', $value );
 		}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GeduShop Product Search
  * Description: Weighted multilingual product search for the headless storefront, with aliases, synonyms, typo tolerance, filters and relevance ranking.
- * Version:     1.3.1
+ * Version:     1.5.1
  * Author:      GeduShop
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -17,7 +17,7 @@ require_once __DIR__ . '/includes/migration-data.php';
 
 const GEDU_SEARCH_ALIASES_META    = '_gedushop_search_aliases';
 const GEDU_SEARCH_SYNONYMS_OPTION = 'gedushop_search_synonyms';
-const GEDU_SEARCH_INDEX_TRANSIENT = 'gedushop_product_search_index_v2';
+const GEDU_SEARCH_INDEX_TRANSIENT = 'gedushop_product_search_index_v4';
 const GEDU_SEARCH_BACKUP_OPTION   = 'gedushop_search_migration_backup';
 
 function gedu_search_default_synonyms() {
@@ -133,6 +133,12 @@ function gedu_search_attribute_text( $product ) {
 /** Normalized age options declared on a product (never guessed from copy). */
 function gedu_search_age_options( $product ) {
 	$options = array();
+	// Written by the GeduShop Catalog plugin; the slugs are what the storefront filters on.
+	foreach ( (array) $product->get_meta( '_gedu_age_groups', true ) as $slug ) {
+		if ( '' !== (string) $slug ) {
+			$options[ (string) $slug ] = (string) $slug;
+		}
+	}
 	foreach ( $product->get_attributes() as $attribute ) {
 		$name = gedu_search_normalize( $attribute->get_name() );
 		if (
@@ -214,7 +220,7 @@ function gedu_search_get_index() {
 
 		$index[] = array(
 			'id'            => (int) $id,
-			'title'         => gedu_search_normalize( $product->get_name() ),
+			'title'         => gedu_search_normalize( trim( $product->get_name() . ' ' . (string) $product->get_meta( '_gedu_name_bn', true ) ) ),
 			'sku'           => gedu_search_normalize( $product->get_sku() ),
 			'aliases'       => gedu_search_normalize( $search_aliases ),
 			'categories'    => gedu_search_normalize( $categories['text'] ),
@@ -308,7 +314,7 @@ function gedu_search_products( WP_REST_Request $request ) {
 		}
 
 		$synonyms = get_option( GEDU_SEARCH_SYNONYMS_OPTION, gedu_search_default_synonyms() );
-		$variants = gedu_search_query_variants( $query, gedu_search_parse_synonyms( $synonyms ) );
+		$variants = gedu_search_query_variants( $query, gedu_search_parse_synonyms( $synonyms . "\n" . gedu_search_banglish_synonyms() ) );
 		$matches  = array();
 		foreach ( gedu_search_get_index() as $record ) {
 			if ( $category && ! in_array( $category, $record['category_ids'], true ) ) {
@@ -466,8 +472,8 @@ add_action(
 					'min_price'     => array( 'default' => 0, 'sanitize_callback' => 'absint' ),
 					'max_price'     => array( 'default' => 0, 'sanitize_callback' => 'absint' ),
 					'free_shipping' => array( 'default' => false, 'sanitize_callback' => 'rest_sanitize_boolean' ),
-					'min_rating'    => array( 'default' => 0, 'sanitize_callback' => 'floatval' ),
-					'age'           => array( 'default' => '', 'sanitize_callback' => 'sanitize_title' ),
+					'min_rating'    => array( 'default' => 0, 'sanitize_callback' => function ( $value ) { return (float) $value; } ),
+					'age'           => array( 'default' => '', 'sanitize_callback' => function ( $value ) { return sanitize_title( (string) $value ); } ),
 					'orderby'       => array( 'default' => 'relevance', 'sanitize_callback' => 'sanitize_key' ),
 					'order'         => array( 'default' => 'desc', 'sanitize_callback' => 'sanitize_key' ),
 				),
