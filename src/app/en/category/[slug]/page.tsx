@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { englishMetadata } from "@/lib/localePath";
+import { categoryHeading } from "@/lib/categoryLabels";
 import { getCategoryBySlug } from "@/lib/wp";
 import { generateMetadata as bangla } from "@/app/category/[slug]/page";
 
@@ -11,7 +12,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const base = await bangla(props);
   const category = await getCategoryBySlug((await props.params).slug);
   if (!category) return base;
-  const n = category.name;
+  const n = categoryHeading(category.slug)?.en ?? category.name;
   return englishMetadata(
     base,
     `/category/${category.slug}/`,

@@ -15,7 +15,7 @@ const noindex = (page) => /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.te
 
 const productSlug = readdirSync("out/product").find((name) => existsSync(join("out/product", name, "index.html")));
 
-const INDEXABLE = ["", "shop", "category/toys", `product/${productSlug}`, "combos", "about", "faq"];
+const INDEXABLE = ["", "shop", "category/toys", `product/${productSlug}`, "combos", "about", "faq", "guide", "guide/toys-by-age"];
 for (const path of INDEXABLE) {
   test(`/${path} keeps its indexable metadata`, () => {
     const page = html(path);
@@ -66,6 +66,21 @@ for (const path of ["", "shop", "category/toys", `product/${productSlug}`, "faq"
     }
   });
 }
+
+test("search-worded headings and the brand are in the HTML", () => {
+  assert.match(html("category/toys"), /<h1[^>]*>বাচ্চাদের খেলনা</);
+  assert.match(html(join("en", "category/toys")), /<h1[^>]*>Kids &amp; Baby Toys</);
+  assert.match(html(""), /<title>[^<]*GeduShop<\/title>/);
+});
+
+test("guides carry Article data, link to the shop and are in the sitemap", () => {
+  const page = html("guide/toys-by-age");
+  assert.match(page, /"@type":"Article"/);
+  assert.ok(page.includes('href="/category/toys/"'));
+  assert.ok(html("category/toys").includes('href="/guide/toys-by-age/"'));
+  const sitemap = readFileSync("out/sitemap.xml", "utf8");
+  for (const url of [`${SITE}/guide/toys-by-age/`, `${SITE}/en/guide/toys-by-age/`]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
+});
 
 test("a missing /en/ URL gets an English, unindexed 404", () => {
   const page = readFileSync("out/en/404.html", "utf8");

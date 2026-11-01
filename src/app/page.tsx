@@ -14,7 +14,7 @@ import { productCardPayloads } from "@/lib/productCardPayload";
 import { T } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "বাচ্চাদের খেলনা, বেবি ড্রেস ও Baby Toys, Kids Items in Bangladesh",
+  title: "বাচ্চাদের খেলনা, বেবি ড্রেস ও Baby Toys, Kids Items in Bangladesh | GeduShop",
   description:
     "বাংলাদেশে বাচ্চাদের সেরা খেলনা (Baby Toys), পোশাক (Baby Clothing) ও প্রয়োজনীয় কিডস আইটেম কিনুন GeduShop থেকে। সাশ্রয়ী দাম ও সারা দেশে ক্যাশ অন ডেলিভারি।",
   keywords: [

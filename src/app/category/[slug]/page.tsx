@@ -5,7 +5,7 @@ import { createElement } from "react";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductBrowser from "@/components/ProductBrowser";
-import { categoryLabel } from "@/lib/categoryLabels";
+import { categoryHeading, categoryLabel } from "@/lib/categoryLabels";
 import CategorySeoContent from "@/components/CategorySeoContent";
 import { categoryIcon } from "@/lib/categoryIcons";
 import { decodeEntities } from "@/lib/decode";
@@ -87,7 +87,7 @@ const CATEGORY_SEO: Record<
   "feeding-nursing": {
     title: "শিশুর ফিডিং ও নার্সিং সামগ্রী — Baby Feeding Essentials in BD",
     description:
-      "শিশুর জন্য নিরাপদ ও বিপিএ-মুক্ত ফিডিং বোতল, সিলিকন বাটি ও নার্সিং সামগ্রী কিনুন সেরা দামে। সারা দেশে ক্যাশ অন ডেলিভারি।",
+      "শিশুর জন্য ফিডিং বোতল, সিলিকন বাটি ও নার্সিং সামগ্রী কিনুন সেরা দামে। সারা দেশে ক্যাশ অন ডেলিভারি।",
     keywords: ["ফিডিং বোতল", "baby feeding bd", "baby nursing", "সিলিকন বাটি", "baby care"],
   },
   "school-stationery-supplies": {
@@ -95,6 +95,60 @@ const CATEGORY_SEO: Record<
     description:
       "কিউট কার্টুন স্টেশনারি সেট, জেল পেন ও স্কুল কিট কিনুন GeduShop থেকে। সাশ্রয়ী দাম ও দ্রুত হোম ডেলিভারি।",
     keywords: ["স্কুল স্টেশনারি", "school stationery bd", "kids stationery set", "কার্টুন পেন"],
+  },
+  "accessories-jewelry": {
+    title: "বাচ্চাদের এক্সেসরিজ ও গয়না — Kids Accessories & Jewelry in BD",
+    description:
+      "মেয়ে ও ছোট বাচ্চাদের হেয়ার এক্সেসরিজ, গয়না ও সাজের জিনিস কিনুন GeduShop-এ। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।",
+    keywords: ["বাচ্চাদের গয়না", "বাচ্চাদের এক্সেসরিজ", "kids accessories bd", "kids jewelry"],
+  },
+  clothings: {
+    title: "বাচ্চাদের জামাকাপড় — Kids Clothing in Bangladesh",
+    description:
+      "ছেলে ও মেয়ে বাচ্চাদের প্রতিদিন পরার ও উৎসবের পোশাক কিনুন GeduShop-এ। মাপ দেখে অর্ডার করুন, ক্যাশ অন ডেলিভারিতে হাতে পেয়ে দাম দিন।",
+    keywords: ["বাচ্চাদের জামাকাপড়", "বাচ্চাদের পোশাক", "kids clothing bd", "kids dress bangladesh"],
+  },
+  "gift-box": {
+    title: "বাচ্চাদের গিফট বক্স — Kids Gift Boxes in Bangladesh",
+    description:
+      "জন্মদিন আর নতুন বাবুর আগমনে দেওয়ার মতো বাচ্চাদের গিফট বক্স কিনুন GeduShop-এ। সারা দেশে ক্যাশ অন ডেলিভারি।",
+    keywords: ["বাচ্চাদের গিফট", "বাচ্চাদের জন্মদিনের গিফট", "kids gift box bd", "baby gift bangladesh"],
+  },
+  "health-safety": {
+    title: "বাবুর স্বাস্থ্য ও সুরক্ষা সামগ্রী — Baby Health & Safety in BD",
+    description:
+      "বাবুর প্রতিদিনের যত্নের গ্রুমিং ও হেলথ কেয়ার কিট কিনুন GeduShop-এ। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।",
+    keywords: ["বাবুর যত্ন", "baby grooming kit", "baby health care bd", "বেবি কেয়ার"],
+  },
+  "nursery-bedding": {
+    title: "বাবুর বিছানা ও মশারি — Baby Bedding & Nursery in BD",
+    description:
+      "নরম বেবি বিছানা, মশারি ও নার্সারির জিনিস কিনুন GeduShop-এ। মাপ ও উপাদান দেখে অর্ডার করুন, ক্যাশ অন ডেলিভারিতে।",
+    keywords: ["বাবুর বিছানা", "বাবুর মশারি", "baby bedding bd", "baby mosquito net"],
+  },
+  party: {
+    title: "বাচ্চাদের জন্মদিন ও পার্টির জিনিস — Birthday Party Supplies BD",
+    description:
+      "বাচ্চার জন্মদিন সাজাতে থিম ডেকোরেশন ও পার্টির জিনিস কিনুন GeduShop-এ। অনুষ্ঠানের আগেই ঘরে পৌঁছে নিন।",
+    keywords: ["জন্মদিনের সাজ", "birthday decoration bd", "kids party supplies", "জন্মদিনের জিনিস"],
+  },
+  "skincare-bath": {
+    title: "বাবুর ত্বকের যত্ন ও গোসলের জিনিস — Baby Skincare & Bath in BD",
+    description:
+      "বাবুর গোসলের রিন্সার কাপ, বাথ টয় ও যত্নের জিনিস কিনুন GeduShop-এ। উপাদান দেখে অর্ডার করুন, ক্যাশ অন ডেলিভারিতে।",
+    keywords: ["বাবুর গোসল", "baby bath bd", "baby skincare bangladesh", "বাথ টয়"],
+  },
+  sports: {
+    title: "বাচ্চাদের খেলাধুলার জিনিস — Kids Sports & Outdoor Toys BD",
+    description:
+      "বাচ্চাদের বাইরে খেলার ও খেলাধুলার জিনিস কিনুন GeduShop-এ। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।",
+    keywords: ["বাচ্চাদের খেলাধুলা", "kids sports bd", "outdoor toys bangladesh"],
+  },
+  "strollers-carriers": {
+    title: "বেবি স্ট্রলার ও ক্যারিয়ার — Baby Strollers & Carriers in BD",
+    description:
+      "বাবুকে নিয়ে বাইরে যাওয়ার জন্য বেবি স্ট্রলার ও ক্যারিয়ার কিনুন GeduShop-এ। ওজন সীমা দেখে অর্ডার করুন, ক্যাশ অন ডেলিভারিতে।",
+    keywords: ["বেবি স্ট্রলার", "baby stroller price in bangladesh", "baby carrier bd", "বেবি ক্যারিয়ার"],
   },
   "combo-offers": {
     title: "বাচ্চাদের খেলনা ও গিফট কম্বো অফার — Baby Gift & Toy Combos BD",
@@ -113,7 +167,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = seo?.title ?? `${n} in Bangladesh — Buy ${n} Online at Best Price`;
   const description =
     seo?.description ??
-    `Buy ${n.toLowerCase()} online in Bangladesh at GeduShop — ${category.count}+ genuine, quality-checked products. Cash on delivery all over the country at the best price.`;
+    `Buy ${n.toLowerCase()} online in Bangladesh at GeduShop — ${category.count}+ products. Cash on delivery all over the country.`;
   const keywords = seo?.keywords ?? [n, `${n} in bangladesh`, "GeduShop", "baby products bd"];
 
   return {
@@ -173,7 +227,7 @@ export default async function CategoryPage({ params }: Props) {
         </span>
         <div className="relative min-w-0">
           <h1 className="font-heading text-2xl font-bold leading-tight md:text-3xl">
-            <T en={category.name}>{categoryLabel(category)}</T>
+            <T en={categoryHeading(category.slug)?.en ?? category.name}>{categoryHeading(category.slug)?.bn ?? categoryLabel(category)}</T>
           </h1>
           <p className="mt-1 text-sm text-plum-700">
             {categoryDescription || <T en="Cash on delivery all over Bangladesh">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</T>}

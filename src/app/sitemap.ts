@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GUIDES } from "@/lib/guides";
 import { localizePath } from "@/lib/localePath";
 import { getAllProducts, getCategories } from "@/lib/wp";
 
@@ -28,6 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/play/match/`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/play/balloons/`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/gift-finder/`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE}/guide/`, changeFrequency: "weekly", priority: 0.6 },
+    ...GUIDES.map(({ slug }) => ({ url: `${SITE}/guide/${slug}/`, changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: `${SITE}/about/`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE}/contact/`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE}/faq/`, changeFrequency: "monthly", priority: 0.4 },

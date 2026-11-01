@@ -1,8 +1,28 @@
+import Link from "@/components/Link";
+import { guidesForCategory } from "@/lib/guides";
 import { T } from "@/lib/i18n";
 
 type Section = { heading: string; text: string[]; enHeading: string; en: string[] };
 
 const content: Record<string, Section> = {
+  "accessories-jewelry": {
+    heading: "বাচ্চাদের এক্সেসরিজ ও গয়না",
+    text: ["হেয়ার ক্লিপ, ব্যান্ড আর ছোট গয়নায় বাচ্চার সাজ পূর্ণ হয়। খুব ছোট বাচ্চাদের জন্য ছোট টুকরো আছে এমন গয়না এড়িয়ে চলুন, আর পরানোর সময় পাশে থাকুন।"],
+    enHeading: "Kids accessories and jewelry",
+    en: ["Hair clips, bands and small pieces of jewelry complete an outfit. Avoid pieces with small parts for very young children, and stay close while they wear them."],
+  },
+  clothings: {
+    heading: "বাচ্চাদের জামাকাপড় কেনার আগে",
+    text: ["গরমে সুতি আর উৎসবে একটু জমকালো পোশাক বেছে নিন। অনলাইনে অর্ডারের আগে বয়সের সাথে উচ্চতা আর মাপও মিলিয়ে নিন।"],
+    enHeading: "Before you buy kids clothing",
+    en: ["Pick cotton for hot days and something brighter for celebrations. Before ordering online, check height and measurements as well as age."],
+  },
+  sports: {
+    heading: "বাচ্চাদের খেলাধুলার জিনিস",
+    text: ["বাইরে খেলা বাচ্চার শরীর আর মন দুটোকেই সতেজ রাখে। বয়স আর উচ্চতা অনুযায়ী জিনিস বেছে নিন, আর খেলার সময় বড় কেউ পাশে থাকুন।"],
+    enHeading: "Kids sports and outdoor play",
+    en: ["Playing outside keeps body and mind fresh. Choose gear for your child's age and height, and have an adult nearby during play."],
+  },
   toys: {
     heading: "বাচ্চাদের খেলনা কেনার আগে যা দেখবেন",
     text: [
@@ -121,14 +141,33 @@ const content: Record<string, Section> = {
 
 export default function CategorySeoContent({ slug }: { slug: string }) {
   const section = content[slug];
-  if (!section) return null;
+  const guides = guidesForCategory(slug);
+  if (!section && !guides.length) return null;
 
   return (
     <section className="fancy-surface rounded-2xl p-5 md:p-6">
-      <h2 className="font-heading text-lg font-bold text-plum-800"><T en={section.enHeading}>{section.heading}</T></h2>
-      <div className="mt-2 space-y-2 text-sm leading-relaxed text-plum-600">
-        {section.text.map((paragraph, i) => <p key={paragraph}><T en={section.en[i]}>{paragraph}</T></p>)}
-      </div>
+      {section && (
+        <>
+          <h2 className="font-heading text-lg font-bold text-plum-800"><T en={section.enHeading}>{section.heading}</T></h2>
+          <div className="mt-2 space-y-2 text-sm leading-relaxed text-plum-600">
+            {section.text.map((paragraph, i) => <p key={paragraph}><T en={section.en[i]}>{paragraph}</T></p>)}
+          </div>
+        </>
+      )}
+      {guides.length > 0 && (
+        <>
+          <h2 className="mt-4 font-heading text-base font-bold text-plum-800"><T en="Helpful guides">কাজের গাইড</T></h2>
+          <ul className="mt-2 space-y-1 text-sm">
+            {guides.map((guide) => (
+              <li key={guide.slug}>
+                <Link href={`/guide/${guide.slug}/`} className="inline-block py-1 font-bold text-coral-700 underline underline-offset-2 hover:text-coral-600">
+                  <T en={guide.enTitle}>{guide.title}</T>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }

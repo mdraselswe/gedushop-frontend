@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { alternatesFor } from "@/lib/localePath";
 import JsonLd from "@/components/JsonLd";
-import { categoryLabel } from "@/lib/categoryLabels";
+import { categoryHeading, categoryLabel } from "@/lib/categoryLabels";
 import { createElement } from "react";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -89,7 +89,7 @@ export default async function PagedCategoryPage({ params }: Props) {
         </span>
         <div className="relative min-w-0">
           <h1 className="font-heading text-2xl font-bold leading-tight md:text-3xl">
-            <T en={`${category.name}, page ${page}`}>{`${categoryLabel(category)}, পৃষ্ঠা ${page}`}</T>
+            <T en={`${categoryHeading(category.slug)?.en ?? category.name}, page ${page}`}>{`${categoryHeading(category.slug)?.bn ?? categoryLabel(category)}, পৃষ্ঠা ${page}`}</T>
           </h1>
           <p className="mt-1 text-sm text-plum-700"><T en={`More ${category.name.toLowerCase()} from GeduShop`}>{`GeduShop-এর আরও ${categoryLabel(category)}`}</T></p>
         </div>
