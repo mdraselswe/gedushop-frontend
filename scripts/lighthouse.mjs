@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 const RUNS = Number(process.argv[2] ?? 3);
 const OUT = resolve(process.argv[3] ?? "test-results/lighthouse");
 const PORT = 4190;
-const PAGES = { home: "", shop: "shop/", category: "category/toys/", checkout: "checkout/" };
+const PAGES = { home: "", shop: "shop/", category: "category/toys/", checkout: "checkout/", "home-en": "en/", "shop-en": "en/shop/" };
 const median = (values) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
 
 mkdirSync(OUT, { recursive: true });

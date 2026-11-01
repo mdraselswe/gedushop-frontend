@@ -169,3 +169,18 @@ Lighthouse mobile, `npm run lh`, local static server against the live shop, loca
 | Checkout | 80 / 81 / 84 | 100 | 66 | 1.6s | 4.0s | 267ms | 0.000 |
 
 The target of 90 for performance is still not met. What holds it back is main-thread work under simulated CPU throttling: React and the router are about 130 KB gzipped, and shop and category also wait on product images from WordPress. English pages were not measured separately.
+
+## After trimming card images, Nov 1 2026
+
+Same setup. English pages measured for the first time:
+
+| Page | Perf (3 runs) | A11y | SEO | FCP | LCP | TBT | CLS | KiB |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Home | 71 / 79 / 77 | 100 | 100 | 1.7s | 4.5s | 226ms | 0.000 | 599 |
+| Shop | 68 / 73 / 71 | 100 | 100 | 1.6s | 4.4s | 431ms | 0.000 | 706 |
+| Category | 73 / 77 / 79 | 100 | 100 | 1.6s | 4.1s | 269ms | 0.000 | 695 |
+| Checkout | 80 / 82 / 80 | 100 | 66 | 1.6s | 4.1s | 275ms | 0.000 | 385 |
+| Home, English | 77 / 78 / 74 | 100 | 100 | 2.0s | 4.1s | 266ms | 0.000 | 598 |
+| Shop, English | 72 / 71 / 71 | 100 | 100 | 2.0s | 4.4s | 364ms | 0.000 | 705 |
+
+The target of 90 is still not met. These are local numbers; measure the live site after deploying.

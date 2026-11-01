@@ -272,23 +272,24 @@ body {
 }
 
 /* Product card hover: a thin rainbow ring that fades in. Masked so only the ring
-   paints, and a pseudo-element so nothing shifts or repaints when it appears. */
-.card-glow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  padding: 2px;
-  border-radius: inherit;
-  background: linear-gradient(120deg, var(--color-sky-300), var(--color-mint-300), var(--color-sun-300), var(--color-bubble-300), var(--color-sky-300));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 250ms var(--ease-settle);
-}
+   paints, and a pseudo-element so nothing shifts or repaints when it appears. Touch
+   screens have no hover, so they skip it and the layer it costs on every card. */
 @media (hover: hover) {
+  .card-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(120deg, var(--color-sky-300), var(--color-mint-300), var(--color-sun-300), var(--color-bubble-300), var(--color-sky-300));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms var(--ease-settle);
+  }
   .card-glow:hover::after {
     opacity: 1;
   }

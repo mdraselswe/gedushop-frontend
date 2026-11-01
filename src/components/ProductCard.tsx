@@ -44,12 +44,14 @@ const ProductCard = memo(function ProductCard({ product, priority = false }: { p
         <div className="relative aspect-square overflow-hidden bg-plum-50">
           {image ? (
             // Plain <img> + WP srcset: static export can't run the Next optimizer,
-            // so this lets the browser fetch a sized WebP instead of the full image.
+            // so this lets the browser fetch a sized WebP instead of the full image. 40vw is
+            // under the true width on purpose: cheap phones take the 300px file, sharp
+            // screens still take 600px.
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={image.thumbnail || image.src}
               srcSet={image.srcset}
-              sizes={image.srcset ? "(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw" : undefined}
+              sizes={image.srcset ? "(max-width: 768px) 40vw, (max-width: 1200px) 33vw, 20vw" : undefined}
               alt={image.alt || product.name}
               loading={priority ? "eager" : "lazy"}
               fetchPriority={priority ? "high" : "auto"}
