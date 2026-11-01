@@ -8,6 +8,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, Clock, ImageOff, Loader2, X } from "lucide-react";
 import type { StoreProduct } from "@/lib/types";
+import { banglaName } from "@/lib/ages";
 import { decodeEntities } from "@/lib/decode";
 import { formatPrice } from "@/lib/format";
 import { fetchProductCollection } from "@/lib/productSearch";
@@ -217,7 +218,7 @@ function SearchBarInner() {
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="line-clamp-1 text-sm font-semibold text-plum-800">{decodeEntities(p.name)}</span>
+                  <span className="line-clamp-1 text-sm font-semibold text-plum-800"><T en={decodeEntities(p.name)}>{decodeEntities(banglaName(p))}</T></span>
                   <span className="text-xs font-extrabold text-plum-500">
                     {formatPrice(p.prices.price, p.prices)}
                   </span>

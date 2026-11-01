@@ -11,6 +11,7 @@ import { fetchLiveProduct } from "@/lib/liveProduct";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 import AddToCartButton from "./AddToCartButton";
 import ProductGallery from "./ProductGallery";
+import { banglaName } from "@/lib/ages";
 import { T, useT } from "@/lib/i18n";
 
 /** The quick view modal, loaded on first open so catalog pages skip the gallery code. */
@@ -63,7 +64,7 @@ export default function QuickViewDialog({ card, onClose }: { card: StoreProduct;
       }`}
       role="dialog"
       aria-modal="true"
-      aria-label={product.name}
+      aria-label={t(banglaName(product), product.name)}
       // Portals bubble events through the REACT tree, so without this every
       // click inside the modal still reaches the card's <Link> and navigates.
       onClick={(e) => e.stopPropagation()}
@@ -90,7 +91,7 @@ export default function QuickViewDialog({ card, onClose }: { card: StoreProduct;
 
           <div className="flex min-w-0 flex-col p-5 sm:p-6">
             <h2 className="line-clamp-3 pr-9 font-heading text-base font-semibold leading-snug text-plum-800 sm:text-lg">
-              {product.name}
+              <T en={product.name}>{banglaName(product)}</T>
             </h2>
 
             <div className="mt-2 flex items-baseline gap-2">

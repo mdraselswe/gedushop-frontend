@@ -67,6 +67,22 @@ for (const path of ["", "shop", "category/toys", `product/${productSlug}`, "faq"
   });
 }
 
+test("age pages exist in both languages", () => {
+  assert.match(html("age/1-3-years"), /<h1[^>]*>১-৩ বছরের বাচ্চার খেলনা ও জিনিস</);
+  assert.ok(html(join("en", "age/1-3-years")).includes('<html lang="en"'));
+  assert.ok(html("category/toys").includes('href="/age/1-3-years/"'));
+  assert.ok(html("age/3-6-years").includes('href="/age/3-6-years/page/2/"'), "pager links on");
+  assert.equal(canonical(html("age/3-6-years/page/2")), `${SITE}/age/3-6-years/page/2/`);
+  assert.ok(html(join("en", "age/3-6-years/page/2")).includes('<html lang="en"'));
+  assert.ok(readFileSync("out/sitemap.xml", "utf8").includes(`<loc>${SITE}/age/3-6-years/page/2/</loc>`));
+});
+
+test("the organization names its social profiles", () => {
+  for (const profile of ["facebook.com/gedushop", "instagram.com/gedushop", "youtube.com/@GeduShop", "tiktok.com/@gedushop"]) {
+    assert.ok(html("").includes(profile), profile);
+  }
+});
+
 test("search-worded headings and the brand are in the HTML", () => {
   assert.match(html("category/toys"), /<h1[^>]*>বাচ্চাদের খেলনা</);
   assert.match(html(join("en", "category/toys")), /<h1[^>]*>Kids &amp; Baby Toys</);

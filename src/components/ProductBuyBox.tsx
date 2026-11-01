@@ -56,10 +56,11 @@ export default function ProductBuyBox({ product: initial }: { product: StoreProd
     addRecent({
       slug: initial.slug,
       name: initial.name,
+      nameBn: initial.extensions?.gedushop_catalog?.name_bn,
       image: initial.images[0]?.thumbnail || initial.images[0]?.src,
       price: formatPrice(initial.prices.price, initial.prices),
     });
-  }, [initial.id, initial.name, initial.prices, initial.slug, initial.images]);
+  }, [initial.id, initial.name, initial.extensions?.gedushop_catalog?.name_bn, initial.prices, initial.slug, initial.images]);
 
   useEffect(() => {
     let cancelled = false;

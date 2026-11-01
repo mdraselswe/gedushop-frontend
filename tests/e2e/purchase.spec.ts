@@ -300,7 +300,7 @@ test("gift finder ends on a filtered category", async ({ page }) => {
   await page.getByRole("button", { name: "১-৩ বছর" }).click();
   await page.getByRole("button", { name: "খেলনা" }).click();
   await page.getByRole("link", { name: "৫০০ টাকার মধ্যে" }).click();
-  await expect(page).toHaveURL(/\/category\/toys\/?\?max_price=500/);
+  await expect(page).toHaveURL(/\/category\/toys\/?\?age=1-3-years&max_price=500/);
 });
 
 test("scratch card stays hidden without the plugin and reveals a code with it", async ({ page }) => {
@@ -404,6 +404,32 @@ test("a tapped link shows the skeleton straight away", async ({ page, isMobile }
   await page.goto("/");
   await page.locator("aside a[href^='/category/']").first().click();
   await expect(page.locator("main .animate-pulse").first()).toBeVisible({ timeout: 500 });
+});
+
+test("a product's Bangla name shows on Bangla pages and its English name on /en", async ({ page }) => {
+  await mockShop(page);
+  const prices = { price: "50000", regular_price: "50000", sale_price: "50000", currency_code: "BDT", currency_minor_unit: 2, currency_symbol: "৳", currency_prefix: "৳", currency_suffix: "" };
+  const product = {
+    id: 999001,
+    name: "English Test Name",
+    slug: "english-test-name",
+    type: "simple",
+    prices,
+    images: [],
+    categories: [],
+    is_in_stock: true,
+    is_purchasable: true,
+    average_rating: "0",
+    review_count: 0,
+    extensions: { gedushop_catalog: { name_bn: "বাংলা নাম পরীক্ষা" } },
+  };
+  await page.route("**/wp/wc/store/v1/products?*", (route) => route.fulfill({ json: [product], headers: { "x-wp-total": "1", "x-wp-totalpages": "1" } }));
+  await page.goto("/shop/");
+  await expect(page.getByText("বাংলা নাম পরীক্ষা").first()).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText("English Test Name")).toHaveCount(0);
+  await page.goto("/en/shop/");
+  await expect(page.getByText("English Test Name").first()).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText("বাংলা নাম পরীক্ষা")).toHaveCount(0);
 });
 
 test("English pages link within English and ship their own language in the HTML", async ({ browser }) => {

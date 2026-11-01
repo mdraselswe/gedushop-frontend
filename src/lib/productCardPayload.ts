@@ -35,14 +35,17 @@ export function productCardPayload(product: StoreProduct): StoreProduct {
     review_count: product.review_count,
     // Only swatch colors read these, and only variation attributes get swatches.
     attributes: product.attributes?.filter((a) => a.has_variations),
-    extensions: gedushop
-      ? {
-          gedushop: {
-            free_shipping: gedushop.free_shipping,
-            attribute_colors: gedushop.attribute_colors,
-          },
-        }
-      : undefined,
+    extensions: {
+      gedushop_catalog: { name_bn: product.extensions?.gedushop_catalog?.name_bn },
+      ...(gedushop
+        ? {
+            gedushop: {
+              free_shipping: gedushop.free_shipping,
+              attribute_colors: gedushop.attribute_colors,
+            },
+          }
+        : {}),
+    },
   };
 }
 

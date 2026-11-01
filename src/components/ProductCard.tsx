@@ -8,6 +8,7 @@ import QuickView from "./QuickView";
 import Stars from "./Stars";
 import WishlistButton from "./WishlistButton";
 import { productCardPayload } from "@/lib/productCardPayload";
+import { banglaName } from "@/lib/ages";
 import { T } from "@/lib/i18n";
 
 // Memo: the grid re-renders on every cart and filter change, and the props rarely differ.
@@ -83,7 +84,7 @@ const ProductCard = memo(function ProductCard({ product, priority = false }: { p
 
         <div className="flex flex-1 flex-col px-3 pt-2.5 sm:px-4 sm:pt-3.5">
           <h3 className="line-clamp-2 min-h-[2.75em] text-sm font-medium leading-snug text-plum-800">
-            {product.name}
+            <T en={product.name}>{banglaName(product)}</T>
           </h3>
           {/* fixed-height rating slot so every card lines up whether rated or not */}
           <div className="mt-1.5 flex h-4 items-center gap-1">

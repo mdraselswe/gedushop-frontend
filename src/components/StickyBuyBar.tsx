@@ -5,6 +5,7 @@ import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/format";
 import type { StoreProduct } from "@/lib/types";
+import { banglaName } from "@/lib/ages";
 import { T } from "@/lib/i18n";
 
 /**
@@ -39,7 +40,7 @@ export default function StickyBuyBar({ product }: { product: StoreProduct }) {
     >
       <div className="flex items-center gap-3">
         <div className="min-w-0">
-          <div className="truncate text-xs font-bold text-plum-500">{product.name}</div>
+          <div className="truncate text-xs font-bold text-plum-500"><T en={product.name}>{banglaName(product)}</T></div>
           <div className="text-lg font-extrabold leading-tight text-plum-700 tabular-nums">
             {formatPrice(product.prices.price, product.prices)}
           </div>

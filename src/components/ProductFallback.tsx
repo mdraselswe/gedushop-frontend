@@ -1,5 +1,6 @@
 "use client";
 
+import { banglaName } from "@/lib/ages";
 import { useEffect, useState } from "react";
 import Link from "@/components/Link";
 import { Loader2 } from "lucide-react";
@@ -70,7 +71,7 @@ export default function ProductFallback({ onMiss }: { onMiss: () => void }) {
         items={[
           { label: <T en="Home">হোম</T>, href: "/" },
           { label: <T en="Shop">শপ</T>, href: "/shop" },
-          { label: product.name },
+          { label: <T en={product.name}>{banglaName(product)}</T> },
         ]}
       />
 
@@ -86,7 +87,7 @@ export default function ProductFallback({ onMiss }: { onMiss: () => void }) {
 
         <div className="space-y-4">
           <h1 className="font-heading text-xl font-bold text-plum-800 md:text-2xl">
-            {product.name}
+            <T en={product.name}>{banglaName(product)}</T>
           </h1>
 
           <ProductBuyBox product={product} />

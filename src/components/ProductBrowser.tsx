@@ -5,6 +5,7 @@ import Link from "@/components/Link";
 import { ChevronDown, SlidersHorizontal, X, Check, ArrowDownUp } from "lucide-react";
 import ProductGrid from "@/components/ProductGrid";
 import ProductGridSkeleton from "@/components/ProductGridSkeleton";
+import { AGE_GROUPS, ageGroup } from "@/lib/ages";
 import { apiFetch, GEDU_API, STORE_API } from "@/lib/api";
 import { decodeEntities } from "@/lib/decode";
 import { runWhenIdle } from "@/lib/idle";
@@ -104,7 +105,7 @@ export default function ProductBrowser({
 
   // Shop page has no fixed category → load the list for the category picker.
   const [catList, setCatList] = useState<StoreCategory[]>(categories);
-  const [ageOptions, setAgeOptions] = useState<Record<string, string>>({});
+  const [ageSlugs, setAgeSlugs] = useState<string[]>([]);
   // Both lists only serve the filter panel and its chips, so they wait until one shows.
   const filtersInUse = filterOpen || Boolean(cat) || Boolean(age);
   useEffect(() => {
@@ -123,7 +124,7 @@ export default function ProductBrowser({
     ageOptionsRequested.current = true;
     apiFetch(`${GEDU_API}/product-filter-options`, undefined, 2)
       .then((response) => (response.ok ? response.json() : null))
-      .then((data: { ages?: Record<string, string> } | null) => setAgeOptions(data?.ages ?? {}))
+      .then((data: { ages?: Record<string, string> } | null) => setAgeSlugs(Object.keys(data?.ages ?? {})))
       .catch(() => {
         // Age filters stay hidden until the catalogue and plugin expose them.
       });
@@ -370,7 +371,7 @@ export default function ProductBrowser({
           {inStockOnly && <Chip label={t("স্টকে আছে", "In stock")} onRemove={() => { setInStockOnly(false); resetPage(); }} />}
           {freeShipping && <Chip label={t("ফ্রি ডেলিভারি", "Free delivery")} onRemove={() => { setFreeShipping(false); resetPage(); }} />}
           {minRating && <Chip label={t(`${minRating}★ বা তার বেশি`, `${minRating}★ & above`)} onRemove={() => { setMinRating(""); resetPage(); }} />}
-          {age && <Chip label={t(`বয়স: ${ageOptions[age] ?? age}`, `Age: ${ageOptions[age] ?? age}`)} onRemove={() => { setAge(""); resetPage(); }} />}
+          {age && <Chip label={t(`বয়স: ${ageGroup(age)?.label ?? age}`, `Age: ${ageGroup(age)?.en ?? age}`)} onRemove={() => { setAge(""); resetPage(); }} />}
           <button onClick={clearAll} className="text-xs font-bold text-plum-400 underline hover:text-coral-500">
             <T en="Clear all">সব মুছুন</T>
           </button>
@@ -493,12 +494,12 @@ active={active} onClick={() => { setMinPrice(p.min); setMaxPrice(p.max); resetPa
                 </div>
               </Section>
 
-              {Object.keys(ageOptions).length > 0 && (
+              {ageSlugs.length > 0 && (
                 <Section title={t("বয়স", "Recommended age")}>
                   <div className="flex flex-wrap gap-2">
-                    {Object.entries(ageOptions).map(([key, label]) => (
-                      <PillToggle key={key} active={age === key} onClick={() => { setAge(age === key ? "" : key); resetPage(); }}>
-                        {label}
+                    {AGE_GROUPS.filter((group) => ageSlugs.includes(group.slug)).map((group) => (
+                      <PillToggle key={group.slug} active={age === group.slug} onClick={() => { setAge(age === group.slug ? "" : group.slug); resetPage(); }}>
+                        {t(group.label, group.en)}
                       </PillToggle>
                     ))}
                   </div>

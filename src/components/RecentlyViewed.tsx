@@ -91,7 +91,7 @@ export default function RecentlyViewed({ excludeSlug, title: titleProp }: { excl
             </div>
             <div className="p-2.5">
               <p className="line-clamp-2 min-h-[2.5em] text-xs font-semibold leading-snug text-plum-800 transition-colors duration-200 group-hover:text-coral-600">
-                {decodeEntities(p.name)}
+                {t(decodeEntities(p.nameBn || p.name), decodeEntities(p.name))}
               </p>
               <p className="mt-1 text-sm font-extrabold text-plum-700 tabular-nums">{p.price}</p>
             </div>

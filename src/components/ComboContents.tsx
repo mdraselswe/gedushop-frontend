@@ -21,7 +21,7 @@ import { T } from "@/lib/i18n";
  * price at the top of the page and the old price, old saving and old contents
  * in this box — a shopper being quoted two different prices for one thing.
  */
-export default function ComboContents({ product: initial }: { product: StoreProduct }) {
+export default function ComboContents({ product: initial, banglaNames = {} }: { product: StoreProduct; banglaNames?: Record<number, string> }) {
   const product = useLiveProduct(initial);
   const combo = product.extensions?.gedushop?.combo;
   const prices = product.prices;
@@ -80,7 +80,7 @@ export default function ComboContents({ product: initial }: { product: StoreProd
                 href={`/product/${item.slug}`}
                 className="line-clamp-2 text-sm font-semibold leading-snug text-plum-800 hover:text-coral-600"
               >
-                {item.name}
+                <T en={item.name}>{banglaNames[item.id] ?? item.name}</T>
               </Link>
               <p className="mt-0.5 text-xs font-bold text-plum-400">
                 {formatPrice(String(item.price), prices)} each

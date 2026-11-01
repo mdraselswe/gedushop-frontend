@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { AGE_GROUPS, agePageCount, productsForAge } from "@/lib/ages";
 import { GUIDES } from "@/lib/guides";
 import { localizePath } from "@/lib/localePath";
 import { getAllProducts, getCategories } from "@/lib/wp";
@@ -72,7 +73,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: p.images?.[0]?.src ? [p.images[0].src] : undefined,
   }));
 
-  const all: MetadataRoute.Sitemap = [...staticRoutes, ...paginatedShopRoutes, ...categoryRoutes, ...paginatedCategoryRoutes, ...productRoutes];
+  const ageRoutes: MetadataRoute.Sitemap = AGE_GROUPS.filter(({ slug }) => productsForAge(products, slug).length > 0).map(({ slug }) => ({
+    url: `${SITE}/age/${slug}/`,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  const paginatedAgeRoutes: MetadataRoute.Sitemap = AGE_GROUPS.flatMap(({ slug }) =>
+    Array.from({ length: agePageCount(productsForAge(products, slug).length) - 1 }, (_, index) => ({
+      url: `${SITE}/age/${slug}/page/${index + 2}/`,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+    })),
+  );
+
+  const all: MetadataRoute.Sitemap = [...staticRoutes, ...ageRoutes, ...paginatedAgeRoutes, ...paginatedShopRoutes, ...categoryRoutes, ...paginatedCategoryRoutes, ...productRoutes];
   // Each page exists in both languages, and each URL names the other as its alternate.
   return all.flatMap((entry) => {
     const path = entry.url.slice(SITE.length);

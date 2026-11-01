@@ -7,6 +7,7 @@ import type { StoreProduct } from "@/lib/types";
 import { comboSaving } from "@/lib/wp";
 import { formatPrice } from "@/lib/format";
 import { fetchLiveProduct } from "@/lib/liveProduct";
+import { banglaName } from "@/lib/ages";
 import { T } from "@/lib/i18n";
 
 /**
@@ -85,7 +86,7 @@ export default function ComboCrossSell({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="line-clamp-2 block text-sm font-semibold leading-snug text-plum-800">
-                    {combo.name}
+                    <T en={combo.name}>{banglaName(combo)}</T>
                   </span>
                   <span className="mt-0.5 block text-xs font-extrabold text-emerald-700">
                     Save {formatPrice(String(saving), currency)}

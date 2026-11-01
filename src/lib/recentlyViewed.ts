@@ -1,6 +1,7 @@
 export interface RecentItem {
   slug: string;
   name: string;
+  nameBn?: string; // absent on items stored before Bangla names existed
   image?: string;
   price: string; // already formatted, so the widget needs no prices object
 }

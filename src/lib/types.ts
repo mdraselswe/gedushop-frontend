@@ -42,6 +42,11 @@ export interface StoreProduct {
   attributes?: StoreAttribute[];
   variations?: StoreVariationRef[];
   extensions?: {
+    /** Written on the product in WordPress; absent until the gedushop-catalog plugin has them. */
+    gedushop_catalog?: {
+      name_bn?: string;
+      ages?: string[];
+    };
     gedushop?: {
       video?: string;
       /** Swatch hex by taxonomy then term slug, e.g. { pa_color: { blue: "#1e73be" } } */
@@ -140,6 +145,7 @@ export interface CartItem {
   prices: StorePrices;
   totals: CartItemTotals;
   extensions?: {
+    gedushop_catalog?: { name_bn?: string };
     gedushop?: {
       /** This basket line ships free on its own — combo or plain product alike. */
       free_shipping: boolean;

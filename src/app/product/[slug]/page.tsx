@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { alternatesFor } from "@/lib/localePath";
 import JsonLd from "@/components/JsonLd";
+import { banglaName, productTitle } from "@/lib/ages";
 import { categoryLabel } from "@/lib/categoryLabels";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
@@ -59,14 +60,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const homeCategory = primaryCategory(product);
   const snippet = product.short_description.replace(/<[^>]+>/g, "").trim();
   const description = (
-    `${product.name} অনলাইনে কিনুন ৳${priceNum} টাকায়। ` +
+    `${banglaName(product)} অনলাইনে কিনুন ৳${priceNum} টাকায়। ` +
     (snippet ? snippet.slice(0, 80).trim() + " — " : "") +
     `Buy online in Bangladesh from GeduShop. Cash on delivery all over BD.`
   ).slice(0, 180);
-  const title = `${product.name} — Price in Bangladesh`;
+  const bangla = banglaName(product);
+  const title = productTitle(product);
   const image = product.images[0]?.src;
   const keywords = [
     product.name,
+    bangla,
     ...(homeCategory ? [homeCategory.name, `${homeCategory.name} bd`] : []),
     "বাচ্চাদের খেলনা",
     "babuder khelna",
@@ -187,7 +190,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-3 sm:px-4 lg:px-3 pt-3 sm:pt-4 lg:pt-3">
-      <JsonLd data={jsonLd} />
+      <JsonLd data={{ ...jsonLd, name: banglaName(product), alternateName: product.name }} en={jsonLd} />
       <JsonLd data={breadcrumbLd} />
       <Breadcrumbs
         items={[
@@ -196,7 +199,7 @@ export default async function ProductPage({ params }: Props) {
           ...(homeCategory
             ? [{ label: <T en={homeCategory.name}>{categoryLabel(homeCategory)}</T>, href: `/category/${homeCategory.slug}` }]
             : []),
-          { label: product.name },
+          { label: <T en={product.name}>{banglaName(product)}</T> },
         ]}
       />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-7">
@@ -211,7 +214,7 @@ export default async function ProductPage({ params }: Props) {
 
         <div className="fancy-surface-strong flex min-w-0 flex-col rounded-2xl p-5 md:p-7">
           <h1 className="font-heading text-2xl font-semibold leading-tight text-plum-800 md:text-3xl">
-            {product.name}
+            <T en={product.name}>{banglaName(product)}</T>
           </h1>
 
           <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -254,7 +257,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </div>
 
-      {combo && <ComboContents product={product} />}
+      {combo && <ComboContents product={product} banglaNames={Object.fromEntries((await getAllProducts()).filter((p) => combo.items.some((item) => item.id === p.id)).map((p) => [p.id, banglaName(p)]))} />}
 
       {product.description && (
         <section className="fancy-surface mt-8 rounded-[2rem] p-6 md:p-8">

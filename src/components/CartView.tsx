@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "@/components/Link";
 import { useCart } from "@/context/CartContext";
+import { banglaName } from "@/lib/ages";
 import { decodeEntities } from "@/lib/decode";
 import { formatPrice } from "@/lib/format";
 import { cartItemsTotal } from "@/lib/cart-total";
@@ -67,7 +68,7 @@ export default function CartView() {
                 href={slug ? `/product/${slug}` : "#"}
                 className="line-clamp-2 text-sm font-semibold text-plum-800 transition-colors hover:text-coral-500"
               >
-                {decodeEntities(item.name)}
+                <T en={decodeEntities(item.name)}>{decodeEntities(banglaName(item))}</T>
               </Link>
               {item.variation && item.variation.length > 0 && (
                 <p className="mt-0.5 text-xs font-semibold text-plum-400">

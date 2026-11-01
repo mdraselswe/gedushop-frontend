@@ -38,7 +38,12 @@ export default function SiteJsonLd() {
         "@type": "MerchantReturnPolicy",
         merchantReturnLink: `${SITE}/return-policy/`,
       },
-      sameAs: ["https://facebook.com/gedushop"],
+      sameAs: [
+        "https://facebook.com/gedushop",
+        "https://www.instagram.com/gedushop",
+        "https://www.youtube.com/@GeduShop",
+        "https://www.tiktok.com/@gedushop",
+      ],
     },
     {
       "@context": "https://schema.org",

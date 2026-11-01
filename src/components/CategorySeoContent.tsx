@@ -1,4 +1,5 @@
 import Link from "@/components/Link";
+import { AGE_GROUPS } from "@/lib/ages";
 import { guidesForCategory } from "@/lib/guides";
 import { T } from "@/lib/i18n";
 
@@ -152,6 +153,20 @@ export default function CategorySeoContent({ slug }: { slug: string }) {
           <div className="mt-2 space-y-2 text-sm leading-relaxed text-plum-600">
             {section.text.map((paragraph, i) => <p key={paragraph}><T en={section.en[i]}>{paragraph}</T></p>)}
           </div>
+        </>
+      )}
+      {slug === "toys" && (
+        <>
+          <h2 className="mt-4 font-heading text-base font-bold text-plum-800"><T en="Shop by age">বয়স অনুযায়ী দেখুন</T></h2>
+          <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+            {AGE_GROUPS.map((group) => (
+              <li key={group.slug}>
+                <Link href={`/age/${group.slug}/`} className="inline-flex min-h-11 items-center rounded-full bg-coral-50 px-4 font-bold text-coral-700 hover:bg-coral-100">
+                  <T en={group.en}>{group.label}</T>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </>
       )}
       {guides.length > 0 && (

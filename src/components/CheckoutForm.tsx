@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Banknote, Loader2 } from "lucide-react";
 import GeduPicture from "./GeduPicture";
 import { useCart } from "@/context/CartContext";
+import { banglaName } from "@/lib/ages";
 import { decodeEntities } from "@/lib/decode";
 import { formatPrice } from "@/lib/format";
 import { cartItemsTotal } from "@/lib/cart-total";
@@ -607,7 +608,7 @@ export default function CheckoutForm() {
                 </span>
               </div>
               <div className="min-w-0 flex-1">
-                <p className="line-clamp-2 text-sm font-semibold leading-snug text-plum-800">{decodeEntities(item.name)}</p>
+                <p className="line-clamp-2 text-sm font-semibold leading-snug text-plum-800"><T en={decodeEntities(item.name)}>{decodeEntities(banglaName(item))}</T></p>
                 {item.variation && item.variation.length > 0 && (
                   <p className="mt-0.5 text-xs font-semibold text-plum-400">
                     {item.variation.map((v) => `${v.attribute}: ${v.value}`).join(" · ")}

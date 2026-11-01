@@ -5,17 +5,20 @@ import Link from "@/components/Link";
 import GeduPicture from "./GeduPicture";
 import { useT } from "@/lib/i18n";
 
+const BABY_PICKS = [["খাওয়ানোর জিনিস", "feeding-nursing", "Feeding items"], ["জামাকাপড়", "baby-clothing", "Clothes"], ["প্রথম খেলনা", "toys", "First toys"]] as const;
+
 const AGES = [
-  { label: "০-১ বছর", en: "0-1 years", picks: [["খাওয়ানোর জিনিস", "feeding-nursing", "Feeding items"], ["জামাকাপড়", "baby-clothing", "Clothes"], ["প্রথম খেলনা", "toys", "First toys"]] },
-  { label: "১-৩ বছর", en: "1-3 years", picks: [["খেলনা", "toys", "Toys"], ["জামাকাপড়", "baby-clothing", "Clothes"], ["শেখার জিনিস", "education", "Learning items"]] },
-  { label: "৩-৬ বছর", en: "3-6 years", picks: [["শেখার জিনিস", "education", "Learning items"], ["খেলনা", "toys", "Toys"], ["কম্বো উপহার", "combo-offers", "Combo gifts"]] },
-  { label: "৬ বছরের বেশি", en: "Over 6 years", picks: [["স্কুলের জিনিস", "school-stationery-supplies", "School items"], ["শেখার জিনিস", "education", "Learning items"], ["কম্বো উপহার", "combo-offers", "Combo gifts"]] },
+  { label: "০-৬ মাস", en: "0-6 months", age: "0-6-months", picks: BABY_PICKS },
+  { label: "৬-১২ মাস", en: "6-12 months", age: "6-12-months", picks: BABY_PICKS },
+  { label: "১-৩ বছর", en: "1-3 years", age: "1-3-years", picks: [["খেলনা", "toys", "Toys"], ["জামাকাপড়", "baby-clothing", "Clothes"], ["শেখার জিনিস", "education", "Learning items"]] },
+  { label: "৩-৬ বছর", en: "3-6 years", age: "3-6-years", picks: [["শেখার জিনিস", "education", "Learning items"], ["খেলনা", "toys", "Toys"], ["কম্বো উপহার", "combo-offers", "Combo gifts"]] },
+  { label: "৬ বছরের বেশি", en: "Over 6 years", age: "6-plus", picks: [["স্কুলের জিনিস", "school-stationery-supplies", "School items"], ["শেখার জিনিস", "education", "Learning items"], ["কম্বো উপহার", "combo-offers", "Combo gifts"]] },
 ] as const;
 
 const BUDGETS = [
-  { label: "৫০০ টাকার মধ্যে", en: "Under ৳500", query: "?max_price=500" },
-  { label: "১,০০০ টাকার মধ্যে", en: "Under ৳1,000", query: "?max_price=1000" },
-  { label: "২,০০০ টাকার মধ্যে", en: "Under ৳2,000", query: "?max_price=2000" },
+  { label: "৫০০ টাকার মধ্যে", en: "Under ৳500", query: "&max_price=500" },
+  { label: "১,০০০ টাকার মধ্যে", en: "Under ৳1,000", query: "&max_price=1000" },
+  { label: "২,০০০ টাকার মধ্যে", en: "Under ৳2,000", query: "&max_price=2000" },
   { label: "যেকোনো দাম", en: "Any price", query: "" },
 ];
 
@@ -44,7 +47,7 @@ export default function GiftFinder() {
           <button key={value} onClick={() => setSlug(value)} className={STEP_CLASS}>{t(label, en)}</button>
         ))}
         {slug !== null && BUDGETS.map((b) => (
-          <Link key={b.label} href={`/category/${slug}/${b.query}`} className={STEP_CLASS}>{t(b.label, b.en)}</Link>
+          <Link key={b.label} href={`/category/${slug}/?age=${AGES[age!].age}${b.query}`} className={STEP_CLASS}>{t(b.label, b.en)}</Link>
         ))}
       </div>
 
