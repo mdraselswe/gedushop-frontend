@@ -412,7 +412,16 @@ test("buttons on a product card leave the page in place", async ({ page }) => {
   expect(new URL(page.url()).pathname).toBe("/en/shop/");
 });
 
-test("a phone's category shelf follows the page language", async ({ page, isMobile }) => {
+test("the 404 page's language switch leads to a real page", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/404.html");
+  const link = page.getByRole("link", { name: "View in English" });
+  await expect(link).toHaveAttribute("href", /^\/en\/?(404\/?)?$/);
+  await link.click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("a phone's category shelf follows the page language",async ({ page, isMobile }) => {
   test.skip(!isMobile, "the shelf is for phones");
   await mockShop(page);
   await page.goto("/");

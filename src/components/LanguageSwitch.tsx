@@ -13,7 +13,9 @@ export default function LanguageSwitch() {
   const lang = useLang();
   const router = useRouter();
   const other = lang === "en" ? "bn" : "en";
-  const href = localizePath(usePathname(), other);
+  const pathname = usePathname();
+  // The prerendered 404 page reports an internal route that has no other-language page.
+  const href = localizePath(pathname.includes("_not-found") ? "/" : pathname, other);
   return (
     <NextLink
       href={href}
