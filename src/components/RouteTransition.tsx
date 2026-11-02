@@ -29,8 +29,9 @@ export default function RouteTransition({ children }: { children: React.ReactNod
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = (e.target as Element).closest?.("a");
-      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+      // A button inside a link (wishlist or quick view on a product card) stays on this page.
+      const link = (e.target as Element).closest?.("a, button");
+      if (!(link instanceof HTMLAnchorElement) || link.target === "_blank" || link.hasAttribute("download")) return;
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
       setPending({ from: window.location.pathname, to: url.pathname });

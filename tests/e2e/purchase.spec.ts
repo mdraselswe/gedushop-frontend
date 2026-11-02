@@ -396,7 +396,23 @@ test("the sidebar and menu are in the HTML before any script runs", async ({ bro
   await context.close();
 });
 
-test("a tapped link shows the skeleton straight away", async ({ page, isMobile }) => {
+test("buttons on a product card leave the page in place", async ({ page }) => {
+  await mockShop(page);
+  await useEnglish(page);
+  await page.goto("/shop/");
+  const skeleton = page.locator("main .animate-pulse");
+  const card = page.locator("article.product-card").first();
+  await card.scrollIntoViewIfNeeded();
+  await card.hover();
+  await card.getByRole("button", { name: "Add to wishlist" }).click();
+  await card.getByRole("button", { name: /^Quick view:/ }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(skeleton).toHaveCount(0);
+  await expect(page.locator("article.product-card").first()).toBeAttached();
+  expect(new URL(page.url()).pathname).toBe("/en/shop/");
+});
+
+test("a tapped link shows the skeleton straight away",async ({ page, isMobile }) => {
   test.skip(isMobile, "the sidebar is desktop only");
   await mockShop(page);
   await page.route(/\.txt/, async (route) => {
