@@ -37,18 +37,18 @@ export default function ComboContents({ product: initial, banglaNames = {} }: { 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-plum-800">
           <PackageCheck className="size-5 text-coral-500" strokeWidth={2.25} />
-          What&rsquo;s in this combo
+          <T en="What's in this combo">এই কম্বোতে যা আছে</T>
         </h2>
         {/* Singular matters here now that a set can be one product taken
             twice — a buy-one-get-one would have read "1 products". */}
         <span className="text-xs font-bold text-plum-400">
-          {combo.items.length} {combo.items.length === 1 ? "product" : "products"}
+          <T en={`${combo.items.length} ${combo.items.length === 1 ? "product" : "products"}`}>{`${combo.items.length}টি পণ্য`}</T>
         </span>
       </div>
 
       {combo.flexible_variants && (
         <p className="mt-3 rounded-xl bg-plum-50 px-3 py-2 text-sm text-plum-700">
-          স্টক অনুযায়ী মিশ্র রং/ভ্যারিয়েন্ট দেওয়া হবে। মোট পণ্যের সংখ্যা একই থাকবে।
+          <T en="Colors or variants are mixed according to stock. The total number of items stays the same.">স্টক অনুযায়ী মিশ্র রং/ভ্যারিয়েন্ট দেওয়া হবে। মোট পণ্যের সংখ্যা একই থাকবে।</T>
         </p>
       )}
       <ul className="mt-4 divide-y divide-plum-100/70">
@@ -83,7 +83,7 @@ export default function ComboContents({ product: initial, banglaNames = {} }: { 
                 <T en={item.name}>{banglaNames[item.id] ?? item.name}</T>
               </Link>
               <p className="mt-0.5 text-xs font-bold text-plum-400">
-                {formatPrice(String(item.price), prices)} each
+                {formatPrice(String(item.price), prices)} <T en="each">প্রতিটি</T>
               </p>
             </div>
             <span className="shrink-0 rounded-full bg-plum-50 px-2.5 py-1 text-xs font-extrabold text-plum-600 tabular-nums">

@@ -1,6 +1,7 @@
 import Link from "@/components/Link";
 import { T } from "@/lib/i18n";
 import { categoryIcon } from "@/lib/categoryIcons";
+import { categoryLabel } from "@/lib/categoryLabels";
 import type { StoreCategory } from "@/lib/types";
 
 const TILES = ["bg-sky-100", "bg-mint-100", "bg-sun-100", "bg-bubble-100"];
@@ -23,7 +24,7 @@ export default function CategoryShelf({ categories }: { categories: StoreCategor
             <span className={`wiggle-target flex size-14 items-center justify-center rounded-2xl ${TILES[i % TILES.length]}`}>
               <Icon className="size-6" strokeWidth={2} />
             </span>
-            {c.name}
+            <T en={c.name}>{categoryLabel(c)}</T>
           </Link>
         );
       })}

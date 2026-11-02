@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HOME_OG_IMAGE } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import AgeProducts from "@/components/AgeProducts";
 import { AGE_GROUPS, ageGroup, productsForAge } from "@/lib/ages";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: group.title,
     description,
     alternates: alternatesFor(`/age/${slug}/`),
-    openGraph: { title: group.title, description, type: "website" },
+    openGraph: { title: group.title, description, type: "website", images: [HOME_OG_IMAGE] },
     // Nothing to offer until products carry age groups, so it stays out of the index till then.
     ...(empty ? { robots: { index: false, follow: true } } : {}),
   };

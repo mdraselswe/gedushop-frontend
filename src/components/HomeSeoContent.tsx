@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি আছে?",
-    a: "হ্যাঁ, আছে। পণ্য হাতে পেয়ে দেখে তারপর দাম দেবেন। ঢাকায় ডেলিভারি চার্জ ৳৮০, ঢাকার বাইরে ৳১২০।",
+    a: "হ্যাঁ, আছে। পণ্য হাতে পেয়ে দেখে তারপর দাম দেবেন। ঢাকায় ডেলিভারি চার্জ ৳80, ঢাকার বাইরে ৳120।",
     qEn: "Is cash on delivery available all over Bangladesh?",
     aEn: "Yes. See the product when it arrives, then pay. Delivery costs ৳80 inside Dhaka and ৳120 outside.",
   },

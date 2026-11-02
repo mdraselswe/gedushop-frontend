@@ -318,6 +318,40 @@ body {
   }
 }
 
+/* WordPress wraps table cells in <pre>, which the details block styles as a box. On a phone
+   two fixed columns squeeze the text, so each row stacks its label above its value. */
+.product-details td pre,
+.product-details th pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+@media (max-width: 639px) {
+  .product-details table,
+  .product-details tbody,
+  .product-details tr,
+  .product-details td,
+  .product-details th {
+    display: block;
+    width: 100%;
+  }
+  .product-details tr {
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--color-plum-100);
+  }
+  .product-details td,
+  .product-details th {
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+  .product-details td:first-child:not(:last-child) {
+    font-weight: 700;
+    color: var(--color-plum-800);
+  }
+}
+
 /* Flat button that gives slightly under a press. */
 .toy-press {
   transition: transform 120ms var(--ease-settle), background-color 150ms;

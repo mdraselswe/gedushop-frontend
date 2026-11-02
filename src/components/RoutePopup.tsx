@@ -5,8 +5,10 @@ import { usePathname } from "@/lib/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { Gift, X } from "lucide-react";
 import { apiFetch, GEDU_API } from "@/lib/api";
+import { CONSENT_CHANGED, readConsent } from "@/lib/consent";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 import { T, useT } from "@/lib/i18n";
+import { moneyDigits } from "@/lib/format";
 
 interface RoutePopupConfig {
   id: string;
@@ -79,6 +81,15 @@ export default function RoutePopup() {
   const [popups, setPopups] = useState<RoutePopupConfig[]>([]);
   const [closedPopup, setClosedPopup] = useState<{ id: string; pathname: string } | null>(null);
   const [readyPopupKey, setReadyPopupKey] = useState<string | null>(null);
+  // One thing at a time: a first-time visitor answers the cookie banner before any offer.
+  const [consentAnswered, setConsentAnswered] = useState(false);
+
+  useEffect(() => {
+    const check = () => setConsentAnswered(readConsent() !== null);
+    check();
+    window.addEventListener(CONSENT_CHANGED, check);
+    return () => window.removeEventListener(CONSENT_CHANGED, check);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -104,12 +115,13 @@ export default function RoutePopup() {
   }, []);
 
   const popup = useMemo(() => {
+    if (!consentAnswered) return undefined;
     return popups.find((item) => {
       if (closedPopup?.id === item.id && closedPopup.pathname === pathname) return false;
       if (isDismissed(item)) return false;
       return item.routes.some((route) => routeMatches(route, pathname));
     });
-  }, [closedPopup, pathname, popups]);
+  }, [closedPopup, consentAnswered, pathname, popups]);
   const popupKey = popup ? `${popup.id}:${pathname}` : null;
   const dialogRef = useDialogFocus<HTMLDivElement>(Boolean(popup && readyPopupKey === popupKey));
 
@@ -183,13 +195,13 @@ export default function RoutePopup() {
           </span>
           <div className="relative max-w-[22rem] rounded-2xl bg-plum-950/28 p-3 ring-1 ring-white/16 backdrop-blur-sm sm:max-w-md sm:p-4">
             <h2 id="route-popup-title" className="font-heading text-2xl font-semibold leading-tight text-white drop-shadow-sm sm:text-3xl">
-              {popup.title}
+              {moneyDigits(popup.title)}
             </h2>
           </div>
         </div>
         <div className="relative -mt-6 rounded-t-2xl bg-white px-5 pb-5 pt-9 sm:rounded-t-[1.35rem] sm:px-7 sm:pb-7 sm:pt-10">
           <p className="whitespace-pre-line text-[15px] font-semibold leading-7 text-plum-700 sm:text-base sm:leading-8">
-            {popup.message}
+            {moneyDigits(popup.message)}
           </p>
           <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <button

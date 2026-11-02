@@ -8,6 +8,11 @@ export function formatPrice(raw: string, prices: Pick<StorePrices, "currency_min
   return `৳${formatted}`;
 }
 
+/** Text typed in WordPress may say ৳১০০; every price on the site is written ৳100. */
+export function moneyDigits(text: string): string {
+  return text.replace(/৳[০-৯,]+/g, (money) => money.replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit))));
+}
+
 export function discountPercent(prices: StorePrices): number | null {
   const regular = Number(prices.regular_price);
   const sale = Number(prices.price);

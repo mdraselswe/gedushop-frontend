@@ -121,26 +121,32 @@ function OrderTrackerInner() {
   return (
     <div className="mt-4 space-y-5 pb-8">
       <form onSubmit={submit} className="fancy-surface-strong grid gap-3 rounded-3xl p-4 sm:grid-cols-[1fr_1fr_auto]">
-        <input
-          value={orderId}
-          onChange={(e) => setOrderId(e.target.value)}
-          placeholder={t("অর্ডার নম্বর (যেমন 1923)", "Order number (e.g. 1923)")}
-          className={inputCls}
-          inputMode="numeric"
-          required
-        />
-        <input
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder={t("মোবাইল নম্বর (01XXXXXXXXX)", "Mobile number (01XXXXXXXXX)")}
-          className={inputCls}
-          type="tel"
-          required
-        />
+        <label className="grid gap-1 text-sm font-bold text-plum-700">
+          <T en="Order number">অর্ডার নম্বর</T>
+          <input
+            value={orderId}
+            onChange={(e) => setOrderId(e.target.value)}
+            placeholder={t("যেমন 1923", "e.g. 1923")}
+            className={`${inputCls} font-normal`}
+            inputMode="numeric"
+            required
+          />
+        </label>
+        <label className="grid gap-1 text-sm font-bold text-plum-700">
+          <T en="Mobile number">মোবাইল নম্বর</T>
+          <input
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="01XXXXXXXXX"
+            className={`${inputCls} font-normal`}
+            type="tel"
+            required
+          />
+        </label>
         <button
           type="submit"
           disabled={loading}
-          className="flex items-center justify-center gap-2 rounded-xl bg-coral-500 px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-coral-500/30 transition-colors hover:bg-coral-600 disabled:opacity-60"
+          className="flex items-center justify-center gap-2 self-end rounded-xl bg-coral-500 px-6 py-3 text-sm font-extrabold text-white shadow-md shadow-coral-500/30 transition-colors hover:bg-coral-600 disabled:opacity-60"
         >
           {loading ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" strokeWidth={2.5} />}
           <T en="Track">খুঁজুন</T>

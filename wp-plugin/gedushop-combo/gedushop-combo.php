@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GeduShop Combo Sets
  * Description: Sell several products together at one price, with the combo's stock derived from the products inside it rather than kept as a second number.
- * Version:     1.1.0
+ * Version:     1.1.1
  * Author:      GeduShop
  * Requires PHP: 7.4
  *
@@ -735,10 +735,12 @@ function gedu_combo_component_payload( $item ) {
 	// two: everything else the Store API sends is scaled by this, and the
 	// storefront divides by currency_minor_unit to get taka back.
 	$scale = pow( 10, wc_get_price_decimals() );
+	// A variation has no page of its own: its link goes to the product it belongs to.
+	$page = $product->is_type( 'variation' ) ? wc_get_product( $product->get_parent_id() ) : $product;
 	return array(
 		'id'    => (int) $product->get_id(),
 		'name'  => wp_specialchars_decode( $product->get_name(), ENT_QUOTES ),
-		'slug'  => $product->get_slug(),
+		'slug'  => $page ? $page->get_slug() : $product->get_slug(),
 		'qty'   => (int) $item['qty'],
 		'price' => (int) round( (float) wc_get_price_to_display( $product ) * $scale ),
 		'image' => $image_id ? wp_get_attachment_image_url( $image_id, 'woocommerce_thumbnail' ) : null,

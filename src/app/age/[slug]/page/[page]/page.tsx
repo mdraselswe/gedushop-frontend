@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HOME_OG_IMAGE } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import AgeProducts from "@/components/AgeProducts";
 import { AGE_GROUPS, ageGroup, agePageCount, productsForAge } from "@/lib/ages";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: alternatesFor(`/age/${slug}/page/${page}/`),
-    openGraph: { title, description, type: "website" },
+    openGraph: { title, description, type: "website", images: [HOME_OG_IMAGE] },
   };
 }
 

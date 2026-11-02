@@ -402,7 +402,7 @@ test("buttons on a product card leave the page in place", async ({ page }) => {
   await page.goto("/shop/");
   const skeleton = page.locator("main .animate-pulse");
   const card = page.locator("article.product-card").first();
-  await card.scrollIntoViewIfNeeded();
+  // The grid can be replaced as it hydrates, and hover retries where a plain scroll would fail.
   await card.hover();
   await card.getByRole("button", { name: "Add to wishlist" }).click();
   await card.getByRole("button", { name: /^Quick view:/ }).click();
@@ -412,7 +412,73 @@ test("buttons on a product card leave the page in place", async ({ page }) => {
   expect(new URL(page.url()).pathname).toBe("/en/shop/");
 });
 
-test("a tapped link shows the skeleton straight away",async ({ page, isMobile }) => {
+test("a phone's category shelf follows the page language", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the shelf is for phones");
+  await mockShop(page);
+  await page.goto("/");
+  await expect(page.locator("nav[aria-labelledby='shelf-label']")).not.toContainText(/[A-Za-z]/);
+  await page.goto("/en/");
+  await expect(page.locator("nav[aria-labelledby='shelf-label']")).toContainText(/[A-Za-z]/);
+});
+
+test("an offer waits for the cookie answer and the banner stays small", async ({ page, isMobile }) => {
+  await mockShop(page);
+  await page.route(/\/gedushop\/v1\/popups/, (route) =>
+    route.fulfill({ json: [{ id: "t", title: "Offer ৳১০০", message: "m", routes: ["*"], delayMs: 0, frequency: "always" }] }),
+  );
+  await useEnglish(page);
+  // The mock answers the cookie question for every other test.
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem("answered")) localStorage.removeItem("gedu_cookie_consent");
+    sessionStorage.setItem("answered", "1");
+  });
+  await page.goto("/shop/");
+  const reject = page.getByRole("button", { name: "Reject optional", exact: true });
+  await expect(reject).toBeVisible();
+  await page.waitForTimeout(800);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  if (isMobile) {
+    const banner = page.locator("div.fixed", { has: reject }).first();
+    expect((await banner.boundingBox())!.height).toBeLessThan(220);
+  }
+  await reject.click();
+  await expect(page.getByRole("dialog")).toContainText("Offer ৳100");
+});
+
+test("the docked cart appears only with something in it", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the dock is desktop only");
+  await mockShop(page);
+  await useEnglish(page);
+  const dock = page.getByRole("button", { name: "Open cart" }).and(page.locator(".fixed"));
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Add to cart", exact: true }).first()).toBeVisible();
+  await expect(dock).toHaveCount(0);
+  await addFirstProductFromHome(page);
+  // Adding opens the drawer, which replaces the dock; a fresh load starts with it closed.
+  await page.reload();
+  await expect(dock).toBeVisible();
+  await page.getByRole("button", { name: "Decrease quantity" }).first().click();
+  await expect(dock).toHaveCount(0);
+});
+
+test("the tracking form keeps its labels", async ({ page }) => {
+  await mockShop(page);
+  await useEnglish(page);
+  await page.goto("/track/");
+  await page.getByLabel("Order number").fill("1923");
+  await expect(page.getByLabel("Mobile number")).toBeVisible();
+});
+
+test("the success page without an order claims nothing and reports nothing", async ({ page }) => {
+  await mockShop(page);
+  await useEnglish(page);
+  await page.goto("/checkout/success/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("No order to show here");
+  await expect(page.getByRole("link", { name: "Track an order" })).toBeVisible();
+  expect(await pixelEvents(page)).not.toContain("Purchase");
+});
+
+test("a tapped link shows the skeleton straight away", async ({ page, isMobile }) => {
   test.skip(isMobile, "the sidebar is desktop only");
   await mockShop(page);
   await page.route(/\.txt/, async (route) => {

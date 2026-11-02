@@ -69,16 +69,24 @@ export default function CookieConsent() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-[70] px-3 pb-3 sm:px-4 sm:pb-4">
       <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl shadow-plum-900/20 ring-1 ring-plum-100">
-        <div className="grid gap-4 p-4 sm:p-5">
+        <div className="grid gap-3 p-3.5 sm:gap-4 sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="font-heading text-base font-semibold text-plum-800">{t("কুকি নিয়ে আপনার পছন্দ", "Cookie preferences")}</h2>
               <p className="mt-1 text-sm leading-relaxed text-plum-500">
                 {t("কার্ট আর অর্ডারের জন্য কিছু কুকি লাগে। বাকিগুলো আপনার ইচ্ছা।", "Cart and orders need some cookies. The rest are your choice.")}
               </p>
-              <Link href="/privacy" className="mt-1 inline-block text-xs font-bold text-coral-600 hover:underline">
-                {t("প্রাইভেসি পলিসি", "Privacy policy")}
-              </Link>
+              <div className="mt-1 flex flex-wrap items-center gap-x-3 text-xs font-bold">
+                <Link href="/privacy" className="py-1 text-coral-600 hover:underline">
+                  {t("প্রাইভেসি পলিসি", "Privacy policy")}
+                </Link>
+                {!manage && (
+                  <button type="button" onClick={() => setManage(true)} className="inline-flex items-center gap-1 py-1 text-plum-600 hover:underline">
+                    <Settings2 className="size-3.5" strokeWidth={2.5} />
+                    {t("নিজে বেছে নিন", "Manage")}
+                  </button>
+                )}
+              </div>
             </div>
             <button
               type="button"
@@ -98,37 +106,28 @@ export default function CookieConsent() {
             </div>
           )}
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
-            {manage ? (
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:justify-end">
+            {manage && (
               <button
                 type="button"
                 onClick={saveChoices}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-coral-500 px-5 py-2.5 text-sm font-extrabold text-white shadow-md shadow-coral-500/25 transition-colors hover:bg-coral-600"
+                className="col-span-2 inline-flex items-center justify-center gap-2 rounded-full bg-coral-500 px-5 py-2.5 text-sm font-extrabold text-white shadow-md shadow-coral-500/25 transition-colors hover:bg-coral-600"
               >
                 <Check className="size-4" strokeWidth={2.5} />
                 {t("পছন্দ সেভ করুন", "Save choices")}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setManage(true)}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-plum-200 px-5 py-2.5 text-sm font-extrabold text-plum-600 transition-colors hover:bg-plum-50"
-              >
-                <Settings2 className="size-4" strokeWidth={2.5} />
-                {t("নিজে বেছে নিন", "Manage")}
               </button>
             )}
             <button
               type="button"
               onClick={rejectOptional}
-              className="rounded-full border border-plum-200 px-5 py-2.5 text-sm font-extrabold text-plum-500 transition-colors hover:bg-plum-50"
+              className="rounded-full border border-plum-200 px-3 py-2.5 text-sm font-extrabold text-plum-500 transition-colors hover:bg-plum-50 sm:px-5"
             >
               {t("শুধু দরকারিগুলো", "Reject optional")}
             </button>
             <button
               type="button"
               onClick={acceptAll}
-              className="rounded-full bg-plum-700 px-5 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-plum-800"
+              className="rounded-full bg-plum-700 px-3 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-plum-800 sm:px-5"
             >
               {t("সব চালু রাখুন", "Accept all")}
             </button>

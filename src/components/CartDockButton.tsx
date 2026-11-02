@@ -12,7 +12,8 @@ export default function CartDockButton() {
   const { cart, drawerOpen, setDrawerOpen } = useCart();
   const count = cart?.items_count ?? 0;
 
-  if (drawerOpen) return null;
+  // Empty, it would only sit on top of the product cards; the header's cart button stays.
+  if (drawerOpen || count === 0) return null;
 
   return (
     <button
@@ -27,7 +28,7 @@ export default function CartDockButton() {
         </span>
       </span>
       <span className="w-full bg-coral-500 px-3 py-1.5 text-center text-xs font-extrabold text-white">
-        {cart && count > 0 ? formatPrice(cartItemsTotal(cart.totals), cart.totals) : "৳0"}
+        {cart ? formatPrice(cartItemsTotal(cart.totals), cart.totals) : null}
       </span>
     </button>
   );

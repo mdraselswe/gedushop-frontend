@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "@/components/Link";
+import { moneyDigits } from "@/lib/format";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { apiFetch, GEDU_API } from "@/lib/api";
@@ -49,7 +50,7 @@ export default function AnnouncementBar({ initial = null }: { initial?: Announce
 
   const label = (
     <>
-      {ann.message}
+      {moneyDigits(ann.message)}
       {ann.link && <span aria-hidden> →</span>}
     </>
   );
@@ -70,7 +71,7 @@ export default function AnnouncementBar({ initial = null }: { initial?: Announce
             </Link>
           )
         ) : (
-          <span className="flex-1 text-center text-xs font-bold sm:text-sm">{ann.message}</span>
+          <span className="flex-1 text-center text-xs font-bold sm:text-sm">{moneyDigits(ann.message)}</span>
         )}
         <button
           onClick={dismiss}

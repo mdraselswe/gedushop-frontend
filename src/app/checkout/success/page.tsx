@@ -163,6 +163,20 @@ function SuccessInner() {
 
   const isBkash = snap?.method === "bKash";
 
+  if (!order) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-12 text-center">
+        <GeduPicture mood="wow" className="mx-auto size-28" />
+        <h1 className="mt-3 font-heading text-2xl font-bold text-plum-900"><T en="No order to show here">এখানে দেখানোর মতো কোনো অর্ডার নেই</T></h1>
+        <p className="mt-2 text-sm text-plum-500"><T en="This page appears after placing an order. To check an earlier order, track it with its number.">অর্ডার দেওয়ার পর এই পাতাটি আসে। আগের অর্ডার দেখতে অর্ডার নম্বর দিয়ে খুঁজুন।</T></p>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Link href="/track" className="toy-press rounded-full bg-coral-500 px-6 py-3 text-sm font-bold text-white hover:bg-coral-600"><T en="Track an order">অর্ডার খুঁজুন</T></Link>
+          <Link href="/shop" className="toy-press rounded-full bg-plum-50 px-6 py-3 text-sm font-bold text-plum-800"><T en="Go to shop">শপে যান</T></Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative mx-auto max-w-3xl px-4 pb-12 pt-8 sm:pt-12">
       <OrderConfetti />
@@ -185,12 +199,12 @@ function SuccessInner() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             {order && (
               <span className="rounded-full bg-plum-800 px-4 py-2 text-sm font-extrabold text-white shadow-sm">
-                Order #{order}
+                <T en="Order">অর্ডার</T> #{order}
               </span>
             )}
             {snap?.total && (
               <span className="rounded-full bg-white px-4 py-2 text-sm font-extrabold text-plum-700 ring-1 ring-plum-100">
-                Total {snap.total}
+                <T en="Total">মোট</T> {snap.total}
               </span>
             )}
           </div>
