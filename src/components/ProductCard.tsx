@@ -11,6 +11,13 @@ import { productCardPayload } from "@/lib/productCardPayload";
 import { banglaName } from "@/lib/ages";
 import { T } from "@/lib/i18n";
 
+// WP's srcset only lists sizes with the original's shape, so a tall photo jumps straight
+// from 225px to 600px. Its square thumbnail fits this square frame and is far smaller.
+function cardSrcSet(image: StoreProduct["images"][number]) {
+  const width = image.thumbnail?.match(/-(\d+)x\1\.\w+$/)?.[1];
+  return width && image.srcset ? `${image.thumbnail} ${width}w, ${image.srcset}` : image.srcset;
+}
+
 // Memo: the grid re-renders on every cart and filter change, and the props rarely differ.
 const ProductCard = memo(function ProductCard({ product, priority = false }: { product: StoreProduct; priority?: boolean }) {
   const image = product.images[0];
@@ -51,7 +58,7 @@ const ProductCard = memo(function ProductCard({ product, priority = false }: { p
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={image.thumbnail || image.src}
-              srcSet={image.srcset}
+              srcSet={cardSrcSet(image)}
               sizes={image.srcset ? "(max-width: 768px) 40vw, (max-width: 1200px) 33vw, 20vw" : undefined}
               alt={image.alt || product.name}
               loading={priority ? "eager" : "lazy"}
