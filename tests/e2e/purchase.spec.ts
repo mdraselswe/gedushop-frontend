@@ -381,6 +381,8 @@ for (const [path, button, clip] of [
 
 test("the sidebar and menu are in the HTML before any script runs", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  // Only this site's own HTML is under test: live product images made the page load wait on the network.
+  await context.route((url) => url.hostname !== "127.0.0.1", (route) => route.abort());
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.locator("aside a").first()).toBeVisible();
