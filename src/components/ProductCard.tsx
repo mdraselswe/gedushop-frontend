@@ -47,7 +47,7 @@ const ProductCard = memo(function ProductCard({ product, priority = false }: { p
   const quickProduct = productCardPayload(product);
 
   return (
-    <article className={`card-glow group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-soft transition-shadow duration-200 hover:shadow-lift ${priority ? "" : "card-offscreen"}`}>
+    <article className={`product-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-plum-100 bg-white ${priority ? "" : "card-offscreen"}`}>
       <Link href={`/product/${product.slug}`} className="flex flex-1 flex-col">
         <div className="relative aspect-square overflow-hidden bg-plum-50">
           {image ? (
@@ -64,7 +64,7 @@ const ProductCard = memo(function ProductCard({ product, priority = false }: { p
               loading={priority ? "eager" : "lazy"}
               fetchPriority={priority ? "high" : "auto"}
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-settle group-hover:scale-[1.04]"
+              className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-settle motion-safe:group-hover:scale-105 ${soldOut ? "opacity-60" : ""}`}
             />
           ) : (
             <div className="flex h-full items-center justify-center">
@@ -72,25 +72,25 @@ const ProductCard = memo(function ProductCard({ product, priority = false }: { p
             </div>
           )}
           {showDiscount && (
-            <span className="absolute left-2 top-2 rounded-md bg-coral-500 px-2 py-0.5 text-xs font-semibold text-white">
+            <span className="absolute left-2 top-2 rounded-full bg-coral-500 px-2.5 py-1 text-xs font-bold leading-none text-white tabular-nums">
               -{discount}%
             </span>
           )}
           {soldOut && (
-            <span className="absolute left-2 top-2 rounded-md bg-plum-800 px-2 py-0.5 text-xs font-semibold text-white">
+            <span className="absolute left-2 top-2 rounded-full bg-plum-800 px-2.5 py-1 text-xs font-bold leading-none text-white">
               <T en="Sold out">স্টকে নেই</T>
             </span>
           )}
-          <span className="absolute right-2.5 top-2.5">
-            <QuickView product={quickProduct} />
-          </span>
-          <span className="absolute left-2.5" style={{ top: showDiscount || soldOut ? "2.9rem" : "0.625rem" }}>
+          <span className="absolute right-2 top-2">
             <WishlistButton productId={product.id} />
+          </span>
+          <span className="card-quick">
+            <QuickView product={quickProduct} />
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col px-3 pt-2.5 sm:px-4 sm:pt-3.5">
-          <h3 className="line-clamp-2 min-h-[2.75em] text-sm font-medium leading-snug text-plum-800">
+        <div className="flex flex-1 flex-col px-3 pt-3 sm:px-3.5">
+          <h3 className="line-clamp-2 min-h-[2.75em] text-sm font-semibold leading-snug text-plum-800">
             <T en={product.name}>{banglaName(product)}</T>
           </h3>
           {/* fixed-height rating slot so every card lines up whether rated or not */}
@@ -126,35 +126,33 @@ const ProductCard = memo(function ProductCard({ product, priority = false }: { p
               </span>
             )}
           </div>
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-1.5">
+            <span className="whitespace-nowrap font-heading text-lg font-bold text-plum-900 tabular-nums">
+              {formatPrice(product.prices.price, product.prices)}
+            </span>
+            {product.on_sale && (
+              <span className="whitespace-nowrap text-xs text-plum-400 line-through tabular-nums">
+                {formatPrice(product.prices.regular_price, product.prices)}
+              </span>
+            )}
+          </div>
         </div>
       </Link>
 
-      {/* price + control share one row with guaranteed no-wrap price so they never overlap on narrow cards */}
-      <div className="flex items-center justify-between gap-1.5 px-3 pb-3 pt-1.5 sm:gap-2 sm:px-4 sm:pb-4 sm:pt-2">
-        {/* mobile stacks to save width; sm+ shows both prices on one line */}
-        <div className="flex shrink-0 flex-col leading-none sm:flex-row sm:items-baseline sm:gap-1.5">
-          <span className="whitespace-nowrap font-heading text-base font-bold text-plum-800 tabular-nums sm:text-lg">
-            {formatPrice(product.prices.price, product.prices)}
-          </span>
-          {product.on_sale && (
-            <span className="whitespace-nowrap text-xs text-plum-400 line-through tabular-nums sm:text-xs">
-              {formatPrice(product.prices.regular_price, product.prices)}
-            </span>
-          )}
-        </div>
+      <div className="px-3 pb-3 pt-2.5 sm:px-3.5 sm:pb-3.5">
         {soldOut ? (
-          <span className="shrink-0 rounded-full bg-plum-100 px-2.5 py-1.5 text-xs font-extrabold text-plum-600 sm:px-3.5 sm:py-2 sm:text-xs">
+          <span className="flex h-10 items-center justify-center rounded-xl bg-plum-50 text-sm font-bold text-plum-500">
             <T en="Sold out">স্টকে নেই</T>
           </span>
         ) : needsOptions ? (
           <Link
             href={`/product/${product.slug}`}
-            className="toy-press shrink-0 rounded-full bg-plum-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-plum-500 sm:px-3.5 sm:py-2"
+            className="toy-press flex h-10 items-center justify-center rounded-xl border border-plum-600 text-sm font-bold text-plum-700 transition-colors hover:bg-plum-600 hover:text-white"
           >
             <T en="Options">অপশন দেখুন</T>
           </Link>
         ) : (
-          <AddToCartButton productId={product.id} disabled={false} />
+          <AddToCartButton productId={product.id} disabled={false} wide />
         )}
       </div>
     </article>
