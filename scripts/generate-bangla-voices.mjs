@@ -8,6 +8,7 @@
 //   node scripts/generate-bangla-voices.mjs sample     a few clips (2 requests), to judge first
 //   node scripts/generate-bangla-voices.mjs --only name-28,word-0   record these again
 //   node scripts/generate-bangla-voices.mjs --lang en sample   the English child voice (1 request)
+//   node scripts/generate-bangla-voices.mjs --lang en --only peek-0,night   new lines in English
 //   node scripts/generate-bangla-voices.mjs --voice Kore --model gemini-3.8-flash-lite-tts
 //
 // Needs ffmpeg on PATH, or its path in $env:FFMPEG.
@@ -70,6 +71,23 @@ NUMBERS.forEach((word, i) => add(`num-${i + 1}`, `${word}।`, TEACHER));
 add("win", "বাহ, দারুণ হয়েছে!", GEDU);
 ["হ্যালো! আমি গেদু।", "আমার সাথে খেলবে?", "হি হি, কাতুকুতু লাগে!", "চলো, খেলনা দেখি!"].forEach((line, i) => add(`gedu-${i}`, line, GEDU));
 }
+
+// Gedu's lines for the newer games, in both languages: [clip, Bangla, English].
+const PLAY_LINES = [
+  ["peek-0", "টুকি!", "Peekaboo!"],
+  ["peek-1", "এই তো আমি!", "Here I am!"],
+  ["animal-cow", "গরু ডাকে, হাম্বা!", "The cow says moo!"],
+  ["animal-cat", "বিড়াল ডাকে, মিয়াও!", "The cat says meow!"],
+  ["animal-dog", "কুকুর ডাকে, ঘেউ ঘেউ!", "The dog says woof woof!"],
+  ["animal-duck", "হাঁস ডাকে, প্যাঁক প্যাঁক!", "The duck says quack quack!"],
+  ["animal-rooster", "মোরগ ডাকে, কুক্কুরু কু!", "The rooster says cock-a-doodle-doo!"],
+  ["animal-goat", "ছাগল ডাকে, ম্যা ম্যা!", "The goat says maa maa!"],
+  ["animal-frog", "ব্যাঙ ডাকে, ঘ্যাঙর ঘ্যাং!", "The frog says ribbit ribbit!"],
+  ["animal-tiger", "বাঘ ডাকে, হালুম!", "The tiger says roar!"],
+  ["birthday", "শুভ জন্মদিন!", "Happy birthday!"],
+  ["night", "শুভ রাত্রি!", "Good night!"],
+];
+PLAY_LINES.forEach(([name, bn, en]) => add(name, LANG === "en" ? en : bn, LANG === "en" ? GEDU_EN : GEDU));
 
 async function record(lines, style) {
   const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {

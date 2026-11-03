@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { speak, type VoiceFolder } from "@/lib/sound";
+import { earnSticker } from "@/lib/stickers";
+
+// Hearing this many different items earns a sticker, once per visit.
+const STICKER_AFTER = 8;
 
 export type LearnItem = { glyph: string; word: string; picture: string; clip: string; folder?: VoiceFolder };
 
 /** Tap a letter or number to hear it and meet its word and picture. */
 export default function LearnGame({ items, columns = "grid-cols-5 sm:grid-cols-8" }: { items: LearnItem[]; columns?: string }) {
   const [active, setActive] = useState(0);
+  const heard = useRef(new Set<number>());
   const { glyph, word, picture } = items[active] ?? items[0];
   // Counting pictures repeat, so they need a smaller size that can wrap.
   const counting = [...picture].length > 2;
@@ -27,6 +32,8 @@ export default function LearnGame({ items, columns = "grid-cols-5 sm:grid-cols-8
             key={item.glyph}
             onClick={() => {
               setActive(i);
+              heard.current.add(i);
+              if (heard.current.size === STICKER_AFTER) earnSticker();
               speak(item.clip, item.folder);
             }}
             aria-pressed={i === active}

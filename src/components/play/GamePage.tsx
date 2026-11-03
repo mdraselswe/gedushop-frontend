@@ -2,6 +2,7 @@ import Link from "@/components/Link";
 import { ArrowLeft } from "lucide-react";
 import { T } from "@/lib/i18n";
 import SoundToggle from "./SoundToggle";
+import StickerToast from "./StickerToast";
 
 /** Shared frame for a game: a way back to the hub, a title and a one-line how-to. */
 export default function GamePage({ title, hint, children }: { title: React.ReactNode; hint: React.ReactNode; children: React.ReactNode }) {
@@ -18,6 +19,7 @@ export default function GamePage({ title, hint, children }: { title: React.React
         <SoundToggle />
       </div>
       {children}
+      <StickerToast />
     </div>
   );
 }

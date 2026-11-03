@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { COUPON, gaEvents, mockShop, pixelEvents } from "./mocks";
 
@@ -285,6 +286,122 @@ test("popping the named letter five times wins the balloon game", async ({ page 
     await expect(page.getByText(`${i + 1} / 5`).or(page.getByText("দারুণ"))).toBeVisible();
   }
   await expect(page.getByText("দারুণ! সব বেলুন ফুটে গেছে!")).toBeVisible();
+});
+
+test("dressing Gedu up puts the item on and saves a picture", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/dress-up/");
+  await page.locator('[data-item="crown"]').click();
+  await expect(page.locator('[data-wearing="crown"]')).toHaveCount(1);
+  // Picking another hat swaps it; tapping it again takes it off.
+  await page.locator('[data-item="party"]').click();
+  await expect(page.locator('[data-wearing="crown"]')).toHaveCount(0);
+  await page.locator('[data-item="party"]').click();
+  await expect(page.locator("[data-wearing]")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "এলোমেলো সাজাই" }).click();
+  await expect(page.locator("[data-wearing]")).toHaveCount(4);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "ছবি রাখি" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("gedu-shajano.png");
+  const bytes = readFileSync(await file.path());
+  // A real PNG, not an empty or broken canvas.
+  expect(bytes.subarray(1, 4).toString()).toBe("PNG");
+  expect(bytes.length).toBeGreaterThan(20_000);
+});
+
+test("winning a game puts a sticker in the sticker book", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/match/");
+  for (let pair = 0; pair < 6; pair++) {
+    await page.locator(`[data-card="w${pair}"]`).click();
+    await page.locator(`[data-card="p${pair}"]`).click();
+    if (pair < 5) await expect(page.locator(`[data-card="p${pair}"]`)).toHaveClass(/bg-mint-100/);
+  }
+  await expect(page.locator("[data-sticker-toast]")).toBeVisible();
+  await page.goto("/play/stickers/");
+  await expect(page.locator("[data-sticker-count]")).toHaveAttribute("data-sticker-count", "1");
+  await expect(page.locator("[data-owned]")).toHaveCount(1);
+});
+
+test("peekaboo ends after finding Gedu three times", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/peekaboo/");
+  for (let round = 0; round < 3; round++) {
+    // Gedu hides again a moment after each find.
+    await expect(page.locator("[data-gedu]")).toHaveCount(0);
+    for (let spot = 0; spot < 3; spot++) {
+      await page.locator(`[data-spot="${spot}"]`).click();
+      if (await page.locator("[data-gedu]").count()) break;
+    }
+    await expect(page.locator("[data-gedu]")).toHaveCount(1);
+  }
+  await expect(page.getByText("গেদুকে ৩ বার খুঁজে পেয়েছ!")).toBeVisible();
+});
+
+test("hearing every animal finishes the animal game", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/animals/");
+  for (const id of ["cow", "cat", "dog", "duck", "rooster", "goat", "frog", "tiger"]) await page.locator(`[data-animal="${id}"]`).click();
+  await expect(page.locator("[data-animal-card]")).toContainText("বাঘ ডাকে, হালুম!");
+  await expect(page.getByText("সব প্রাণীর ডাক শোনা হয়ে গেছে!")).toBeVisible();
+});
+
+test("the funny face changes part by part and saves", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/funny-face/");
+  await page.getByRole("button", { name: "পরের নাক" }).click();
+  await expect(page.locator('[data-part="nose"]')).toHaveText("শূকরের নাক");
+  await page.getByRole("button", { name: "আগের নাক" }).click();
+  await page.getByRole("button", { name: "আগের নাক" }).click();
+  await expect(page.locator('[data-part="nose"]')).toHaveText("হাতির শুঁড়");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "ছবি রাখি" }).click();
+  expect((await download).suggestedFilename()).toBe("mojar-mukh.png");
+});
+
+test("tracing a letter lets the child mark it written", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/trace/");
+  const done = page.getByRole("button", { name: "লেখা হয়ে গেছে!" });
+  await expect(done).toBeDisabled();
+  const box = (await page.locator("[data-trace]").boundingBox())!;
+  await page.mouse.move(box.x + 40, box.y + 40);
+  await page.mouse.down();
+  for (let i = 1; i <= 12; i++) await page.mouse.move(box.x + 40 + i * 20, box.y + 40 + (i % 2) * 60, { steps: 2 });
+  await page.mouse.up();
+  await done.click();
+  await expect(page.getByText("আজ ১টা বর্ণ লিখেছ")).toBeVisible();
+  await expect(page.locator("[data-trace]")).toHaveAttribute("data-trace", "আ");
+});
+
+test("bedtime lights stars and plays the lullaby", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/bedtime/");
+  const sky = page.locator("[data-stars]");
+  const box = (await sky.boundingBox())!;
+  await page.mouse.click(box.x + box.width * 0.2, box.y + box.height * 0.2);
+  await page.mouse.click(box.x + box.width * 0.6, box.y + box.height * 0.3);
+  await expect(sky).toHaveAttribute("data-stars", "2");
+  const music = page.getByRole("button", { name: "ঘুমপাড়ানি গান" });
+  await music.click();
+  await expect(page.getByRole("button", { name: "গান থামাই" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the birthday card takes the name and blows out the candles", async ({ page }) => {
+  await mockShop(page);
+  await page.goto("/play/birthday-card/");
+  await page.getByLabel("বাবুর নাম").fill("আয়ান");
+  await expect(page.locator("[data-card-name]")).toHaveText("আয়ান");
+  await page.getByRole("button", { name: "৫", exact: true }).click();
+  await expect(page.locator(".candle-flame")).toHaveCount(5);
+  // The cake itself: the flickering flames never hold still for a click.
+  await page.locator("[data-cake]").click({ position: { x: 8, y: 8 } });
+  await expect(page.locator("[data-candles]")).toHaveAttribute("data-candles", "out");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "card রাখি" }).click();
+  expect((await download).suggestedFilename()).toBe("jonmodin-card.png");
 });
 
 test("letters show their word and picture", async ({ page }) => {

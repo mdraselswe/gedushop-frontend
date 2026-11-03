@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Eraser, Printer } from "lucide-react";
 import { playEffect } from "@/lib/sound";
 import { useT } from "@/lib/i18n";
+import { earnSticker } from "@/lib/stickers";
 
 const COLORS = [
   { name: "লাল", en: "Red", value: "#e4574c" },
@@ -114,7 +115,10 @@ export default function ColoringGame() {
               className="cursor-pointer"
               onClick={() => {
                 playEffect("paint");
-                setFills((f) => ({ ...f, [key]: color }));
+                const next = { ...fills, [key]: color };
+                setFills(next);
+                // Colouring every part of a picture for the first time earns a sticker.
+                if (!fills[key] && current.parts.every((_, p) => next[`${picture}-${p}`])) earnSticker();
               }}
             />
           );

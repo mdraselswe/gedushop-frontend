@@ -13,6 +13,11 @@ export function moneyDigits(text: string): string {
   return text.replace(/৳[০-৯,]+/g, (money) => money.replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit))));
 }
 
+/** Writes a count in Bangla digits, for Bangla sentences about play. */
+export function toBanglaDigits(value: number): string {
+  return String(value).replace(/[0-9]/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
+}
+
 export function discountPercent(prices: StorePrices): number | null {
   const regular = Number(prices.regular_price);
   const sale = Number(prices.price);

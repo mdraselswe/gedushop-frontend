@@ -401,6 +401,16 @@ body {
   .pop-in {
     animation: pop-in 260ms var(--ease-bounce);
   }
+  .gedu-giggle {
+    transform-origin: 60px 120px;
+    animation: gedu-giggle 600ms var(--ease-settle);
+  }
+}
+@keyframes gedu-giggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-6deg) scale(1.04, 0.96); }
+  45% { transform: rotate(5deg) scale(0.97, 1.03); }
+  70% { transform: rotate(-3deg); }
 }
 
 /* Soft page enter (used by app/template.tsx on route change) */
@@ -474,7 +484,13 @@ body:has(.checkout-route) .site-page-shell {
   }
 }
 
+.print-only {
+  display: none;
+}
 @media print {
+  .print-only {
+    display: block;
+  }
   .site-chrome,
   aside,
   .no-print {
@@ -482,5 +498,27 @@ body:has(.checkout-route) .site-page-shell {
   }
   main {
     padding: 0 !important;
+  }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes flame-flicker {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.85) skewX(4deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bedtime-star {
+    animation: star-twinkle 2.4s ease-in-out infinite;
+  }
+  .bedtime-star:nth-child(3n) {
+    animation-delay: -1.2s;
+  }
+  .candle-flame {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: flame-flicker 0.8s ease-in-out infinite;
   }
 }

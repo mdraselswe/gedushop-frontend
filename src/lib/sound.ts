@@ -67,6 +67,7 @@ function tone(ctx: AudioContext, type: OscillatorType, from: number, to: number,
   osc.connect(gain).connect(ctx.destination);
   osc.start(at);
   osc.stop(at + length);
+  return osc;
 }
 
 const EFFECTS = {
@@ -78,6 +79,11 @@ const EFFECTS = {
     tone(ctx, "sine", 880, 880, 0.11, 0.2);
   },
   wrong: (ctx: AudioContext) => tone(ctx, "triangle", 240, 150, 0, 0.24),
+  chime: (ctx: AudioContext) => {
+    const note = [1047, 1175, 1319, 1568, 1760][Math.floor(Math.random() * 5)];
+    tone(ctx, "sine", note, note, 0, 0.6, 0.12);
+  },
+  boing: (ctx: AudioContext) => tone(ctx, "triangle", 180, 720, 0, 0.22, 0.25),
   win: (ctx: AudioContext) => {
     [523, 659, 784, 1047].forEach((note, i) => tone(ctx, "sine", note, note, i * 0.12, 0.26));
   },
@@ -87,6 +93,31 @@ export function playEffect(name: keyof typeof EFFECTS) {
   if (readMuted()) return;
   const ctx = audioContext();
   if (ctx) EFFECTS[name](ctx);
+}
+
+/**
+ * Plays a soft tune again and again until the returned stop is called. Notes are
+ * [frequency, beats]; a frequency of 0 is a rest.
+ */
+export function playTune(notes: [number, number][], beat = 0.5) {
+  const ctx = audioContext();
+  if (!ctx || readMuted()) return () => {};
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let playing: OscillatorNode[] = [];
+  const round = () => {
+    let at = 0;
+    playing = [];
+    for (const [note, beats] of notes) {
+      if (note) playing.push(tone(ctx, "sine", note, note, at, beats * beat * 0.95, 0.07));
+      at += beats * beat;
+    }
+    timer = setTimeout(round, at * 1000);
+  };
+  round();
+  return () => {
+    clearTimeout(timer);
+    playing.forEach((osc) => osc.stop());
+  };
 }
 
 export type VoiceFolder = "bn" | "en";

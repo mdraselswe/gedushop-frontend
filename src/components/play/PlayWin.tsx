@@ -5,6 +5,7 @@ import Link from "@/components/Link";
 import GeduPicture from "@/components/GeduPicture";
 import { playEffect, speak } from "@/lib/sound";
 import { useLang, useT } from "@/lib/i18n";
+import { earnSticker } from "@/lib/stickers";
 
 /** End of a round: Gedu cheers, the game can restart, and the shop is one soft step away. */
 export default function PlayWin({ message, onAgain }: { message: string; onAgain: () => void }) {
@@ -14,6 +15,7 @@ export default function PlayWin({ message, onAgain }: { message: string; onAgain
   useEffect(() => {
     playEffect("win");
     speak("win", lang);
+    earnSticker();
     // Once per round, in the language the round ended in.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
