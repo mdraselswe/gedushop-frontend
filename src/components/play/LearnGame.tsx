@@ -14,15 +14,25 @@ export default function LearnGame({ items, columns = "grid-cols-5 sm:grid-cols-8
   const [active, setActive] = useState(0);
   const heard = useRef(new Set<number>());
   const { glyph, word, picture } = items[active] ?? items[0];
-  // Counting pictures repeat, so they need a smaller size that can wrap.
-  const counting = [...picture].length > 2;
+  // Counting pictures repeat, so they need a smaller size that can wrap. Each
+  // one gets its own box: a row of stars (⭐) gives the browser no line break.
+  const pictures = [...picture];
+  const counting = pictures.length > 2;
 
   return (
     <div className="space-y-4">
       <div key={glyph} data-letter-card className="pop-in flex min-h-52 items-center justify-center gap-5 rounded-blob bg-sun-100 p-6">
         <span className="font-heading text-8xl font-bold text-coral-600">{glyph}</span>
         <span className="min-w-0 text-center">
-          <span className={`block ${counting ? "max-w-64 text-2xl leading-snug sm:text-3xl" : "text-7xl"}`} aria-hidden>{picture}</span>
+          {counting ? (
+            <span className="flex max-w-64 flex-wrap justify-center text-2xl leading-snug sm:text-3xl" aria-hidden>
+              {pictures.map((p, i) => (
+                <span key={i}>{p}</span>
+              ))}
+            </span>
+          ) : (
+            <span className="block text-7xl" aria-hidden>{picture}</span>
+          )}
           <span className="mt-1 block font-heading text-3xl font-bold text-plum-900">{word}</span>
         </span>
       </div>
