@@ -7,6 +7,8 @@ const STORE_API = `${WP_URL}/wp-json/wc/store/v1`;
 /**
  * Fetch with retry. Hostinger's hCDN intermittently returns 403/5xx on some
  * edge nodes (~1 in 12), which would otherwise leave a page empty at build.
+ * It also rate-limits (429) while the build's workers fetch side by side; that
+ * used to stop the whole build on one category page.
  */
 async function fetchRetry(url: string, init?: RequestInit, attempts = 8): Promise<Response> {
   let last: Response | null = null;
@@ -16,11 +18,13 @@ async function fetchRetry(url: string, init?: RequestInit, attempts = 8): Promis
       const res = await fetch(url, init);
       if (res.ok) return res;
       last = res;
-      if (res.status !== 403 && res.status < 500) return res; // genuine client error — don't retry
+      if (res.status !== 403 && res.status !== 429 && res.status < 500) return res; // genuine client error — don't retry
     } catch (e) {
       lastErr = e; // network hiccup / socket error — retry
     }
-    await new Promise((r) => setTimeout(r, Math.min(500 * (i + 1), 4000)));
+    // A rate limit needs longer to clear than a hiccup.
+    const pause = last?.status === 429 ? 1500 * (i + 1) : 500 * (i + 1);
+    await new Promise((r) => setTimeout(r, Math.min(pause, 6000)));
   }
   if (last) return last;
   throw lastErr ?? new Error(`fetch failed: ${url}`);

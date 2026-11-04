@@ -182,3 +182,63 @@ test("an empty 200 from the backend is retried, not handed to the shop", async (
     globalThis.fetch = originalFetch;
   }
 });
+
+const checkoutCall = () => ({
+  request: new Request("https://gedushop.com/wp/wc/store/v1/checkout", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-gedu-idempotency-key": "test-key" },
+    body: '{"payment_method":"bkash"}',
+  }),
+  params: { path: ["wc", "store", "v1", "checkout"] },
+});
+
+test("an order the firewall blocked is sent again, with the same body and key", async () => {
+  const originalFetch = globalThis.fetch;
+  const seen = [];
+  globalThis.fetch = async (url, init) => {
+    seen.push([new TextDecoder().decode(init.body), init.headers.get("x-gedu-idempotency-key")]);
+    return seen.length === 1
+      ? new Response("<!DOCTYPE html><title>403 Forbidden</title>", { status: 403, headers: { "content-type": "text/html" } })
+      : json('{"order_id":1}');
+  };
+  try {
+    const response = await proxyRequest(checkoutCall());
+    assert.equal(response.status, 200);
+    assert.equal(seen.length, 2);
+    assert.deepEqual(seen[1], ['{"payment_method":"bkash"}', "test-key"]);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("WooCommerce refusing an order is not retried", async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    return json('{"code":"woocommerce_rest_invalid_nonce"}', 403);
+  };
+  try {
+    const response = await proxyRequest(checkoutCall());
+    assert.equal(response.status, 403);
+    assert.equal(calls, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("an order whose connection dropped is never sent twice", async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    throw new TypeError("network connection lost");
+  };
+  try {
+    const response = await proxyRequest(checkoutCall());
+    assert.equal(response.status, 502);
+    assert.equal(calls, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

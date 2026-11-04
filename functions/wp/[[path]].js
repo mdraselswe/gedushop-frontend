@@ -79,7 +79,10 @@ export async function onRequest(context) {
   const body = hasBody ? await request.arrayBuffer() : undefined;
 
   const safeToReplay = request.method === "GET" || request.method === "HEAD";
-  const attempts = safeToReplay ? 3 : 1;
+  // Writes get more than one try only for a firewall block (see below), which
+  // never reached WordPress. A timeout or dropped connection on a write is never
+  // retried: the order may already exist.
+  const attempts = 3;
   let res;
   let good = false;
   for (let i = 0; i < attempts; i++) {
@@ -103,19 +106,25 @@ export async function onRequest(context) {
         });
       } else good = res.ok;
     } catch {
+      if (!safeToReplay) break;
       if (i + 1 < attempts) {
         await new Promise((r) => setTimeout(r, 200 * (i + 1)));
       }
       continue;
     }
+    // Hostinger's firewall answers a block with its own HTML page (403, or 429
+    // for its rate limit) before PHP runs, so the order was never seen and can
+    // be sent again. WooCommerce's own refusals are JSON and go straight back.
+    // Checkout also carries an idempotency key, so even a repeat lands once.
+    const firewallBlocked = (res.status === 403 || res.status === 429) && !(res.headers.get("content-type") ?? "").includes("json");
     // Retry what a busy backend says: hCDN 403, the rate limit (429) and
     // overload (500/502/503/504). Each attempt is capped at 8s, so a dead
     // backend still answers within the browser's patience.
-    const shouldRetry = safeToReplay && [403, 429, 500, 502, 503, 504].includes(res.status);
+    const shouldRetry = safeToReplay ? [403, 429, 500, 502, 503, 504].includes(res.status) : firewallBlocked;
     if (!shouldRetry) break;
     if (i + 1 < attempts) {
-      // A rate limit clears with time, so it gets a longer pause than a hiccup.
-      const pause = res.status === 429 ? 600 * (i + 1) : 200 * (i + 1);
+      // A rate limit or firewall block clears with time, so it gets a longer pause than a hiccup.
+      const pause = res.status === 429 || firewallBlocked ? 600 * (i + 1) : 200 * (i + 1);
       await new Promise((r) => setTimeout(r, pause));
     }
   }
