@@ -42,6 +42,38 @@ async function PopularProducts() {
   return <ProductBrowser initialProducts={productCardPayloads(products)} initialTotal={total} defaultSort="popularity" priorityCount={0} perPage={12} gridOnly />;
 }
 
+const GAMES = ["🎨", "📖", "🔢", "🎈", "🧩", "🌙"];
+
+/** The free games, high on the page: on a phone this is where most people first learn they exist. */
+function PlayBanner() {
+  return (
+    <Link
+      href="/play"
+      className="wiggle-on-hover relative flex items-center gap-3 overflow-hidden rounded-3xl bg-gradient-to-br from-sun-100 via-bubble-100 to-sky-100 p-4 ring-2 ring-white sm:gap-5 sm:p-6"
+    >
+      <GeduPicture mood="wave" className="wiggle-target size-20 shrink-0 sm:size-28" />
+      <span className="min-w-0 flex-1">
+        <span className="inline-block rounded-full bg-coral-500 px-2.5 py-0.5 text-xs font-bold text-white"><T en="Free">ফ্রি</T></span>
+        <span className="mt-1 block font-heading text-xl font-bold leading-tight text-plum-900 sm:text-3xl">
+          <T en="Gedu's play area: games that teach">গেদুর খেলাঘর: খেলতে খেলতে শেখা</T>
+        </span>
+        <span className="mt-0.5 block text-sm text-plum-700 sm:text-base">
+          <T en="12+ games for little ones, no app needed">বাবুর জন্য ১২টার বেশি খেলা, কোনো অ্যাপ লাগে না</T>
+        </span>
+        <span aria-hidden className="mt-2 flex flex-wrap items-center gap-1.5 text-lg sm:text-xl">
+          {GAMES.map((g, i) => (
+            // Four fit beside the button on a phone; the rest join on wider screens.
+            <span key={g} className={`${i > 3 ? "hidden sm:flex" : "flex"} size-8 items-center justify-center rounded-xl bg-white/80 sm:size-9`}>{g}</span>
+          ))}
+          <span className="ml-1 rounded-full bg-plum-800 px-3 py-1 text-sm font-bold text-white">
+            <T en="Play now">এখনই খেলুন</T>
+          </span>
+        </span>
+      </span>
+    </Link>
+  );
+}
+
 export default async function HomePage() {
   const categories = await getCategories();
 
@@ -49,6 +81,7 @@ export default async function HomePage() {
     <div className="space-y-5 px-3 pb-4 pt-5 sm:space-y-6 sm:px-4 lg:px-3">
       <Hero />
       <CategoryShelf categories={categories} />
+      <PlayBanner />
       <TrustBar />
       <section className="space-y-4">
         <div className="flex items-center gap-2 pt-2">
@@ -68,14 +101,7 @@ export default async function HomePage() {
 </Link>
         </div>
       </section>
-      <section className="grid gap-3 sm:grid-cols-2">
-        <Link href="/play" className="wiggle-on-hover flex items-center gap-3 rounded-3xl bg-bubble-100 p-4">
-          <GeduPicture mood="wave" className="wiggle-target size-16 shrink-0" />
-          <span>
-            <span className="block font-heading text-xl font-bold text-plum-900"><T en="Gedu's play area">গেদুর খেলাঘর</T></span>
-            <span className="block text-sm text-plum-700"><T en="Colouring, letters and fun games">রং করা, বর্ণ শেখা আর মজার গেম</T></span>
-          </span>
-        </Link>
+      <section>
         <Link href="/gift-finder" className="wiggle-on-hover flex items-center gap-3 rounded-3xl bg-sun-100 p-4">
           <GeduPicture mood="wow" className="wiggle-target size-16 shrink-0" />
           <span>
