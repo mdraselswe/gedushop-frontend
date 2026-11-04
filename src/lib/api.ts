@@ -39,7 +39,8 @@ export async function apiFetch(url: string, init?: RequestInit, attempts = 6): P
       const res = await fetch(url, init);
       if (res.ok) return res;
       last = res;
-      if (res.status !== 403 && res.status < 500) return res;
+      // 403 is hCDN's hiccup and 429 Hostinger's rate limit; both clear on a retry.
+      if (res.status !== 403 && res.status !== 429 && res.status < 500) return res;
     } catch (error) {
       lastError = error;
       // network hiccup — retry
