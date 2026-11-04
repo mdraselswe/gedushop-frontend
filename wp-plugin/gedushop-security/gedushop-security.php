@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: GeduShop Security Bridge
- * Description: Rate limits public commerce endpoints, protects customer lookups, adds checkout idempotency, and reduces WordPress attack surface.
- * Version: 1.0.1
+ * Description: Rate limits public commerce endpoints, protects customer lookups, adds checkout idempotency, lets headless bKash orders through the bKash gateway, and reduces WordPress attack surface.
+ * Version: 1.0.3
  * Requires PHP: 8.0
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const GEDU_SECURITY_VERSION = '1.0.1';
+const GEDU_SECURITY_VERSION = '1.0.3';
 
 function gedu_security_request_key( WP_REST_Request $request ): string {
 	$route = $request->get_route();
@@ -254,4 +254,110 @@ add_filter(
 	},
 	20,
 	3
+);
+
+/**
+ * bKash orders from the headless checkout.
+ *
+ * The bKash gateway (Bangladeshi Payments Mobile) was written for the classic
+ * WordPress checkout page: it refuses an order unless the posted form carries
+ * its hidden `bkash_nonce`, a `bkash_phone` and a `bkash_transaction_id`. The
+ * storefront posts to the Store API instead, which has its own nonce and cart
+ * token, and sends the transaction ID as `extensions.gedushop`. So every bKash
+ * order failed with "Nonce verification failed.".
+ *
+ * Before WooCommerce hands the order to the gateway (its legacy handler runs at
+ * priority 999), fill in the three fields the gateway reads. The nonce is made
+ * here, on the server, for the same request that checks it.
+ */
+function gedu_security_bkash_phone( string $value ): string {
+	$digits = preg_replace( '/\D+/', '', $value );
+	if ( str_starts_with( $digits, '880' ) ) {
+		$digits = substr( $digits, 2 );
+	}
+	return preg_match( '/^01[0-9]{9}$/', $digits ) ? $digits : '';
+}
+
+add_action(
+	'woocommerce_store_api_checkout_update_order_from_request',
+	static function ( $order, WP_REST_Request $request ): void {
+		// The raw body too: the Store API can drop extension data no schema claims.
+		$bkash = array();
+		foreach ( array( $request->get_param( 'extensions' ), $request->get_json_params()['extensions'] ?? null ) as $extensions ) {
+			if ( is_array( $extensions ) && is_array( $extensions['gedushop'] ?? null ) && ! empty( $extensions['gedushop']['trx_id'] ) ) {
+				$bkash = $extensions['gedushop'];
+				break;
+			}
+		}
+		$GLOBALS['gedu_security_bkash'] = array(
+			'trx'    => sanitize_text_field( (string) ( $bkash['trx_id'] ?? '' ) ),
+			'sender' => sanitize_text_field( (string) ( $bkash['sender'] ?? '' ) ),
+		);
+	},
+	10,
+	2
+);
+
+/**
+ * One bKash charge per order. A failed attempt leaves its draft order behind and
+ * WooCommerce reuses it for the next try, but the charge is added to the order
+ * on every attempt, so a second try billed the charge twice. Keep the first;
+ * an order that switched away from bKash keeps none.
+ */
+add_action(
+	'woocommerce_rest_checkout_process_payment_with_context',
+	static function ( $context ): void {
+		$order = $context->order;
+		if ( ! $order ) {
+			return;
+		}
+		$keep    = 'bkash' === $context->payment_method ? 1 : 0;
+		$changed = false;
+		foreach ( $order->get_fees() as $item_id => $fee ) {
+			if ( ! str_starts_with( strtolower( (string) $fee->get_name() ), 'bkash charge' ) ) {
+				continue;
+			}
+			if ( $keep > 0 ) {
+				--$keep;
+				continue;
+			}
+			$order->remove_item( $item_id );
+			$changed = true;
+		}
+		if ( $changed ) {
+			$order->calculate_totals( false );
+			$order->save();
+		}
+	},
+	5,
+	1
+);
+
+add_action(
+	'woocommerce_rest_checkout_process_payment_with_context',
+	static function ( $context ): void {
+		if ( 'bkash' !== $context->payment_method || ! $context->order ) {
+			return;
+		}
+		$sent  = $GLOBALS['gedu_security_bkash'] ?? array();
+		$data  = (array) $context->payment_data;
+		$trx   = (string) ( $data['bkash_transaction_id'] ?? '' ) ?: (string) ( $sent['trx'] ?? '' );
+		// The bKash number is optional at checkout; the order's own phone stands in for it.
+		$phone = gedu_security_bkash_phone( (string) ( $data['bkash_phone'] ?? '' ) )
+			?: gedu_security_bkash_phone( (string) ( $sent['sender'] ?? '' ) )
+			?: gedu_security_bkash_phone( (string) $context->order->get_billing_phone() );
+
+		$context->set_payment_data(
+			array_merge(
+				$data,
+				array(
+					'bkash_nonce'          => wp_create_nonce( 'bkash_payment_nonce' ),
+					'bkash_phone'          => $phone,
+					'bkash_transaction_id' => $trx,
+				)
+			)
+		);
+	},
+	10,
+	1
 );
