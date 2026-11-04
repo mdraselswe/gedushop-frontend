@@ -65,7 +65,7 @@ function FieldError({ name, message }: { name: FieldName; message?: string }) {
 export default function CheckoutForm() {
   const t = useT();
   const storeSettings = useStoreSettings();
-  const { cart, loading, updateShipping, shippingLoading } = useCart();
+  const { cart, loading, updateShipping, shippingLoading, clearCart } = useCart();
   const router = useRouter();
   const [form, setForm] = useState<FormState>(EMPTY);
   const [submitting, setSubmitting] = useState(false);
@@ -76,6 +76,8 @@ export default function CheckoutForm() {
   const checkoutKey = useRef<string | null>(null);
   /** Stops the abandoned-cart beacon once the order is actually placed. */
   const orderPlaced = useRef(false);
+  /** Set with the cart cleared after an order, while the success page loads. */
+  const [leaving, setLeaving] = useState(false);
   /** The last snapshot sent, so a keystroke that changes nothing sends nothing. */
   const lastBeacon = useRef<string | null>(null);
 
@@ -372,6 +374,9 @@ export default function CheckoutForm() {
       const minor = cart?.totals.currency_minor_unit ?? 2;
       const value = (grandTotal / 10 ** minor).toFixed(2);
       router.push(`/checkout/success?order=${data.order_id}&value=${value}`);
+      // After the snapshot and history above, which still read the cart.
+      setLeaving(true);
+      clearCart();
     } catch {
       setError(t("নেটওয়ার্কে সমস্যা, আবার চেষ্টা করুন।", "Network problem — please try again."));
     } finally {
@@ -379,7 +384,9 @@ export default function CheckoutForm() {
     }
   }
 
-  if (loading) return <CheckoutSkeleton />;
+  // Once the order is placed the cart empties while the success page loads;
+  // the "your cart is empty" message would flash up in between.
+  if (loading || leaving) return <CheckoutSkeleton />;
 
   if (!cart || cart.items.length === 0) {
     return (

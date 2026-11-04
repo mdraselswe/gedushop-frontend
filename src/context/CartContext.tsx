@@ -111,6 +111,8 @@ interface CartContextValue {
   addItem: (productId: number, quantity?: number, variation?: { attribute: string; value: string }[]) => Promise<boolean>;
   setQuantity: (itemKey: string, quantity: number) => Promise<boolean>;
   removeItem: (itemKey: string) => Promise<boolean>;
+  /** Empty the cart on screen after an order; WooCommerce has already emptied its own. */
+  clearCart: () => void;
   /** Current quantity of a product in the cart (0 if absent). */
   qtyOf: (productId: number) => number;
   /** Right-side cart drawer (desktop). Auto-opens on add-to-cart. */
@@ -263,6 +265,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [mutate],
   );
 
+  const clearCart = useCallback(() => {
+    // WooCommerce empties the cart when it takes the order, but this copy lives
+    // on across client-side navigation, so the badge and drawer still showed
+    // what was just bought. Empty it at once, then fetch the fresh cart so the
+    // totals are real too.
+    localStorage.removeItem(TOKEN_KEY);
+    if (cartRef.current) syncCart({ ...cartRef.current, items: [], items_count: 0, coupons: [] });
+    storeFetch("cart")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: Cart | null) => {
+        if (data) syncCart(data);
+      })
+      .catch(() => {});
+  }, [syncCart]);
+
   const qtyOf = useCallback(
     (productId: number) => cart?.items.find((i) => i.id === productId)?.quantity ?? 0,
     [cart],
@@ -337,8 +354,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ cart, loading, pendingIds, addItem, setQuantity, removeItem, qtyOf, drawerOpen, setDrawerOpen, updateShipping, shippingLoading, applyCoupon, removeCoupon, couponLoading }),
-    [cart, loading, pendingIds, addItem, setQuantity, removeItem, qtyOf, drawerOpen, updateShipping, shippingLoading, applyCoupon, removeCoupon, couponLoading],
+    () => ({ cart, loading, pendingIds, addItem, setQuantity, removeItem, clearCart, qtyOf, drawerOpen, setDrawerOpen, updateShipping, shippingLoading, applyCoupon, removeCoupon, couponLoading }),
+    [cart, loading, pendingIds, addItem, setQuantity, removeItem, clearCart, qtyOf, drawerOpen, updateShipping, shippingLoading, applyCoupon, removeCoupon, couponLoading],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

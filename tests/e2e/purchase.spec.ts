@@ -110,7 +110,6 @@ test("cash on delivery order reaches success once and tracks Purchase once", asy
 
   await expect(page).toHaveURL(/\/checkout\/success\/?\?order=9001/);
   await expect(page.getByText("9001").first()).toBeVisible();
-
   expect(shop.checkouts).toHaveLength(1);
   const { body, idempotencyKey } = shop.checkouts[0];
   expect(idempotencyKey).toBeTruthy();
@@ -134,6 +133,23 @@ test("cash on delivery order reaches success once and tracks Purchase once", asy
 
   await page.goto("/my-orders/");
   await expect(page.getByText("9001").first()).toBeVisible();
+});
+
+test("the cart is empty after an order, without a reload", async ({ page }) => {
+  await mockShop(page);
+  await useEnglish(page);
+  await addFirstProductFromHome(page);
+  await page.goto("/checkout/");
+  await fillCheckout(page);
+  await page.getByRole("button", { name: "Place Order" }).click();
+  await expect(page).toHaveURL(/\/checkout\/success\/?\?order=9001/);
+
+  // Leaving the success page by its own link keeps the app running, so the
+  // cart shown is the one held in memory, not one fetched afresh.
+  await page.getByRole("link", { name: "Continue Shopping" }).click();
+  await expect(page).toHaveURL(/\/(en\/?)?$/);
+  await expect(page.getByRole("link", { name: "Cart", exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Cart, \d/ })).toHaveCount(0);
 });
 
 test("a retried order reuses its idempotency key", async ({ page }) => {
