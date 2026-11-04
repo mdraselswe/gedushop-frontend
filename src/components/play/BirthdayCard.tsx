@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Download, Share2 } from "lucide-react";
 import GeduBaby from "@/components/GeduBaby";
 import { playEffect, speak } from "@/lib/sound";
@@ -20,6 +20,8 @@ const AGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const FONT = "Nunito, 'Noto Sans Bengali', 'Nirmala UI', sans-serif";
 const W = 300;
 const H = 420;
+// Widest a line of text may run, leaving a margin on both sides of the card.
+const FIT = 268;
 
 /** A birthday card with the child's name, age and a cake; blow the candles out, then save or send it. */
 export default function BirthdayCard() {
@@ -30,10 +32,24 @@ export default function BirthdayCard() {
   const [theme, setTheme] = useState(THEMES[0].id);
   const [lit, setLit] = useState(true);
   const svg = useRef<SVGSVGElement>(null);
+  const nameText = useRef<SVGTextElement>(null);
   const canShare = useSyncExternalStore(() => () => {}, canSharePictures, () => false);
   const look = THEMES.find((th) => th.id === theme)!;
   const shown = name.trim() || t("সোনামণি", "Little one");
   const candles = Array.from({ length: age }, (_, i) => 150 - ((age - 1) * 11) / 2 + i * 11);
+
+  useEffect(() => {
+    // A long name in wide letters would run off the card, so it is squeezed to fit.
+    // Set on the element itself so the saved picture keeps it too.
+    const el = nameText.current;
+    if (!el) return;
+    el.removeAttribute("textLength");
+    el.removeAttribute("lengthAdjust");
+    if (el.getComputedTextLength() > FIT) {
+      el.setAttribute("textLength", String(FIT));
+      el.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    }
+  }, [shown]);
 
   const blow = () => {
     if (lit) {
@@ -62,10 +78,10 @@ export default function BirthdayCard() {
           const y = 18 + Math.sin((Math.PI * x) / W) * 19;
           return <path key={i} d={`M${x - 11} ${y}h22l-11 20z`} fill={look.flags[i % 3]} />;
         })}
-        <text x="150" y="92" textAnchor="middle" fontSize="34" fontWeight="800" fill={look.ink} fontFamily={FONT} className="font-heading">
+        <text x="150" y="92" textAnchor="middle" fontSize={lang === "en" ? 30 : 34} fontWeight="800" fill={look.ink} fontFamily={FONT} className="font-heading">
           {t("শুভ জন্মদিন", "Happy Birthday")}
         </text>
-        <text x="150" y="132" textAnchor="middle" fontSize={shown.length > 12 ? 22 : 30} fontWeight="800" fill="#2f2749" fontFamily={FONT} className="font-heading" data-card-name>
+        <text ref={nameText} x="150" y="132" textAnchor="middle" fontSize={shown.length > 12 ? 22 : 30} fontWeight="800" fill="#2f2749" fontFamily={FONT} className="font-heading" data-card-name>
           {shown}
         </text>
         <text x="150" y="160" textAnchor="middle" fontSize="16" fontWeight="700" fill={look.ink} fontFamily={FONT} className="font-heading">
