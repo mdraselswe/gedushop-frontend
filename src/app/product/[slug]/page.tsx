@@ -128,11 +128,13 @@ export default async function ProductPage({ params }: Props) {
     name: product.name,
     image: product.images.map((i) => i.src),
     description: product.short_description.replace(/<[^>]+>/g, "").slice(0, 300),
-    sku: String(product.id),
-    brand: {
-      "@type": "Brand",
-      name: "GeduShop",
-    },
+    // The code printed on the page and used as the feed id — one identifier
+    // everywhere a shopper, a crawler or a merchant program looks.
+    sku: `GS-${product.id}`,
+    // No brand: GeduShop resells these products and WooCommerce holds no
+    // verified manufacturer brand. Claiming GeduShop as the brand on every
+    // product is the kind of false data merchant programs disapprove for;
+    // add real brands per product when they are captured in WooCommerce.
     offers: {
       "@type": "Offer",
       url: `${SITE}/product/${product.slug}/`,
@@ -151,18 +153,11 @@ export default async function ProductPage({ params }: Props) {
         "@type": "MerchantReturnPolicy",
         merchantReturnLink: `${SITE}/return-policy/`,
       },
-      shippingDetails: {
-        "@type": "OfferShippingDetails",
-        shippingRate: {
-          "@type": "MonetaryAmount",
-          value: "80",
-          currency: "BDT",
-        },
-        shippingDestination: {
-          "@type": "DefinedRegion",
-          addressCountry: "BD",
-        },
-      },
+      // No shippingDetails: the real charges (৳80 Dhaka / ৳120 outside /
+      // free ≥৳1,500) cannot be expressed truthfully as one schema.org rate
+      // without a Dhaka region distinction the vocabulary does not have.
+      // A flat ৳80 claim understates delivery for most of the country; the
+      // visible delivery box and /delivery/ page carry the real numbers.
     },
     ...(product.review_count > 0 && Number(product.average_rating) > 0
       ? {

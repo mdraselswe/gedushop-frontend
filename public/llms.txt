@@ -62,4 +62,5 @@
 
 - [English version](https://gedushop.com/en/): the full shop in English.
 - [Sitemap](https://gedushop.com/sitemap.xml): every product, category, age and guide URL in Bangla and English.
+- [Product feed (XML)](https://gedushop.com/feed/products.xml): every product with price in BDT, sale price, stock status, age group and category, regenerated on each site build. Also as [TSV](https://gedushop.com/feed/products.tsv).
 - [Free play area](https://gedushop.com/play/): free browser games for children, no app needed.
