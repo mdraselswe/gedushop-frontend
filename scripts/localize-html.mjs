@@ -21,12 +21,16 @@ const walk = (dir) => {
     } else if (name.endsWith(".html")) {
       const english = path.startsWith(join("out", "en") + sep);
       let html = readFileSync(path, "utf8");
-      if (html.includes('as="font"')) continue;
-      if (english) {
+      // The export may already carry a font preload; that must not skip the
+      // lang fix, or every /en page ships lang="bn".
+      if (english && html.includes('<html lang="bn"')) {
         html = html.replace('<html lang="bn"', '<html lang="en"');
         count++;
       }
-      writeFileSync(path, html.replace("<head>", `<head>${english ? "" : preload(bangla)}${preload(latin)}`));
+      if (!html.includes('as="font"')) {
+        html = html.replace("<head>", `<head>${english ? "" : preload(bangla)}${preload(latin)}`);
+      }
+      writeFileSync(path, html);
     }
   }
 };

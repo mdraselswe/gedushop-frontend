@@ -6,6 +6,7 @@ import { BadgeCheck, Banknote, HeartHandshake, Truck } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import GeduPicture from "@/components/GeduPicture";
 import { T } from "@/lib/i18n";
+import { ADDRESS_BN, ADDRESS_EN } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "About Us — আমাদের কথা",
@@ -47,6 +48,9 @@ export default function AboutPage() {
           </p>
           <p className="mt-4">
             <T en="Order from anywhere in Bangladesh without creating an account. Product prices, available payment choices and delivery charges are shown before you place the order, and our support channels remain open for questions before and after purchase.">অ্যাকাউন্ট ছাড়াই বাংলাদেশের যেকোনো জায়গা থেকে অর্ডার করতে পারবেন। অর্ডার করার আগেই পণ্যের দাম, ডেলিভারি চার্জ আর দাম দেওয়ার উপায় দেখতে পাবেন। কেনার আগে বা পরে কিছু জানার থাকলে আমাদের জিজ্ঞেস করুন।</T>
+          </p>
+          <p className="mt-4">
+            <T en={`We are based in ${ADDRESS_EN}, and deliver to every district in Bangladesh.`}>{`আমাদের ঠিকানা ${ADDRESS_BN}। বাংলাদেশের সব জেলায় ডেলিভারি দিই।`}</T>
           </p>
         </div>
       </Reveal>

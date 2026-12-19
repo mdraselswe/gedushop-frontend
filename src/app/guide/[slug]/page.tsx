@@ -5,7 +5,7 @@ import GeduPicture from "@/components/GeduPicture";
 import JsonLd from "@/components/JsonLd";
 import Link from "@/components/Link";
 import { categoryHeading } from "@/lib/categoryLabels";
-import { GUIDES, guideBySlug } from "@/lib/guides";
+import { GUIDES, GUIDE_AUTHOR, guideBySlug, guideDateLabel } from "@/lib/guides";
 import { T } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/localePath";
 import { HOME_OG_IMAGE, HOME_OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
@@ -73,6 +73,9 @@ export default async function GuidePage({ params }: Props) {
         <GeduPicture mood="happy" className="page-banner-gedu" />
         <h1 className="relative max-w-[24ch] font-heading text-2xl font-bold md:text-3xl"><T en={guide.enTitle}>{guide.title}</T></h1>
         <p className="relative mt-2 max-w-[52ch] text-sm text-plum-700"><T en={guide.enDescription}>{guide.description}</T></p>
+        <p className="relative mt-3 text-xs font-semibold text-plum-500">
+          <T en={`By ${GUIDE_AUTHOR.en} · Published ${guideDateLabel(guide.published).en}`}>{`${GUIDE_AUTHOR.bn} · প্রকাশিত ${guideDateLabel(guide.published).bn}`}</T>
+        </p>
       </header>
       <div className="fancy-surface-strong space-y-6 rounded-[2rem] p-6 md:p-8">
         {guide.sections.map((section) => (
