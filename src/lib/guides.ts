@@ -202,3 +202,14 @@ export const guideBySlug = (slug: string) => GUIDES.find((guide) => guide.slug =
 
 /** The guides that lead on to a category, newest list order first. */
 export const guidesForCategory = (slug: string) => GUIDES.filter((guide) => guide.categories.includes(slug));
+
+/** Visible byline for a guide: who wrote it and when, in both languages. */
+export const GUIDE_AUTHOR = { bn: "GeduShop টিম", en: "GeduShop Team" };
+
+export function guideDateLabel(published: string): { bn: string; en: string } {
+  const date = new Date(`${published}T00:00:00Z`);
+  return {
+    bn: new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date),
+    en: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date),
+  };
+}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { alternatesFor } from "@/lib/localePath";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/contact";
+import { ADDRESS_BN, ADDRESS_EN, EMAIL, FACEBOOK_URL, INSTAGRAM_URL, PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/contact";
 import GeduPicture from "@/components/GeduPicture";
 import { T } from "@/lib/i18n";
 
@@ -14,14 +14,22 @@ function Facebook({ className, strokeWidth }: { className?: string; strokeWidth?
   );
 }
 
+function Instagram({ className, strokeWidth }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth ?? 2} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
 export const metadata: Metadata = {
   title: "Contact — যোগাযোগ",
   description: "GeduShop-এর সাথে কথা বলুন: কল, হোয়াটসঅ্যাপ, ইমেইল বা ফেসবুকে মেসেজ। Call, WhatsApp, email or Facebook.",
   alternates: alternatesFor("/contact/"),
 };
 
-const EMAIL = "gedu.shop@gmail.com";
-const FACEBOOK = "https://facebook.com/gedushop";
 
 const CHANNELS = [
   {
@@ -49,8 +57,15 @@ const CHANNELS = [
     Icon: Facebook,
     label: "Facebook",
     value: "facebook.com/gedushop",
-    href: FACEBOOK,
+    href: FACEBOOK_URL,
     note: <T en="Message our page">পেজে মেসেজ দিন</T>,
+  },
+  {
+    Icon: Instagram,
+    label: "Instagram",
+    value: "instagram.com/gedushop",
+    href: INSTAGRAM_URL,
+    note: <T en="See new products">নতুন পণ্য দেখুন</T>,
   },
 ];
 
@@ -92,9 +107,9 @@ export default function ContactPage() {
           <MapPin className="size-5" strokeWidth={2.25} />
         </span>
         <span>
-          <span className="block font-extrabold text-plum-700"><T en="Nationwide delivery">সারা দেশে ডেলিভারি</T></span>
+          <span className="block font-extrabold text-plum-700"><T en={ADDRESS_EN}>{ADDRESS_BN}</T></span>
           <span className="block text-sm font-semibold text-plum-400">
-            <T en="We deliver all over Bangladesh — cash on delivery.">সারা বাংলাদেশে ডেলিভারি দিই, হাতে পেয়ে দাম দিন।</T>
+            <T en="Online shop — we deliver all over Bangladesh, cash on delivery.">অনলাইন দোকান — সারা বাংলাদেশে ডেলিভারি দিই, হাতে পেয়ে দাম দিন।</T>
           </span>
         </span>
       </div>

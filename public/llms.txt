@@ -1,0 +1,65 @@
+# GeduShop
+
+> GeduShop (গেদুশপ) is a Bangladeshi online shop for baby items, kids toys, children's clothing and everyday essentials for newborns through older children. Cash on delivery all over Bangladesh: pay when the parcel arrives. Delivery charge ৳80 inside Dhaka, ৳120 outside Dhaka, free on orders of ৳1,500 or more. The site is in Bangla by default, with a full English version under /en/.
+
+- Based in: Aftabnagar, Dhaka 1212, Bangladesh (online shop, delivers nationwide)
+- Phone / WhatsApp: +880 1552-958606
+- Email: gedu.shop@gmail.com
+- Facebook: https://www.facebook.com/gedushop
+- Instagram: https://www.instagram.com/gedushop
+- Prices are in Bangladeshi taka (BDT) and shown on each product page, with stock status and a recommended age.
+- Wrong or broken products: report within 3 days of delivery (see the return policy).
+
+## Shop
+
+- [All baby products & kids toys](https://gedushop.com/shop/): every product, with prices in BDT and cash on delivery.
+- [Combo offers](https://gedushop.com/combos/): bundles that cost less than buying separately.
+- [Gift finder](https://gedushop.com/gift-finder/): pick a gift by the child's age and budget.
+
+## Categories
+
+- [Kids & baby toys](https://gedushop.com/category/toys/): dolls, cars, musical and learning toys (বাচ্চাদের খেলনা).
+- [Educational toys](https://gedushop.com/category/education/): talking books, puzzles and learning-through-play items.
+- [Baby dresses & clothing](https://gedushop.com/category/baby-clothing/): newborn and baby clothes.
+- [Kids clothing](https://gedushop.com/category/clothings/): everyday and party clothes for children.
+- [Baby feeding & nursing](https://gedushop.com/category/feeding-nursing/): bottles, silicone bowls, cups and feeding essentials.
+- [Nursery & bedding](https://gedushop.com/category/nursery-bedding/): baby beds, mosquito nets and sleep items.
+- [Baby health & safety](https://gedushop.com/category/health-safety/): grooming and everyday care kits.
+- [Baby skincare & bath](https://gedushop.com/category/skincare-bath/): bath accessories and care items.
+- [Kids school & stationery](https://gedushop.com/category/school-stationery-supplies/): stationery sets, pens and school kits.
+- [Gift boxes](https://gedushop.com/category/gift-box/): ready-made gift boxes for children.
+- [Birthday & party supplies](https://gedushop.com/category/party/): decorations and party items.
+- [Kids sports & outdoor](https://gedushop.com/category/sports/): outdoor play and sports gear.
+- [Kids accessories & jewelry](https://gedushop.com/category/accessories-jewelry/): hair clips, bands and small accessories.
+- [Baby strollers & carriers](https://gedushop.com/category/strollers-carriers/): strollers and carriers with weight limits listed.
+- [Combo offers category](https://gedushop.com/category/combo-offers/): toy and gift combos.
+
+## Shop by age
+
+- [0–6 months](https://gedushop.com/age/0-6-months/)
+- [6–12 months](https://gedushop.com/age/6-12-months/)
+- [1–3 years](https://gedushop.com/age/1-3-years/)
+- [3–6 years](https://gedushop.com/age/3-6-years/)
+- [6 years and up](https://gedushop.com/age/6-plus/)
+
+## Guides for parents
+
+- [Guides index](https://gedushop.com/guide/): plain advice on choosing toys, clothes and gifts.
+- [Toys by age](https://gedushop.com/guide/toys-by-age/): which toy suits a child from birth to six and up, and what to check before buying.
+- [Newborn checklist](https://gedushop.com/guide/newborn-checklist/): the clothes, feeding, sleep and bath items a new baby really needs.
+- [Birthday gift ideas by age](https://gedushop.com/guide/birthday-gift-ideas/): what to give a child aged one to ten, on a budget.
+- [Choosing baby clothes](https://gedushop.com/guide/choosing-baby-clothes/): fabric, size and comfort when buying baby clothes online.
+
+## Help and policies
+
+- [FAQ](https://gedushop.com/faq/): ordering, cash on delivery, delivery charges and times, returns.
+- [Delivery](https://gedushop.com/delivery/): Dhaka ৳80, outside Dhaka ৳120, free on orders of ৳1,500 or more; typically 1–2 working days in Dhaka, 3–5 outside.
+- [Return & refund policy](https://gedushop.com/return-policy/): report wrong, broken or missing items within 3 days.
+- [About GeduShop](https://gedushop.com/about/)
+- [Contact](https://gedushop.com/contact/): call, WhatsApp, email or Facebook.
+
+## Optional
+
+- [English version](https://gedushop.com/en/): the full shop in English.
+- [Sitemap](https://gedushop.com/sitemap.xml): every product, category, age and guide URL in Bangla and English.
+- [Free play area](https://gedushop.com/play/): free browser games for children, no app needed.

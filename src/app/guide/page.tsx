@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import GeduPicture from "@/components/GeduPicture";
 import Link from "@/components/Link";
-import { GUIDES } from "@/lib/guides";
+import { GUIDES, GUIDE_AUTHOR, guideDateLabel } from "@/lib/guides";
 import { T } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/localePath";
 
@@ -30,6 +30,9 @@ export default function GuidesPage() {
             <Link href={`/guide/${guide.slug}/`} className="fancy-surface group flex h-full flex-col rounded-2xl p-5">
               <h2 className="font-heading text-lg font-bold text-plum-800 group-hover:text-coral-600"><T en={guide.enTitle}>{guide.title}</T></h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-plum-600"><T en={guide.enDescription}>{guide.description}</T></p>
+              <p className="mt-2 text-xs font-semibold text-plum-400">
+                <T en={`${GUIDE_AUTHOR.en} · ${guideDateLabel(guide.published).en}`}>{`${GUIDE_AUTHOR.bn} · ${guideDateLabel(guide.published).bn}`}</T>
+              </p>
               <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-coral-600">
                 <T en="Read the guide">গাইডটি পড়ুন</T> <ArrowRight className="size-4" strokeWidth={2.5} />
               </span>

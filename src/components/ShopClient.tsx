@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductBrowser from "@/components/ProductBrowser";
+import ShopSeoContent from "@/components/ShopSeoContent";
 import type { StoreCategory, StoreProduct } from "@/lib/types";
 import GeduPicture from "@/components/GeduPicture";
 import { useT } from "@/lib/i18n";
@@ -63,6 +64,7 @@ function ShopContent({
         initialTotal={filtered ? undefined : initialTotal}
         paginationBase="/shop"
       />
+      {!filtered && <ShopSeoContent categories={categories} />}
     </div>
   );
 }

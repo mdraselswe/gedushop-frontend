@@ -103,3 +103,34 @@ test("a missing /en/ URL gets an English, unindexed 404", () => {
   assert.ok(page.includes('<html lang="en"'));
   assert.ok(noindex(page));
 });
+
+test("AI crawlers are allowed and llms.txt is published", () => {
+  const robots = readFileSync("out/robots.txt", "utf8");
+  // Next emits the AI agents as one group sharing Allow/Disallow lines.
+  for (const bot of ["OAI-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot", "Meta-ExternalAgent"]) {
+    assert.ok(robots.includes(`User-Agent: ${bot}`), bot);
+  }
+  assert.match(robots, /User-Agent: AI2Bot\nAllow: \/\nDisallow: \/api\//, "AI group allows site, blocks api");
+  assert.ok(!/Disallow: \/\n/.test(robots), "nothing blocked site-wide");
+  const llms = readFileSync("out/llms.txt", "utf8");
+  assert.match(llms, /^# GeduShop/);
+  assert.ok(llms.includes("https://gedushop.com/category/toys/"), "category link");
+  assert.ok(llms.includes("Aftabnagar, Dhaka 1212"), "address");
+});
+
+test("footer and contact name the address and social profiles", () => {
+  const home = html("");
+  assert.ok(home.includes("আফতাবনগর, ঢাকা ১২১২"), "footer address");
+  assert.ok(home.includes('href="https://www.facebook.com/gedushop"'), "footer facebook");
+  assert.ok(home.includes('href="https://www.instagram.com/gedushop"'), "footer instagram");
+  assert.ok(home.includes('"addressLocality":"Aftabnagar"'), "organization address schema");
+  assert.ok(html("contact").includes("আফতাবনগর, ঢাকা ১২১২"), "contact address");
+});
+
+test("shop page carries descriptive copy and guide bylines are visible", () => {
+  assert.ok(html("shop").includes("বাংলাদেশে বেবি পণ্য ও বাচ্চাদের খেলনা"), "shop seo heading");
+  assert.ok(html("shop").includes('href="/age/1-3-years/"'), "shop age links");
+  assert.ok(html("guide/toys-by-age").includes("GeduShop টিম"), "guide author");
+  assert.match(html("guide/toys-by-age"), /"datePublished":"2026-11-01"/, "guide date schema");
+  assert.ok(html("guide").includes("GeduShop টিম"), "guide listing author");
+});

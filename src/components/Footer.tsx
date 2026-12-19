@@ -3,13 +3,30 @@ import { Suspense } from "react";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { StoreCategory } from "@/lib/types";
 import { categoryLabel } from "@/lib/categoryLabels";
-import { PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/contact";
+import { ADDRESS_BN, ADDRESS_EN, EMAIL, FACEBOOK_URL, INSTAGRAM_URL, PHONE, PHONE_DISPLAY, WHATSAPP } from "@/lib/contact";
 import CookieSettingsButton from "./CookieSettingsButton";
 import GeduPicture from "./GeduPicture";
 import FooterTopLink, { FooterNavigationReset } from "./FooterTopLink";
 import { T } from "@/lib/i18n";
 
-const EMAIL = "gedu.shop@gmail.com";
+// lucide dropped brand icons — inline the marks, as on the contact page.
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
 
 const STARS = [
   ["6%", "14%", 3], ["18%", "62%", 2], ["31%", "9%", 3], ["44%", "48%", 2], ["57%", "12%", 4],
@@ -100,7 +117,17 @@ export default function Footer({ categories }: { categories: StoreCategory[] }) 
               </a>
             </li>
             <li className="flex items-center gap-2">
-              <MapPin className="size-4 text-sun-300" strokeWidth={2.25} /> <T en="All over Bangladesh">সারা বাংলাদেশে</T>
+              <MapPin className="size-4 shrink-0 text-sun-300" strokeWidth={2.25} /> <T en={ADDRESS_EN}>{ADDRESS_BN}</T>
+            </li>
+            <li>
+              <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-sun-300">
+                <FacebookIcon className="size-4 text-sun-300" /> Facebook
+              </a>
+            </li>
+            <li>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-sun-300">
+                <InstagramIcon className="size-4 text-sun-300" /> Instagram
+              </a>
             </li>
           </ul>
         </div>
