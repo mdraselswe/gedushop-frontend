@@ -98,6 +98,20 @@ test("guides carry Article data, link to the shop and are in the sitemap", () =>
   for (const url of [`${SITE}/guide/toys-by-age/`, `${SITE}/en/guide/toys-by-age/`]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
 });
 
+test("phase 3 guides are built BN+EN, in sitemap and llms.txt, with internal links", () => {
+  const slugs = ["newborn-essentials-budget", "educational-toys-by-age", "birthday-gift-budget", "baby-dress-by-season"];
+  const sitemap = readFileSync("out/sitemap.xml", "utf8");
+  const llms = readFileSync("out/llms.txt", "utf8");
+  for (const slug of slugs) {
+    assert.match(html(`guide/${slug}`), /"@type":"Article"/, slug);
+    assert.ok(html(join("en", `guide/${slug}`)).includes('<html lang="en"'), `en ${slug}`);
+    for (const url of [`${SITE}/guide/${slug}/`, `${SITE}/en/guide/${slug}/`]) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
+    assert.ok(llms.includes(`https://gedushop.com/guide/${slug}/`), `llms ${slug}`);
+  }
+  assert.ok(html("guide/educational-toys-by-age").includes('href="/age/3-6-years/"'));
+  assert.ok(html("guide/newborn-essentials-budget").includes('href="/guide/newborn-checklist/"'));
+});
+
 test("a missing /en/ URL gets an English, unindexed 404", () => {
   const page = readFileSync("out/en/404.html", "utf8");
   assert.ok(page.includes('<html lang="en"'));
