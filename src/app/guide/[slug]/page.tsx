@@ -105,6 +105,13 @@ export default async function GuidePage({ params }: Props) {
               </li>
             );
           })}
+          {guide.links?.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className="inline-flex min-h-11 items-center rounded-full bg-sun-100 px-4 text-sm font-bold text-plum-700 hover:bg-sun-200">
+                <T en={link.en}>{link.bn}</T>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
     </article>

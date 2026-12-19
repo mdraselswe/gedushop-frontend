@@ -265,6 +265,11 @@ export default async function ProductPage({ params }: Props) {
       )}
 
       <div id="reviews" className="scroll-mt-20">
+        <p className="mb-3 rounded-2xl bg-sun-50 px-4 py-3 text-sm leading-relaxed text-plum-600">
+          <T en="Bought this from GeduShop? After delivery, share how it worked for your child — the size, quality and whether your little one liked it. Honest reviews help other parents choose well.">
+            GeduShop থেকে কিনেছেন? ডেলিভারি পাওয়ার পর জানান পণ্যটি কেমন লেগেছে — মাপ, মান আর বাবুর পছন্দ হয়েছে কি না। আপনার সৎ রিভিউ অন্য বাবা-মাকে সঠিক সিদ্ধান্ত নিতে সাহায্য করে।
+          </T>
+        </p>
         <ProductReviews
           productId={product.id}
           averageRating={Number(product.average_rating) || 0}
