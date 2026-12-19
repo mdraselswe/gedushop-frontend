@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "node -e \"require('fs').rmSync('.next/cache/fetch-cache',{recursive:true,force:true})\"",
-    "build": "next build --webpack && node scripts/localize-html.mjs",
+    "build": "next build --webpack && node scripts/localize-html.mjs && node scripts/generate-feed.mjs",
+    "feed": "node scripts/generate-feed.mjs",
     "start": "next start",
     "lint": "eslint",
     "test:security": "node --test tests/security-functions.test.mjs",

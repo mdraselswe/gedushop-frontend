@@ -134,3 +134,27 @@ test("shop page carries descriptive copy and guide bylines are visible", () => {
   assert.match(html("guide/toys-by-age"), /"datePublished":"2026-11-01"/, "guide date schema");
   assert.ok(html("guide").includes("GeduShop টিম"), "guide listing author");
 });
+
+test("product feed is published with GS ids and honest fields", () => {
+  const xml = readFileSync("out/feed/products.xml", "utf8");
+  const items = (xml.match(/<item>/g) ?? []).length;
+  assert.ok(items > 100, `feed items ${items}`);
+  assert.match(xml, /<g:id>GS-\d+<\/g:id>/, "GS id");
+  assert.ok(xml.includes("<g:identifier_exists>no</g:identifier_exists>"), "no invented identifiers");
+  assert.ok(!xml.includes("<g:brand>"), "no invented brand");
+  assert.ok(!xml.includes("<g:shipping>"), "no flat shipping claim");
+  assert.match(xml, /<g:price>\d+\.\d{2} BDT<\/g:price>/, "BDT price");
+  assert.ok(xml.includes(`${SITE}/en/product/`), "EN product links");
+  const tsv = readFileSync("out/feed/products.tsv", "utf8");
+  assert.equal(tsv.trim().split("\n").length, items + 1, "tsv rows match xml items");
+  assert.ok(readFileSync("out/llms.txt", "utf8").includes(`${SITE}/feed/products.xml`), "llms lists feed");
+});
+
+test("product JSON-LD sku matches the feed id and claims nothing false", () => {
+  const product = html(`product/${productSlug}`);
+  assert.match(product, /"sku":"GS-\d+"/, "GS sku");
+  assert.ok(!product.includes('"brand":'), "no invented brand");
+  assert.ok(!product.includes("shippingDetails"), "no flat shipping claim");
+  assert.ok(product.includes('"hasMerchantReturnPolicy"'), "return policy kept");
+  assert.ok(product.includes('"seller"'), "seller kept");
+});
