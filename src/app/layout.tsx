@@ -74,7 +74,11 @@ export const metadata: Metadata = {
     "newborn baby items",
     "baby products online bd",
   ],
-  verification: { google: "Fp6pGFx8e9THBB-oayAFFv1VaNbZMpT0qWSY_JQ8Nxk" },
+  verification: {
+    google: "Fp6pGFx8e9THBB-oayAFFv1VaNbZMpT0qWSY_JQ8Nxk",
+    // ChatGPT Business Hub website-ownership verification (20 Dec 2026)
+    other: { "business-profile-verification": "8yzH10--muu8P8Pp7mwn2S9lj1EnOXS0IzuWFCfwEb8" },
+  },
   openGraph: {
     type: "website",
     siteName: "GeduShop",
