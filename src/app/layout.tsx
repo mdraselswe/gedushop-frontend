@@ -77,7 +77,12 @@ export const metadata: Metadata = {
   verification: {
     google: "Fp6pGFx8e9THBB-oayAFFv1VaNbZMpT0qWSY_JQ8Nxk",
     // ChatGPT Business Hub website-ownership verification (20 Dec 2026)
-    other: { "business-profile-verification": "8yzH10--muu8P8Pp7mwn2S9lj1EnOXS0IzuWFCfwEb8" },
+    other: {
+      "business-profile-verification": [
+        "8yzH10--muu8P8Pp7mwn2S9lj1EnOXS0IzuWFCfwEb8",
+        "t2LdmzQWgbQfjGmz3pFSezJZXBGjy20EgJF0aA02fjE",
+      ],
+    },
   },
   openGraph: {
     type: "website",
