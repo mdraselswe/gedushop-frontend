@@ -40,13 +40,19 @@ const GOOGLE_CATEGORY = {
 };
 const DEFAULT_GOOGLE_CATEGORY = "Baby & Toddler";
 
-// gedushop-catalog age slugs -> Google age_group values + human label
+// gedushop-catalog age slugs -> Google age_group values + human label.
+// "parent-use" (earpick, milk storage bags, bottle brush) is an adult
+// product, so Google's valid "adult" value is the truthful one.
+// "all-ages" (party items) has no single Google value — claiming "kids"
+// would fake a child age, so age_group is omitted for those on purpose
+// and they are not reported as missing data.
 const AGE_GROUP = {
   "0-6-months": ["infant", "babies 0-6 months"],
   "6-12-months": ["infant", "babies 6-12 months"],
   "1-3-years": ["toddler", "children 1-3 years"],
   "3-6-years": ["kids", "children 3-6 years"],
   "6-plus": ["kids", "children 6 years and up"],
+  "parent-use": ["adult", "parents"],
 };
 const AGE_ORDER = ["newborn", "infant", "toddler", "kids", "adult"];
 
@@ -130,7 +136,8 @@ function toFeedRow(p, missing) {
   const ages = p.extensions?.gedushop_catalog?.ages ?? [];
   const ageEntries = ages.map((a) => AGE_GROUP[a]).filter(Boolean);
   const ageGroup = ageEntries.map(([g]) => g).sort((a, b) => AGE_ORDER.indexOf(a) - AGE_ORDER.indexOf(b))[0] ?? "";
-  const ageLabel = ageEntries[0]?.[1] ?? "babies and children";
+  const allAges = ages.includes("all-ages");
+  const ageLabel = ageEntries[0]?.[1] ?? (allAges ? "all ages" : "babies and children");
   const images = (p.images ?? []).map((i) => i.src).filter(Boolean);
   const title = cleanText(p.name, 150);
 
@@ -143,7 +150,7 @@ function toFeedRow(p, missing) {
     description = `${title} — ${category} for ${ageLabel}, from GeduShop Bangladesh. Cash on delivery nationwide; pay when the parcel arrives.`;
     missing.descriptions.push(`GS-${p.id} ${title}`);
   }
-  if (!ageGroup) missing.ages.push(`GS-${p.id} ${title}`);
+  if (!ageGroup && !allAges) missing.ages.push(`GS-${p.id} ${title}`);
   if (!images.length) missing.images.push(`GS-${p.id} ${title}`);
 
   return {

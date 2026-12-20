@@ -162,6 +162,20 @@ test("product feed is published with GS ids and honest fields", () => {
   const tsv = readFileSync("out/feed/products.tsv", "utf8");
   assert.equal(tsv.trim().split("\n").length, items + 1, "tsv rows match xml items");
   assert.ok(readFileSync("out/llms.txt", "utf8").includes(`${SITE}/feed/products.xml`), "llms lists feed");
+  // Only Google's valid age_group values; parent-use maps to "adult" and
+  // all-ages party items omit the field instead of faking a child age.
+  for (const value of xml.matchAll(/<g:age_group>([^<]+)<\/g:age_group>/g)) {
+    assert.ok(["newborn", "infant", "toddler", "kids", "adult"].includes(value[1]), `age_group ${value[1]}`);
+  }
+});
+
+test("catalog age data covers the reviewed non-child-age products", () => {
+  const seed = JSON.parse(readFileSync("wp-plugin/gedushop-catalog/product-catalog-data.json", "utf8"));
+  assert.deepEqual(seed["2041"].ages, ["6-12-months"], "teats are 6-12 months");
+  for (const id of ["2402", "2034", "1998"]) assert.deepEqual(seed[id].ages, ["parent-use"], `GS-${id} parent-use`);
+  for (const id of ["2027", "2010", "2009", "2008"]) assert.deepEqual(seed[id].ages, ["all-ages"], `GS-${id} all-ages`);
+  const plugin = readFileSync("wp-plugin/gedushop-catalog/gedushop-catalog.php", "utf8");
+  assert.ok(plugin.includes("'parent-use'") && plugin.includes("'all-ages'"), "plugin allows both slugs");
 });
 
 test("product JSON-LD sku matches the feed id and claims nothing false", () => {
