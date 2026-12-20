@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GeduShop Catalog
  * Description: A Bangla name and age groups on each product, for the headless storefront.
- * Version:     1.1.0
+ * Version:     1.2.0
  * Author:      GeduShop
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -21,7 +21,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 const GEDU_NAME_BN_META = '_gedu_name_bn';
 const GEDU_AGES_META    = '_gedu_age_groups';
 
-/** Slugs match src/lib/ages.ts on the storefront. */
+/**
+ * Child-age slugs match src/lib/ages.ts on the storefront (they get /age/
+ * hub pages). The last two are truthful non-child values for products with
+ * no child age — parent-use tools and all-ages party items. They have no
+ * hub page and no shop age-filter entry; the product feed maps parent-use
+ * to Google age_group "adult" and omits age_group for all-ages rather
+ * than inventing a child age.
+ */
 function gedu_catalog_age_groups() {
 	return array(
 		'0-6-months'  => '০-৬ মাস',
@@ -29,6 +36,8 @@ function gedu_catalog_age_groups() {
 		'1-3-years'   => '১-৩ বছর',
 		'3-6-years'   => '৩-৬ বছর',
 		'6-plus'      => '৬+ বছর',
+		'parent-use'  => 'বাবা-মায়ের ব্যবহারের জন্য',
+		'all-ages'    => 'সব বয়সের জন্য',
 	);
 }
 

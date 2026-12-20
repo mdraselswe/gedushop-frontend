@@ -1,6 +1,9 @@
 import type { StoreProduct } from "./types";
 
-// Slugs match gedu_catalog_age_groups() in the gedushop-catalog plugin.
+// Child-age slugs match gedu_catalog_age_groups() in the gedushop-catalog
+// plugin. That plugin also has "parent-use" and "all-ages" values for
+// products with no child age; they are deliberately absent here so those
+// products get no /age/ hub and no shop age-filter entry.
 export const AGE_GROUPS = [
   { slug: "0-6-months", label: "০-৬ মাস", en: "0-6 months", title: "০-৬ মাসের বাবুর জিনিস", enTitle: "Products for Babies 0-6 Months" },
   { slug: "6-12-months", label: "৬-১২ মাস", en: "6-12 months", title: "৬-১২ মাসের বাবুর জিনিস", enTitle: "Products for Babies 6-12 Months" },
